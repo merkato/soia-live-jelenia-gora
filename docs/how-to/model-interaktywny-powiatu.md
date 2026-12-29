@@ -1,10 +1,13 @@
 # Interaktywny model powiatu (SOIA live)
 
-Aplikacja WWW dla powiatu lub kilku sąsiednich powiatów, domyślnie cieszyńskiego (`2403`). Pozwala
+Aplikacja WWW dla powiatu lub kilku sąsiednich powiatów, domyślnie karkonoskiego i Jeleniej Góry
+(`0206` i `0261`, obszar działania KM PSP Jelenia Góra). Pozwala
 wyłączać i zmieniać istniejące syreny, dodawać nowe oraz włączać propozycje
 z analizy V13. Po każdej zmianie mapa i liczba mieszkańców przeliczają się od razu.
 
-Gotowe dane powiatu są w repozytorium, w `data/live/2403` (ok. 31 MB).
+Aplikacja czyta dane z `data/live/0206-0261`. Tego zestawu jeszcze nie ma w repozytorium.
+Do czasu jego dodania zbuduj go według rozdziału
+[Przygotowanie danych](#przygotowanie-danych-od-zera).
 
 ## Uruchomienie na własnym komputerze
 
@@ -29,7 +32,7 @@ docker compose -f deploy/local.yml build
 docker compose -f deploy/local.yml up
 ```
 
-Interfejs działa pod adresem `http://localhost:8000` i nie jest widoczny z sieci.
+Interfejs działa pod adresem `http://localhost:8001` i nie jest widoczny z sieci.
 
 ## Podmiana terenu na NMT GUGiK
 
@@ -54,13 +57,12 @@ Przy niepełnym pokryciu powiatu lub błędzie usługi dane pozostają bez zmian
 Przerwane pobieranie wznawia się od brakujących kafli. Wynik zatwierdź w Git:
 
 ```bash
-git add data/live/2403 && git commit -m "Teren 2403: NMT GUGiK"
+git add data/live/0206-0261 && git commit -m "Teren: NMT GUGiK"
 ```
 
 ## Podmiana lasu i zabudowy na BDOT10k
 
-Zestaw `2403` w repozytorium ma już las i budynki z BDOT10k. Po ponownym `soia live prepare`
-podmień je jeszcze raz (ok. 100 MB pobierania, serwer bywa wolny):
+Po każdym `soia live prepare` podmień las i budynki na BDOT10k (ok. 100 MB pobierania, serwer bywa wolny):
 
 ```bash
 docker compose -f deploy/local.yml run --rm app cover
@@ -72,7 +74,7 @@ nowszą, usuń ją i uruchom polecenie ponownie. Aplikacja wczytuje dane przy st
 
 ## Propozycje nowych miejsc i V10 z BDOT10k
 
-Zestaw `2403` ma już potrzebne dane. Po ponownym `soia live prepare` dodaj je poleceniem
+Po każdym `soia live prepare` dodaj potrzebne dane poleceniem
 (z wydania krajowego pobiera tylko raster stref powodziowych i listę budynków, do 25 MB):
 
 ```bash
@@ -115,7 +117,7 @@ Cała aplikacja jest za hasłem. Zapisane scenariusze są w wolumenie `state`;
 kto ma hasło i link, może otworzyć scenariusz. Działa jeden proces aplikacji,
 bo wyniki scenariuszy są trzymane w jego pamięci.
 
-## Inny powiat, kilka powiatów albo nowe wydanie danych
+## Przygotowanie danych od zera
 
 `soia live prepare --teryt KOD` buduje zestaw od zera. Pobiera ok. 2 GB
 i potrzebuje ok. 5 GB w `data/cache/live`. Wymaga instalacji
@@ -127,23 +129,26 @@ Sąsiednie powiaty można połączyć w jeden zestaw, np. miasto i otaczający j
 soia live prepare --teryt 0261 0206 --name "KM PSP Jelenia Góra"
 ```
 
-Zestaw trafia do `data/live/0206-0261`. Pozostałe polecenia wskazują go opcją `--data`:
+Zestaw trafia do `data/live/0206-0261`, domyślnego katalogu pozostałych poleceń.
+Uruchom je w tej kolejności:
 
 ```bash
-soia live terrain --data data/live/0206-0261
+soia live terrain
 ```
 
 ```bash
-soia live cover --data data/live/0206-0261
+soia live cover
 ```
 
 ```bash
-soia live models --data data/live/0206-0261
+soia live models
 ```
 
 ```bash
-soia live serve --data data/live/0206-0261
+soia live serve
 ```
+
+Dla innego obszaru dodaj do każdego z nich `--data data/live/KOD`.
 
 Syreny, luki i propozycje są wtedy liczone wspólnie, bez podziału na granicy powiatów.
 Tabela gmin pokazuje dodatkowo sumę każdego powiatu ziemskiego. Pokrycie terenu i zgodność

@@ -105,7 +105,7 @@ class ScenarioStore:
 
 
 def create_app(data_dir: Path | None = None, state_dir: Path | None = None) -> FastAPI:
-    data_dir = data_dir or Path(os.environ.get("SOIA_LIVE_DATA", "data/live/2403"))
+    data_dir = data_dir or Path(os.environ.get("SOIA_LIVE_DATA", "data/live/0206-0261"))
     state_dir = state_dir or Path(os.environ.get("SOIA_LIVE_STATE", "outputs/live-state"))
 
     @asynccontextmanager

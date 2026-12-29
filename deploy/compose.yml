@@ -1,8 +1,8 @@
-name: soia-live
+name: soia-live-jg
 
 services:
   app:
-    image: soia-live:1
+    image: soia-live-jg:1
     build:
       context: ..
       dockerfile: deploy/Dockerfile.live

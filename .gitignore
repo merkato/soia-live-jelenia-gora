@@ -23,4 +23,5 @@ tmp/
 *.rendered.png
 deploy/.env
 data/live/*
-!data/live/2403/
+!data/live/.gitkeep
+!data/live/0206-0261/

@@ -1,6 +1,6 @@
 ﻿# Uruchamia interaktywny model syren na komputerze z Windows i Docker Desktop.
-# Użycie: powershell -ExecutionPolicy Bypass -File .\uruchom.ps1 [-Port 8000] [-BezNMT]
-param([int]$Port = 8000, [switch]$BezNMT)
+# Użycie: powershell -ExecutionPolicy Bypass -File .\uruchom.ps1 [-Port 8001] [-BezNMT]
+param([int]$Port = 8001, [switch]$BezNMT)
 
 Set-Location $PSScriptRoot
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch { }
@@ -16,11 +16,15 @@ if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
 docker version --format '{{.Server.Version}}' | Out-Null
 if ($LASTEXITCODE -ne 0) { Stop-WithMessage 'Docker nie działa. Uruchom Docker Desktop i poczekaj, aż będzie gotowy.' }
 
+if (-not (Test-Path 'data/live/0206-0261/meta.json')) {
+    Stop-WithMessage 'Brak danych w data/live/0206-0261. Przygotuj je według docs/how-to/model-interaktywny-powiatu.md.'
+}
+
 Write-Step 'Budowanie obrazu (za pierwszym razem trwa najdłużej)'
 docker @compose build
 if ($LASTEXITCODE -ne 0) { Stop-WithMessage 'Budowanie nie powiodło się. Skopiuj komunikat powyżej.' }
 
-$meta = Get-Content 'data/live/2403/meta.json' -Raw -Encoding UTF8 | ConvertFrom-Json
+$meta = Get-Content 'data/live/0206-0261/meta.json' -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($meta.terrain -eq 'NMT GUGiK') {
     Write-Step 'Teren: NMT GUGiK jest już w danych'
 } elseif (-not $BezNMT) {

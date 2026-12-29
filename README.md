@@ -1,3 +1,17 @@
+# SOIA live: Jelenia Góra i powiat karkonoski
+
+Interaktywny model zasięgu syren dla miasta Jelenia Góra (`0261`) i powiatu karkonoskiego
+(`0206`), czyli obszaru działania KM PSP Jelenia Góra. Zacznij od
+[instrukcji](docs/how-to/model-interaktywny-powiatu.md).
+
+> Repozytorium jest pochodną publicznej analizy
+> [KGPSP/soia-analiza-zasiegu](https://github.com/KGPSP/soia-analiza-zasiegu) i modelu
+> [soia-live-2403](https://github.com/merkato/soia-live-2403). Nie jest oficjalnym
+> repozytorium KG PSP ani KM PSP Jelenia Góra. Model nie jest skalibrowany pomiarami.
+> Zestawu danych dla tego obszaru jeszcze tu nie ma.
+
+Dalsza część tego pliku to opis analizy krajowej z repozytorium źródłowego.
+
 # SOIA - reprodukowalna analiza zasięgu syren alarmowych
 
 <picture>

@@ -1,5 +1,8 @@
 # Model terenowy powiatu
 
+> Liczby i porównania na tej stronie pochodzą z powiatu cieszyńskiego (2403), na którym
+> model powstał. Dla Jeleniej Góry i powiatu karkonoskiego trzeba je policzyć osobno.
+
 Model krajowy V10 liczy pole swobodne i odejmuje karę zależną tylko od komórki,
 w której stoi odbiorca. Model powiatowy śledzi całą drogę dźwięku nad terenem.
 

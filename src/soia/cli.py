@@ -44,7 +44,7 @@ def _parser() -> argparse.ArgumentParser:
     live_commands = live.add_subparsers(dest="live_command", required=True)
     prepare = live_commands.add_parser("prepare", help="przygotuj dane powiatu")
     prepare.add_argument(
-        "--teryt", nargs="+", default=["2403"], help="kod powiatu albo kilku sąsiednich powiatów"
+        "--teryt", nargs="+", default=["0206", "0261"], help="kod powiatu albo kilku sąsiednich powiatów"
     )
     prepare.add_argument("--name", help="nazwa obszaru w nagłówku, np. KM PSP Jelenia Góra")
     prepare.add_argument("--release", default=DATA_RELEASE)
@@ -59,14 +59,14 @@ def _parser() -> argparse.ArgumentParser:
         ("models", "dodaj dane do V10 z BDOT10k, V13 i doboru miejsc"),
     ):
         step = live_commands.add_parser(name, help=text)
-        step.add_argument("--data", type=Path, default=Path("data/live/2403"))
+        step.add_argument("--data", type=Path, default=Path("data/live/0206-0261"))
         step.add_argument("--cache", type=Path, default=Path("data/cache/live"))
         if name == "models":
             step.add_argument(
                 "--manifest", type=Path, default=Path("data/manifests/data-manifest.json")
             )
     serve = live_commands.add_parser("serve", help="uruchom interfejs WWW")
-    serve.add_argument("--data", type=Path, default=Path("data/live/2403"))
+    serve.add_argument("--data", type=Path, default=Path("data/live/0206-0261"))
     serve.add_argument("--state", type=Path, default=Path("outputs/live-state"))
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8000)
