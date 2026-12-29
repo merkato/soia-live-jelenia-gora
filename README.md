@@ -2,7 +2,8 @@
 
 Interaktywny model zasięgu syren dla miasta Jelenia Góra (`0261`) i powiatu karkonoskiego
 (`0206`), czyli obszaru działania KM PSP Jelenia Góra. Zacznij od
-[instrukcji](docs/how-to/model-interaktywny-powiatu.md).
+[uruchomienia na Windows krok po kroku](docs/tutorials/uruchomienie-windows.md).
+Szczegóły opisuje [instrukcja modelu](docs/how-to/model-interaktywny-powiatu.md).
 
 > Repozytorium jest pochodną publicznej analizy
 > [KGPSP/soia-analiza-zasiegu](https://github.com/KGPSP/soia-analiza-zasiegu) i modelu

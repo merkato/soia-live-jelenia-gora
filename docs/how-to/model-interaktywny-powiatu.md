@@ -11,6 +11,9 @@ Do czasu jego dodania zbuduj go według rozdziału
 
 ## Uruchomienie na własnym komputerze
 
+Pierwszy raz z Dockerem? Skorzystaj z
+[instrukcji krok po kroku dla Windows 11](../tutorials/uruchomienie-windows.md).
+
 Wymagany jest Docker z Compose i ok. 8 GB wolnego dysku (obraz, warstwy
 budowania i pobrany model terenu). Docker Desktop domyślnie trzyma obrazy na dysku C;
 miejsce zmienia się w Settings, Resources, Disk image location.

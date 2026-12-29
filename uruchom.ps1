@@ -17,7 +17,7 @@ docker version --format '{{.Server.Version}}' | Out-Null
 if ($LASTEXITCODE -ne 0) { Stop-WithMessage 'Docker nie działa. Uruchom Docker Desktop i poczekaj, aż będzie gotowy.' }
 
 if (-not (Test-Path 'data/live/0206-0261/meta.json')) {
-    Stop-WithMessage 'Brak danych w data/live/0206-0261. Przygotuj je według docs/how-to/model-interaktywny-powiatu.md.'
+    Stop-WithMessage 'Brak danych w data/live/0206-0261. Wykonaj krok 4 z docs/tutorials/uruchomienie-windows.md.'
 }
 
 Write-Step 'Budowanie obrazu (za pierwszym razem trwa najdłużej)'
