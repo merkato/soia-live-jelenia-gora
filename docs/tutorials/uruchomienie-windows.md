@@ -15,12 +15,11 @@ na Twoim komputerze i nie jest widoczna w sieci.
 ## Zanim zaczniesz
 
 - Zainstalowane programy GitHub Desktop i Docker Desktop.
-- Ok. 20 GB wolnego miejsca na dysku.
-- Stałe połączenie z internetem. Za pierwszym razem pobiera się ponad 2 GB danych.
+- Ok. 8 GB wolnego miejsca na dysku.
+- Połączenie z internetem.
 
-Pierwsze uruchomienie (kroki 1–5) może zająć nawet kilka godzin, bo zależy od szybkości
-łącza i serwerów z danymi. Większość tego czasu to czekanie. Następnym razem wystarczy
-[jedno polecenie](#następne-uruchomienia).
+Dane o syrenach, ludności i terenie są już w projekcie. Pierwsze uruchomienie to cztery
+kroki, następnym razem wystarczy [jedno polecenie](#następne-uruchomienia).
 
 ## Krok 1. Pobierz projekt
 
@@ -33,7 +32,7 @@ Pierwsze uruchomienie (kroki 1–5) może zająć nawet kilka godzin, bo zależy
    ```
 
 4. W polu **Local path** wpisz `C:\soia\soia-live-jelenia-gora`. Nie wybieraj folderu
-   w OneDrive, bo zacząłby wysyłać do chmury kilka gigabajtów danych.
+   w OneDrive, bo synchronizacja może przeszkadzać Dockerowi.
 5. Kliknij **Clone** i poczekaj na koniec.
 
 ## Krok 2. Włącz Dockera
@@ -67,52 +66,17 @@ docker version
 
 Jeśli na liście widać część **Client** i część **Server**, wszystko działa.
 
-## Krok 4. Przygotuj dane (tylko raz)
-
-Najpierw zbuduj obraz aplikacji:
-
-```powershell
-docker compose -f deploy/local.yml build
-```
-
-Potem pobierz granice, syreny, ludność i teren. To najdłuższe polecenie. Przez wiele minut
-może nic nie wypisywać, nie zamykaj wtedy okna:
-
-```powershell
-docker compose -f deploy/local.yml run --rm app prepare --teryt 0206 0261 --name "KM PSP Jelenia Góra" --terrain copernicus
-```
-
-Las i budynki z bazy GUGiK:
-
-```powershell
-docker compose -f deploy/local.yml run --rm app cover
-```
-
-Dane do propozycji nowych miejsc na syreny:
-
-```powershell
-docker compose -f deploy/local.yml run --rm app models
-```
-
-Każde z trzech ostatnich poleceń kończy się krótkim podsumowaniem w nawiasach `{ }`.
-Jeśli któreś zakończy się błędem, np. po zerwaniu połączenia, uruchom je jeszcze raz.
-Pliki pobrane w całości nie będą pobierane ponownie.
-
-## Krok 5. Uruchom aplikację
+## Krok 4. Uruchom aplikację
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\uruchom.ps1
 ```
 
-Skrypt pobierze dokładny model terenu GUGiK, uruchomi aplikację i otworzy ją w przeglądarce.
-Gdy serwer GUGiK jest przeciążony, zobaczysz żółty komunikat, że teren nie został podmieniony.
-Aplikacja i tak zadziała, z mniej dokładnym terenem. Uruchom skrypt ponownie innego dnia,
-a spróbuje jeszcze raz.
+Za pierwszym razem Docker buduje obraz aplikacji, co trwa kilka minut lub dłużej, zależnie
+od łącza. Nie zamykaj wtedy okna. Na końcu zobaczysz zielony napis **Gotowe**, a aplikacja
+otworzy się w przeglądarce.
 
 Adres aplikacji, także do zapisania w zakładkach: <http://localhost:8001>
-
-Pod tytułem strony jest podane źródło terenu. Do decyzji o lokalizacji syren powinno tam być
-**NMT GUGiK**.
 
 ## Następne uruchomienia
 
@@ -137,9 +101,6 @@ Zapisane scenariusze zostają. Nie dopisuj do tego polecenia `-v`, bo to by je u
 1. W GitHub Desktop kliknij **Fetch origin**, a jeśli pojawi się **Pull origin**, kliknij także to.
 2. Uruchom `uruchom.ps1` tak jak zwykle.
 
-GitHub Desktop pokaże na liście zmian przygotowane dane z folderu `data/live`. To normalne.
-Nie musisz nic z nimi robić, w szczególności nie klikaj **Discard changes**, bo to je usunie.
-
 ## Gdy coś nie działa
 
 | Co widać | Co zrobić |
@@ -149,7 +110,7 @@ Nie musisz nic z nimi robić, w szczególności nie klikaj **Discard changes**, 
 | Docker Desktop prosi o aktualizację WSL | Wklej w terminalu `wsl --update`, a potem uruchom ponownie Docker Desktop. |
 | Docker Desktop zgłasza brak wirtualizacji | Trzeba ją włączyć w ustawieniach BIOS/UEFI komputera. Poproś informatyka. |
 | `no such file or directory` przy `deploy/local.yml` | Terminal jest otwarty w innym folderze. Wróć do kroku 3. |
-| `Brak danych w data/live/0206-0261` | Krok 4 nie został ukończony. Powtórz jego polecenia. |
+| `Brak danych w data/live/0206-0261` | Projekt nie pobrał się w całości. W GitHub Desktop kliknij **Fetch origin** i **Pull origin**. |
 | Port 8001 jest zajęty | Dopisz na końcu polecenia uruchamiającego ` -Port 8010`. Adres to wtedy `http://localhost:8010`. |
 | Brak miejsca na dysku | W Docker Desktop: **Settings**, **Resources**, **Disk image location** można przenieść dane na inny dysk. |
 

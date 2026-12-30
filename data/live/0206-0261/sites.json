@@ -1,0 +1,4020 @@
+[
+ {
+  "id": "O207231558",
+  "x": 271578.2,
+  "y": 342092.7,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O200724482",
+  "x": 270513.5,
+  "y": 342161.3,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O196117895",
+  "x": 270601.2,
+  "y": 342200.0,
+  "kind": "fire_station",
+  "source": "osm"
+ },
+ {
+  "id": "O341233288",
+  "x": 270627.2,
+  "y": 342209.3,
+  "kind": "fire_station",
+  "source": "osm"
+ },
+ {
+  "id": "O196119916",
+  "x": 270749.6,
+  "y": 342439.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O385553240",
+  "x": 270478.7,
+  "y": 342447.4,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O146492225",
+  "x": 270463.0,
+  "y": 342458.1,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O204826196",
+  "x": 270250.8,
+  "y": 342521.6,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O288591772",
+  "x": 270241.5,
+  "y": 342525.2,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1452861321",
+  "x": 270236.3,
+  "y": 342528.0,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1452861322",
+  "x": 270232.4,
+  "y": 342530.1,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O305909537",
+  "x": 269556.7,
+  "y": 342622.0,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O203036662",
+  "x": 270357.8,
+  "y": 342665.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O404483849",
+  "x": 270346.5,
+  "y": 342686.2,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1452861324",
+  "x": 270353.6,
+  "y": 342690.2,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O404483822",
+  "x": 270338.0,
+  "y": 342694.4,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O441055500",
+  "x": 269836.0,
+  "y": 342837.7,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O404483843",
+  "x": 270094.0,
+  "y": 342885.0,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O1450090396",
+  "x": 270079.8,
+  "y": 342892.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O404483738",
+  "x": 270083.1,
+  "y": 342896.6,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O203036655",
+  "x": 270136.7,
+  "y": 342909.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O203036664",
+  "x": 270238.6,
+  "y": 342929.3,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O1452861329",
+  "x": 270177.2,
+  "y": 342959.4,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O203036668",
+  "x": 270165.9,
+  "y": 342964.4,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O1452861328",
+  "x": 270152.7,
+  "y": 342967.7,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O203036674",
+  "x": 270138.4,
+  "y": 342968.2,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O1452861344",
+  "x": 269547.3,
+  "y": 342623.5,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O400706288",
+  "x": 260822.2,
+  "y": 346794.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O207234121",
+  "x": 270761.3,
+  "y": 343140.6,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O272924082",
+  "x": 272230.8,
+  "y": 343152.0,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1194504966",
+  "x": 271445.7,
+  "y": 343178.8,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O288608363",
+  "x": 271415.1,
+  "y": 343210.6,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O221129972",
+  "x": 271792.7,
+  "y": 343340.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O221129996",
+  "x": 271746.0,
+  "y": 343349.6,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O221130000",
+  "x": 271778.9,
+  "y": 343359.4,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O221130001",
+  "x": 271765.2,
+  "y": 343362.0,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O221129995",
+  "x": 271795.9,
+  "y": 343362.8,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O221129998",
+  "x": 271792.8,
+  "y": 343376.4,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O221130002",
+  "x": 271756.0,
+  "y": 343382.0,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O214787776",
+  "x": 271219.3,
+  "y": 343432.5,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O196120640",
+  "x": 270595.3,
+  "y": 343444.6,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O214787777",
+  "x": 271166.8,
+  "y": 343450.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O5978225",
+  "x": 271227.9,
+  "y": 343486.8,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O214787778",
+  "x": 271223.2,
+  "y": 343553.8,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O17674666",
+  "x": 272135.8,
+  "y": 343627.7,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O539749831",
+  "x": 272750.3,
+  "y": 343733.6,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O401788824",
+  "x": 270325.4,
+  "y": 343983.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O288590507",
+  "x": 270471.2,
+  "y": 344239.2,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O214396703",
+  "x": 272152.7,
+  "y": 344285.8,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O397970108",
+  "x": 271247.0,
+  "y": 345853.0,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O397969847",
+  "x": 271250.6,
+  "y": 345883.6,
+  "kind": "fire_station",
+  "source": "osm"
+ },
+ {
+  "id": "O1179600185",
+  "x": 271155.4,
+  "y": 345926.5,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1045509312",
+  "x": 271367.1,
+  "y": 346034.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O321833392",
+  "x": 275518.5,
+  "y": 347096.2,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O90393483",
+  "x": 253297.5,
+  "y": 333337.7,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O32604717",
+  "x": 254374.5,
+  "y": 330798.1,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O234778629",
+  "x": 261043.3,
+  "y": 332760.5,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O293724999",
+  "x": 254883.1,
+  "y": 335043.8,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O297439833",
+  "x": 254898.1,
+  "y": 333774.5,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O297777883",
+  "x": 254910.4,
+  "y": 334990.8,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O293724991",
+  "x": 254956.5,
+  "y": 334835.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O192128472",
+  "x": 255256.6,
+  "y": 334689.3,
+  "kind": "fire_station",
+  "source": "osm"
+ },
+ {
+  "id": "O232566045",
+  "x": 255647.1,
+  "y": 334152.4,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O200296833",
+  "x": 255723.6,
+  "y": 335276.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O297607790",
+  "x": 255723.9,
+  "y": 335293.3,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O299682124",
+  "x": 256525.6,
+  "y": 335142.8,
+  "kind": "transportation",
+  "source": "osm"
+ },
+ {
+  "id": "O297515323",
+  "x": 257760.3,
+  "y": 336933.8,
+  "kind": "transportation",
+  "source": "osm"
+ },
+ {
+  "id": "O146110342",
+  "x": 259460.1,
+  "y": 337280.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O143087981",
+  "x": 259940.2,
+  "y": 337055.7,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O144733008",
+  "x": 260422.5,
+  "y": 336813.2,
+  "kind": "government",
+  "source": "osm"
+ },
+ {
+  "id": "O143022546",
+  "x": 260481.5,
+  "y": 337040.4,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O143022543",
+  "x": 260550.0,
+  "y": 336981.4,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O143540221",
+  "x": 260571.3,
+  "y": 336840.6,
+  "kind": "kindergarten",
+  "source": "osm"
+ },
+ {
+  "id": "O143065499",
+  "x": 260969.7,
+  "y": 336633.8,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O143022545",
+  "x": 261223.0,
+  "y": 336869.4,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O143294674",
+  "x": 261417.6,
+  "y": 336803.3,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O143121557",
+  "x": 261428.4,
+  "y": 336777.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O397453423",
+  "x": 262199.4,
+  "y": 334288.2,
+  "kind": "kindergarten",
+  "source": "osm"
+ },
+ {
+  "id": "O145008975",
+  "x": 263532.1,
+  "y": 336441.7,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O145419602",
+  "x": 263640.7,
+  "y": 336349.1,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O145419639",
+  "x": 263659.4,
+  "y": 336373.5,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O145962947",
+  "x": 263716.7,
+  "y": 336141.3,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O145250500",
+  "x": 263745.4,
+  "y": 336711.9,
+  "kind": "kindergarten",
+  "source": "osm"
+ },
+ {
+  "id": "O145267736",
+  "x": 263826.3,
+  "y": 336219.4,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O145256298",
+  "x": 263942.9,
+  "y": 336145.3,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O145256323",
+  "x": 263963.1,
+  "y": 336170.8,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O405320899",
+  "x": 263881.4,
+  "y": 336633.8,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O405826969",
+  "x": 261267.1,
+  "y": 336768.0,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1459646662",
+  "x": 263895.3,
+  "y": 336628.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O363532349",
+  "x": 257298.2,
+  "y": 341084.7,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O371356481",
+  "x": 263634.2,
+  "y": 340435.0,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O405319712",
+  "x": 264000.5,
+  "y": 340209.1,
+  "kind": "fire_station",
+  "source": "osm"
+ },
+ {
+  "id": "O1163344188",
+  "x": 267777.4,
+  "y": 339572.3,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O371635448",
+  "x": 267790.3,
+  "y": 338904.7,
+  "kind": "kindergarten",
+  "source": "osm"
+ },
+ {
+  "id": "O1028344074",
+  "x": 267803.1,
+  "y": 339611.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1028344082",
+  "x": 267917.5,
+  "y": 339102.3,
+  "kind": "fire_station",
+  "source": "osm"
+ },
+ {
+  "id": "O1028344125",
+  "x": 268071.2,
+  "y": 340795.4,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O304002924",
+  "x": 268476.6,
+  "y": 339740.1,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O405417417",
+  "x": 268877.7,
+  "y": 341185.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O305909566",
+  "x": 269145.3,
+  "y": 341609.1,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O305909677",
+  "x": 269261.6,
+  "y": 341615.2,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O303852594",
+  "x": 269380.3,
+  "y": 340793.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O202674991",
+  "x": 269393.5,
+  "y": 340812.5,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O398109620",
+  "x": 269410.2,
+  "y": 340894.1,
+  "kind": "government",
+  "source": "osm"
+ },
+ {
+  "id": "O202674978",
+  "x": 269469.9,
+  "y": 340946.8,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O202674994",
+  "x": 269619.7,
+  "y": 341365.1,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O398123339",
+  "x": 269688.3,
+  "y": 341383.2,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1388051935",
+  "x": 267478.6,
+  "y": 340413.0,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1452884766",
+  "x": 269137.3,
+  "y": 341596.8,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1452884768",
+  "x": 269155.7,
+  "y": 341626.6,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1453113448",
+  "x": 269614.7,
+  "y": 341359.1,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1453113488",
+  "x": 269408.3,
+  "y": 340807.5,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1477840749",
+  "x": 263633.4,
+  "y": 340409.4,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O365811674",
+  "x": 269445.4,
+  "y": 327414.8,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O350125621",
+  "x": 270572.0,
+  "y": 327807.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O350125498",
+  "x": 271215.4,
+  "y": 328136.5,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O235969185",
+  "x": 271215.9,
+  "y": 328177.8,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O235969136",
+  "x": 271314.3,
+  "y": 328220.2,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O235969169",
+  "x": 271349.6,
+  "y": 328207.7,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O437335649",
+  "x": 271606.7,
+  "y": 327749.7,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O235957939",
+  "x": 272776.5,
+  "y": 328188.6,
+  "kind": "government",
+  "source": "osm"
+ },
+ {
+  "id": "O350124970",
+  "x": 273018.2,
+  "y": 329832.0,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O350125309",
+  "x": 273040.1,
+  "y": 329495.1,
+  "kind": "fire_station",
+  "source": "osm"
+ },
+ {
+  "id": "O338477122",
+  "x": 275982.2,
+  "y": 331260.2,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O397991240",
+  "x": 276442.2,
+  "y": 330500.3,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O397991307",
+  "x": 276485.9,
+  "y": 330679.3,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O227342359",
+  "x": 276981.0,
+  "y": 329549.7,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O398094213",
+  "x": 277954.6,
+  "y": 328608.8,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O979795469",
+  "x": 273646.9,
+  "y": 331107.3,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O979795472",
+  "x": 273616.1,
+  "y": 331106.3,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O979795623",
+  "x": 274724.2,
+  "y": 329494.6,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O979795624",
+  "x": 274701.7,
+  "y": 329489.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1141359851",
+  "x": 271809.0,
+  "y": 328944.3,
+  "kind": "transportation",
+  "source": "osm"
+ },
+ {
+  "id": "O1146720506",
+  "x": 271772.2,
+  "y": 330557.1,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1153460838",
+  "x": 270838.0,
+  "y": 327923.4,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1162393304",
+  "x": 271938.4,
+  "y": 332089.5,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1393076148",
+  "x": 271329.4,
+  "y": 328238.8,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O144985881",
+  "x": 265374.3,
+  "y": 338153.7,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O144985883",
+  "x": 265389.8,
+  "y": 338166.6,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O146858922",
+  "x": 266047.7,
+  "y": 338121.3,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O146858903",
+  "x": 266058.8,
+  "y": 338181.1,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O147030281",
+  "x": 266353.1,
+  "y": 338274.8,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O244086572",
+  "x": 266606.2,
+  "y": 338359.0,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O365406352",
+  "x": 266636.4,
+  "y": 337828.0,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O283192943",
+  "x": 266730.7,
+  "y": 338499.3,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O376484916",
+  "x": 266853.6,
+  "y": 338359.8,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O282982425",
+  "x": 266877.1,
+  "y": 338355.5,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O282982428",
+  "x": 266923.0,
+  "y": 338321.3,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O398104171",
+  "x": 267684.5,
+  "y": 338389.1,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O398103990",
+  "x": 267803.6,
+  "y": 338305.5,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O294097025",
+  "x": 269049.6,
+  "y": 333416.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O4779869",
+  "x": 273015.3,
+  "y": 332811.1,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O338359222",
+  "x": 273641.6,
+  "y": 333685.5,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O337363799",
+  "x": 274413.7,
+  "y": 333885.1,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O337363792",
+  "x": 274434.5,
+  "y": 333893.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O291156772",
+  "x": 274711.1,
+  "y": 337671.3,
+  "kind": "transportation",
+  "source": "osm"
+ },
+ {
+  "id": "O291156780",
+  "x": 274712.6,
+  "y": 337658.0,
+  "kind": "transportation",
+  "source": "osm"
+ },
+ {
+  "id": "O293194692",
+  "x": 277013.3,
+  "y": 338332.5,
+  "kind": "transportation",
+  "source": "osm"
+ },
+ {
+  "id": "O398104459",
+  "x": 267411.5,
+  "y": 337991.4,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O398104518",
+  "x": 267405.6,
+  "y": 337996.5,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O405320333",
+  "x": 265981.8,
+  "y": 337704.2,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O405320410",
+  "x": 266139.7,
+  "y": 338608.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O405320871",
+  "x": 266861.4,
+  "y": 338387.7,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O405320893",
+  "x": 266621.9,
+  "y": 338444.8,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O405320931",
+  "x": 265115.7,
+  "y": 338562.6,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O544401268",
+  "x": 272372.1,
+  "y": 332594.4,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O744743127",
+  "x": 266308.1,
+  "y": 335672.1,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O1028145445",
+  "x": 273634.7,
+  "y": 333931.2,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1028343949",
+  "x": 274650.2,
+  "y": 337714.8,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1028344439",
+  "x": 266228.5,
+  "y": 338570.5,
+  "kind": "kindergarten",
+  "source": "osm"
+ },
+ {
+  "id": "O1028344474",
+  "x": 265915.4,
+  "y": 338368.0,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1139006181",
+  "x": 273639.1,
+  "y": 333667.3,
+  "kind": "kindergarten",
+  "source": "osm"
+ },
+ {
+  "id": "O1162055897",
+  "x": 273779.6,
+  "y": 335565.7,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O1452612541",
+  "x": 267317.3,
+  "y": 337930.8,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1498769168",
+  "x": 269033.0,
+  "y": 333418.5,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O202124232",
+  "x": 270091.1,
+  "y": 341800.0,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O405417306",
+  "x": 270107.7,
+  "y": 341777.4,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O405417524",
+  "x": 270121.1,
+  "y": 341779.4,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O202237101",
+  "x": 270233.4,
+  "y": 341288.7,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O398123432",
+  "x": 270293.8,
+  "y": 340930.2,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O398123314",
+  "x": 270440.6,
+  "y": 341615.1,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O202077848",
+  "x": 270458.7,
+  "y": 341597.2,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O203781158",
+  "x": 270581.2,
+  "y": 341802.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O202129217",
+  "x": 270624.3,
+  "y": 341688.5,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1163345776",
+  "x": 270638.0,
+  "y": 342199.7,
+  "kind": "fire_station",
+  "source": "osm"
+ },
+ {
+  "id": "O220945652",
+  "x": 270771.4,
+  "y": 341697.4,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O404483705",
+  "x": 270797.4,
+  "y": 342218.7,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O404483674",
+  "x": 270859.2,
+  "y": 342160.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O404483854",
+  "x": 270860.8,
+  "y": 342183.4,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O1028344260",
+  "x": 270861.1,
+  "y": 340639.3,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O404483918",
+  "x": 270888.1,
+  "y": 342188.0,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O206541221",
+  "x": 270944.4,
+  "y": 342003.0,
+  "kind": "government",
+  "source": "osm"
+ },
+ {
+  "id": "O206541261",
+  "x": 270955.3,
+  "y": 341979.0,
+  "kind": "government",
+  "source": "osm"
+ },
+ {
+  "id": "O404483789",
+  "x": 270959.4,
+  "y": 342011.6,
+  "kind": "government",
+  "source": "osm"
+ },
+ {
+  "id": "O206541241",
+  "x": 270961.9,
+  "y": 341965.6,
+  "kind": "government",
+  "source": "osm"
+ },
+ {
+  "id": "O206541243",
+  "x": 270964.2,
+  "y": 342004.9,
+  "kind": "government",
+  "source": "osm"
+ },
+ {
+  "id": "O204062679",
+  "x": 270966.9,
+  "y": 341768.6,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O404483771",
+  "x": 271080.9,
+  "y": 341754.5,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O404483753",
+  "x": 271095.4,
+  "y": 341762.5,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O1028344225",
+  "x": 271433.4,
+  "y": 340870.3,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O419716686",
+  "x": 271493.7,
+  "y": 339470.3,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O479285073",
+  "x": 273043.3,
+  "y": 342190.1,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1028343888",
+  "x": 273687.5,
+  "y": 341679.3,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O290610088",
+  "x": 274904.0,
+  "y": 338822.1,
+  "kind": "transportation",
+  "source": "osm"
+ },
+ {
+  "id": "O2920192",
+  "x": 275429.9,
+  "y": 338952.9,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O338654726",
+  "x": 281414.5,
+  "y": 341292.9,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1154810958",
+  "x": 283404.1,
+  "y": 338810.6,
+  "kind": "kindergarten",
+  "source": "osm"
+ },
+ {
+  "id": "O395315421",
+  "x": 283793.4,
+  "y": 339452.1,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O380244420",
+  "x": 283893.8,
+  "y": 339503.0,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O1256647187",
+  "x": 270124.9,
+  "y": 341880.0,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O1258268186",
+  "x": 270616.6,
+  "y": 342225.4,
+  "kind": "fire_station",
+  "source": "osm"
+ },
+ {
+  "id": "O311568384",
+  "x": 271642.4,
+  "y": 342106.0,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O221103961",
+  "x": 272579.3,
+  "y": 342314.4,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "O196119537",
+  "x": 270586.8,
+  "y": 342303.6,
+  "kind": "public",
+  "source": "osm"
+ },
+ {
+  "id": "O204178550",
+  "x": 270822.9,
+  "y": 342176.2,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O195750160",
+  "x": 270317.9,
+  "y": 342164.6,
+  "kind": "government",
+  "source": "osm"
+ },
+ {
+  "id": "O204178551",
+  "x": 270839.5,
+  "y": 342130.7,
+  "kind": "school",
+  "source": "osm"
+ },
+ {
+  "id": "O1452625756",
+  "x": 272579.5,
+  "y": 342319.0,
+  "kind": "office",
+  "source": "osm"
+ },
+ {
+  "id": "B267885-338991",
+  "x": 267885.3,
+  "y": 338991.4,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266765-337906",
+  "x": 266765.1,
+  "y": 337906.2,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271404-345971",
+  "x": 271404.1,
+  "y": 345971.1,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271607-327750",
+  "x": 271606.5,
+  "y": 327749.6,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273227-329806",
+  "x": 273226.7,
+  "y": 329806.2,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271985-331893",
+  "x": 271985.1,
+  "y": 331893.1,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B260571-336985",
+  "x": 260571.2,
+  "y": 336985.0,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267337-346268",
+  "x": 267337.1,
+  "y": 346268.0,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276884-330770",
+  "x": 276883.9,
+  "y": 330770.1,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B268989-333550",
+  "x": 268988.8,
+  "y": 333549.7,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B283334-339263",
+  "x": 283334.5,
+  "y": 339263.4,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270627-342209",
+  "x": 270626.7,
+  "y": 342209.0,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B274441-337830",
+  "x": 274441.1,
+  "y": 337829.6,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B255257-334689",
+  "x": 255256.6,
+  "y": 334689.3,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B259190-344671",
+  "x": 259190.4,
+  "y": 344671.4,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B257439-341359",
+  "x": 257438.9,
+  "y": 341359.3,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266540-333509",
+  "x": 266540.1,
+  "y": 333508.8,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B274923-346496",
+  "x": 274923.1,
+  "y": 346495.9,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267072-334033",
+  "x": 267071.8,
+  "y": 334032.6,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272390-343176",
+  "x": 272389.6,
+  "y": 343175.6,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B262757-344254",
+  "x": 262757.4,
+  "y": 344253.6,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B268592-350632",
+  "x": 268592.4,
+  "y": 350632.2,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B254410-341876",
+  "x": 254410.0,
+  "y": 341876.2,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B265126-331929",
+  "x": 265125.5,
+  "y": 331928.8,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B279577-336336",
+  "x": 279576.9,
+  "y": 336335.5,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B262667-344186",
+  "x": 262666.9,
+  "y": 344186.3,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B264031-336708",
+  "x": 264031.4,
+  "y": 336708.2,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B259675-341923",
+  "x": 259675.3,
+  "y": 341923.3,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272815-343206",
+  "x": 272815.0,
+  "y": 343205.8,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B275105-346565",
+  "x": 275105.4,
+  "y": 346565.0,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B264001-340209",
+  "x": 264000.5,
+  "y": 340209.2,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276131-333578",
+  "x": 276131.0,
+  "y": 333578.0,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B257377-341257",
+  "x": 257377.0,
+  "y": 341256.8,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B257131-343905",
+  "x": 257130.7,
+  "y": 343905.4,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B261209-333119",
+  "x": 261208.9,
+  "y": 333118.9,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267357-330132",
+  "x": 267356.5,
+  "y": 330131.7,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B253959-335953",
+  "x": 253958.8,
+  "y": 335953.0,
+  "kind": "straż pożarna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273971-334063",
+  "x": 273970.8,
+  "y": 334062.8,
+  "kind": "urząd gminy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271229-345606",
+  "x": 271229.1,
+  "y": 345605.8,
+  "kind": "urząd gminy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266299-335005",
+  "x": 266298.6,
+  "y": 335005.5,
+  "kind": "urząd gminy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B283462-339095",
+  "x": 283461.6,
+  "y": 339094.8,
+  "kind": "urząd gminy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270238-342928",
+  "x": 270237.7,
+  "y": 342928.1,
+  "kind": "urząd miasta",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271157-342335",
+  "x": 271156.5,
+  "y": 342334.8,
+  "kind": "urząd miasta",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270463-342459",
+  "x": 270463.2,
+  "y": 342459.1,
+  "kind": "urząd miasta",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270875-342018",
+  "x": 270875.2,
+  "y": 342018.2,
+  "kind": "urząd miasta",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271216-328136",
+  "x": 271215.5,
+  "y": 328135.5,
+  "kind": "urząd miasta",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B277057-329932",
+  "x": 277056.9,
+  "y": 329931.7,
+  "kind": "urząd miasta",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B260422-336813",
+  "x": 260422.5,
+  "y": 336813.2,
+  "kind": "urząd miasta",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271226-342433",
+  "x": 271225.9,
+  "y": 342433.1,
+  "kind": "urząd miasta",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B254938-335014",
+  "x": 254937.9,
+  "y": 335014.3,
+  "kind": "urząd miasta",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270889-342280",
+  "x": 270888.7,
+  "y": 342279.8,
+  "kind": "urząd miasta",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270962-341966",
+  "x": 270961.9,
+  "y": 341965.6,
+  "kind": "urząd miasta",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271482-342263",
+  "x": 271481.7,
+  "y": 342263.2,
+  "kind": "starostwo powiatowe",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270967-341769",
+  "x": 270966.9,
+  "y": 341768.6,
+  "kind": "starostwo powiatowe",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272751-343736",
+  "x": 272751.4,
+  "y": 343736.3,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270471-344239",
+  "x": 270471.2,
+  "y": 344238.9,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270425-343951",
+  "x": 270425.0,
+  "y": 343951.5,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269228-342194",
+  "x": 269227.6,
+  "y": 342194.0,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273371-342010",
+  "x": 273370.7,
+  "y": 342010.5,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269246-341421",
+  "x": 269246.1,
+  "y": 341421.4,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272288-344386",
+  "x": 272287.7,
+  "y": 344385.7,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270750-342441",
+  "x": 270749.7,
+  "y": 342440.7,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270373-340862",
+  "x": 270372.9,
+  "y": 340861.5,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B277224-329616",
+  "x": 277224.4,
+  "y": 329616.4,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271821-342927",
+  "x": 271821.4,
+  "y": 342927.4,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271070-342191",
+  "x": 271070.2,
+  "y": 342191.0,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270220-342700",
+  "x": 270220.2,
+  "y": 342699.9,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271406-342492",
+  "x": 271406.2,
+  "y": 342492.1,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B254692-334717",
+  "x": 254692.1,
+  "y": 334716.8,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267298-334016",
+  "x": 267298.2,
+  "y": 334016.2,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B263741-335747",
+  "x": 263741.3,
+  "y": 335746.9,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270481-343400",
+  "x": 270481.2,
+  "y": 343400.3,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B263697-336249",
+  "x": 263697.2,
+  "y": 336249.2,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270864-342431",
+  "x": 270864.1,
+  "y": 342431.5,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270472-342213",
+  "x": 270471.7,
+  "y": 342213.5,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270317-342163",
+  "x": 270317.4,
+  "y": 342162.7,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B280165-336287",
+  "x": 280164.9,
+  "y": 336286.8,
+  "kind": "inny urząd administracji publicznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271855-341592",
+  "x": 271855.2,
+  "y": 341591.7,
+  "kind": "policja",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276517-330910",
+  "x": 276516.7,
+  "y": 330910.0,
+  "kind": "policja",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B268106-340852",
+  "x": 268106.2,
+  "y": 340851.9,
+  "kind": "policja",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271666-327859",
+  "x": 271666.5,
+  "y": 327858.8,
+  "kind": "policja",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266877-338356",
+  "x": 266877.1,
+  "y": 338355.5,
+  "kind": "policja",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276854-329858",
+  "x": 276854.0,
+  "y": 329858.2,
+  "kind": "policja",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271778-344391",
+  "x": 271777.7,
+  "y": 344391.3,
+  "kind": "policja",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272028-342245",
+  "x": 272028.2,
+  "y": 342244.6,
+  "kind": "policja",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273780-335566",
+  "x": 273779.9,
+  "y": 335566.0,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B275407-338951",
+  "x": 275407.4,
+  "y": 338951.3,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272173-343590",
+  "x": 272173.3,
+  "y": 343589.7,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B283894-339503",
+  "x": 283894.0,
+  "y": 339502.7,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266308-335668",
+  "x": 266308.1,
+  "y": 335667.6,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271371-328240",
+  "x": 271370.5,
+  "y": 328240.0,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B255647-334153",
+  "x": 255647.4,
+  "y": 334153.0,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B259111-344342",
+  "x": 259111.0,
+  "y": 344342.2,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B265390-338167",
+  "x": 265389.8,
+  "y": 338166.6,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271709-331623",
+  "x": 271709.4,
+  "y": 331622.8,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271446-343179",
+  "x": 271445.7,
+  "y": 343178.8,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B261223-336872",
+  "x": 261222.8,
+  "y": 336871.5,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B255544-335043",
+  "x": 255544.0,
+  "y": 335043.5,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276729-330257",
+  "x": 276728.7,
+  "y": 330257.0,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270190-328737",
+  "x": 270190.2,
+  "y": 328737.2,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B260491-337104",
+  "x": 260491.0,
+  "y": 337103.9,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B277062-330056",
+  "x": 277062.3,
+  "y": 330056.1,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271067-341732",
+  "x": 271067.3,
+  "y": 341731.7,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273370-335818",
+  "x": 273369.5,
+  "y": 335818.4,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270824-342179",
+  "x": 270824.1,
+  "y": 342179.1,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B275435-332432",
+  "x": 275435.1,
+  "y": 332431.6,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270296-340926",
+  "x": 270296.5,
+  "y": 340926.4,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270091-341799",
+  "x": 270091.2,
+  "y": 341799.1,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269376-340318",
+  "x": 269375.8,
+  "y": 340317.6,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267300-337908",
+  "x": 267300.1,
+  "y": 337908.0,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272740-342520",
+  "x": 272740.2,
+  "y": 342519.8,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B263963-336171",
+  "x": 263962.8,
+  "y": 336171.3,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B257291-341092",
+  "x": 257290.7,
+  "y": 341091.9,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B283797-339452",
+  "x": 283797.4,
+  "y": 339452.1,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273070-329843",
+  "x": 273070.2,
+  "y": 329842.8,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B260822-346795",
+  "x": 260822.2,
+  "y": 346794.9,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270115-328806",
+  "x": 270114.8,
+  "y": 328806.2,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266141-338607",
+  "x": 266141.5,
+  "y": 338607.4,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271209-331244",
+  "x": 271208.7,
+  "y": 331243.6,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266251-338375",
+  "x": 266251.5,
+  "y": 338375.3,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B256306-336458",
+  "x": 256306.4,
+  "y": 336458.1,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B263633-340410",
+  "x": 263633.1,
+  "y": 340409.6,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270382-351148",
+  "x": 270382.0,
+  "y": 351148.1,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B263716-336143",
+  "x": 263715.8,
+  "y": 336142.9,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269033-333419",
+  "x": 269033.0,
+  "y": 333418.5,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266919-346358",
+  "x": 266919.3,
+  "y": 346358.2,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267286-346445",
+  "x": 267285.8,
+  "y": 346444.6,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266622-338445",
+  "x": 266621.9,
+  "y": 338444.8,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B274300-342022",
+  "x": 274300.5,
+  "y": 342022.1,
+  "kind": "szkoła podstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266048-338121",
+  "x": 266047.7,
+  "y": 338121.3,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271642-342105",
+  "x": 271642.0,
+  "y": 342105.5,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270137-342910",
+  "x": 270136.7,
+  "y": 342910.0,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270378-343644",
+  "x": 270377.9,
+  "y": 343643.8,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276963-329559",
+  "x": 276963.1,
+  "y": 329558.8,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271056-342455",
+  "x": 271055.6,
+  "y": 342454.8,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271792-343338",
+  "x": 271792.5,
+  "y": 343337.8,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271226-343550",
+  "x": 271226.0,
+  "y": 343549.9,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267291-337526",
+  "x": 267291.4,
+  "y": 337525.6,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267922-338495",
+  "x": 267922.2,
+  "y": 338495.5,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270572-327809",
+  "x": 270572.0,
+  "y": 327809.1,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271219-343430",
+  "x": 271219.0,
+  "y": 343429.6,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270615-343416",
+  "x": 270615.3,
+  "y": 343415.7,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B261428-336778",
+  "x": 261428.4,
+  "y": 336777.9,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270694-342113",
+  "x": 270693.6,
+  "y": 342113.0,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273615-336309",
+  "x": 273614.5,
+  "y": 336309.1,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B268883-341224",
+  "x": 268882.7,
+  "y": 341224.2,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266726-338522",
+  "x": 266726.1,
+  "y": 338522.2,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266353-338275",
+  "x": 266353.1,
+  "y": 338274.8,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270322-341745",
+  "x": 270321.7,
+  "y": 341744.6,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B255724-335277",
+  "x": 255723.6,
+  "y": 335276.9,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266071-338302",
+  "x": 266071.1,
+  "y": 338302.5,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270599-342416",
+  "x": 270599.1,
+  "y": 342415.9,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267933-338386",
+  "x": 267932.7,
+  "y": 338386.4,
+  "kind": "szkoła ponadpodstawowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270401-343785",
+  "x": 270401.4,
+  "y": 343784.9,
+  "kind": "szkoła wyższa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270206-343651",
+  "x": 270205.7,
+  "y": 343651.4,
+  "kind": "szkoła wyższa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270068-343738",
+  "x": 270068.4,
+  "y": 343738.1,
+  "kind": "szkoła wyższa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271274-342186",
+  "x": 271274.3,
+  "y": 342185.7,
+  "kind": "szkoła wyższa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B263974-336531",
+  "x": 263974.3,
+  "y": 336530.8,
+  "kind": "szkoła wyższa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271123-342068",
+  "x": 271122.7,
+  "y": 342068.3,
+  "kind": "szkoła wyższa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271917-343830",
+  "x": 271917.0,
+  "y": 343829.8,
+  "kind": "szkoła wyższa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270175-327512",
+  "x": 270175.4,
+  "y": 327512.4,
+  "kind": "szkoła wyższa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270297-343733",
+  "x": 270296.7,
+  "y": 343733.1,
+  "kind": "szkoła wyższa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266538-338705",
+  "x": 266537.9,
+  "y": 338704.6,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271919-343311",
+  "x": 271918.8,
+  "y": 343311.4,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272529-344050",
+  "x": 272529.0,
+  "y": 344050.3,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271740-343560",
+  "x": 271740.0,
+  "y": 343560.0,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272026-343797",
+  "x": 272025.9,
+  "y": 343796.7,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B283404-338810",
+  "x": 283404.2,
+  "y": 338810.5,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267792-338895",
+  "x": 267791.9,
+  "y": 338894.6,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B253787-334844",
+  "x": 253787.3,
+  "y": 334844.5,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B259216-344336",
+  "x": 259216.0,
+  "y": 344336.5,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271434-330484",
+  "x": 271434.4,
+  "y": 330483.9,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270511-341925",
+  "x": 270510.8,
+  "y": 341925.4,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270572-341480",
+  "x": 270572.1,
+  "y": 341480.4,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266190-338169",
+  "x": 266190.2,
+  "y": 338168.7,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272352-343835",
+  "x": 272352.3,
+  "y": 343835.1,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266232-338529",
+  "x": 266232.0,
+  "y": 338529.0,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270018-341325",
+  "x": 270017.9,
+  "y": 341324.8,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271425-342024",
+  "x": 271425.3,
+  "y": 342024.2,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270739-342261",
+  "x": 270738.9,
+  "y": 342261.2,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B260571-336841",
+  "x": 260571.3,
+  "y": 336840.6,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270252-344339",
+  "x": 270252.2,
+  "y": 344338.8,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B259745-337099",
+  "x": 259744.7,
+  "y": 337098.8,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B255627-334377",
+  "x": 255627.2,
+  "y": 334377.0,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271645-328148",
+  "x": 271644.9,
+  "y": 328147.8,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266781-337733",
+  "x": 266781.4,
+  "y": 337733.2,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273642-333685",
+  "x": 273641.7,
+  "y": 333685.4,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B263745-336712",
+  "x": 263745.4,
+  "y": 336711.9,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270404-341650",
+  "x": 270403.9,
+  "y": 341649.8,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B277940-328912",
+  "x": 277940.3,
+  "y": 328912.1,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270692-327906",
+  "x": 270692.0,
+  "y": 327905.5,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272415-342337",
+  "x": 272414.6,
+  "y": 342337.3,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269332-339871",
+  "x": 269332.1,
+  "y": 339871.5,
+  "kind": "przedszkole",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271652-343335",
+  "x": 271652.0,
+  "y": 343335.2,
+  "kind": "żłobek",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269470-340947",
+  "x": 269469.9,
+  "y": 340946.8,
+  "kind": "żłobek",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266851-338204",
+  "x": 266850.8,
+  "y": 338203.7,
+  "kind": "żłobek",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276849-329541",
+  "x": 276849.5,
+  "y": 329541.3,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272904-344455",
+  "x": 272903.6,
+  "y": 344455.1,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271204-339790",
+  "x": 271203.7,
+  "y": 339789.6,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273776-333711",
+  "x": 273776.1,
+  "y": 333710.6,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B275517-347094",
+  "x": 275517.3,
+  "y": 347093.6,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B265262-332314",
+  "x": 265262.2,
+  "y": 332314.1,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B263547-340474",
+  "x": 263546.9,
+  "y": 340474.0,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271560-331129",
+  "x": 271560.0,
+  "y": 331129.4,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276394-330470",
+  "x": 276394.1,
+  "y": 330470.4,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270389-342002",
+  "x": 270388.7,
+  "y": 342001.9,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276811-338583",
+  "x": 276811.2,
+  "y": 338582.9,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B254316-335723",
+  "x": 254315.8,
+  "y": 335723.3,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B260295-336845",
+  "x": 260294.7,
+  "y": 336844.9,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B260936-347013",
+  "x": 260935.7,
+  "y": 347012.7,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B254846-342182",
+  "x": 254846.3,
+  "y": 342182.2,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B259750-341848",
+  "x": 259750.0,
+  "y": 341847.8,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B262808-344036",
+  "x": 262808.0,
+  "y": 344036.0,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B257614-336352",
+  "x": 257614.1,
+  "y": 336351.9,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269510-350815",
+  "x": 269510.4,
+  "y": 350815.4,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272725-352777",
+  "x": 272724.8,
+  "y": 352777.0,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B274790-338153",
+  "x": 274790.4,
+  "y": 338153.2,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B256958-343827",
+  "x": 256958.1,
+  "y": 343827.3,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B274623-350629",
+  "x": 274623.2,
+  "y": 350628.9,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270878-345658",
+  "x": 270877.5,
+  "y": 345658.3,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B255604-345489",
+  "x": 255604.1,
+  "y": 345489.3,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266532-338253",
+  "x": 266532.1,
+  "y": 338253.1,
+  "kind": "dom kultury",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271056-342576",
+  "x": 271056.0,
+  "y": 342576.2,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271808-328944",
+  "x": 271807.8,
+  "y": 328944.3,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B278262-331517",
+  "x": 278261.7,
+  "y": 331516.9,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271247-345853",
+  "x": 271247.0,
+  "y": 345853.0,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266527-338411",
+  "x": 266526.7,
+  "y": 338410.7,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B283439-338705",
+  "x": 283438.8,
+  "y": 338705.1,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272953-330067",
+  "x": 272952.8,
+  "y": 330067.3,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B280317-339125",
+  "x": 280317.4,
+  "y": 339124.5,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B278035-331369",
+  "x": 278034.5,
+  "y": 331368.9,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B255285-334543",
+  "x": 255284.5,
+  "y": 334542.7,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B278509-335991",
+  "x": 278509.4,
+  "y": 335991.3,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B275743-333493",
+  "x": 275743.5,
+  "y": 333493.3,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269168-333352",
+  "x": 269168.2,
+  "y": 333351.9,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B277086-343022",
+  "x": 277085.6,
+  "y": 343021.8,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271736-328419",
+  "x": 271736.4,
+  "y": 328419.1,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B280107-344513",
+  "x": 280107.4,
+  "y": 344513.1,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270652-341894",
+  "x": 270652.3,
+  "y": 341894.3,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266742-333923",
+  "x": 266742.0,
+  "y": 333923.1,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B275248-346672",
+  "x": 275247.9,
+  "y": 346672.3,
+  "kind": "biblioteka",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271749-342555",
+  "x": 271748.9,
+  "y": 342554.7,
+  "kind": "hala sportowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271163-341423",
+  "x": 271163.2,
+  "y": 341423.0,
+  "kind": "hala sportowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270915-342541",
+  "x": 270915.2,
+  "y": 342541.4,
+  "kind": "hala sportowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271825-341496",
+  "x": 271824.9,
+  "y": 341495.6,
+  "kind": "hala sportowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267300-331049",
+  "x": 267300.2,
+  "y": 331049.2,
+  "kind": "hala sportowa",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B248593-333656",
+  "x": 248592.8,
+  "y": 333655.9,
+  "kind": "sala gimnastyczna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B253497-343707",
+  "x": 253496.8,
+  "y": 343707.4,
+  "kind": "sala gimnastyczna",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271133-328078",
+  "x": 271133.2,
+  "y": 328077.8,
+  "kind": "klub sportowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B261466-333291",
+  "x": 261466.2,
+  "y": 333290.6,
+  "kind": "klub sportowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B255127-334988",
+  "x": 255127.3,
+  "y": 334987.8,
+  "kind": "klub sportowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B263562-336264",
+  "x": 263562.3,
+  "y": 336263.7,
+  "kind": "klub sportowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266931-339382",
+  "x": 266930.8,
+  "y": 339381.7,
+  "kind": "klub sportowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276633-330513",
+  "x": 276632.7,
+  "y": 330513.1,
+  "kind": "klub sportowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271886-342474",
+  "x": 271886.4,
+  "y": 342473.9,
+  "kind": "klub sportowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272319-331751",
+  "x": 272319.0,
+  "y": 331751.5,
+  "kind": "klub sportowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B283478-339287",
+  "x": 283477.5,
+  "y": 339286.6,
+  "kind": "klub sportowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B274296-345726",
+  "x": 274295.6,
+  "y": 345725.9,
+  "kind": "klub sportowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269423-340549",
+  "x": 269422.9,
+  "y": 340548.8,
+  "kind": "klub sportowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271509-343311",
+  "x": 271509.4,
+  "y": 343310.7,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B284018-340602",
+  "x": 284017.6,
+  "y": 340602.2,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271694-343965",
+  "x": 271694.4,
+  "y": 343965.3,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273753-335112",
+  "x": 273753.0,
+  "y": 335112.5,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271980-332048",
+  "x": 271979.5,
+  "y": 332048.3,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B255208-335285",
+  "x": 255208.1,
+  "y": 335285.2,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276620-330797",
+  "x": 276620.4,
+  "y": 330796.7,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270447-344084",
+  "x": 270446.9,
+  "y": 344083.7,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272222-344582",
+  "x": 272221.9,
+  "y": 344581.6,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271507-342948",
+  "x": 271507.2,
+  "y": 342948.1,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270753-341903",
+  "x": 270752.6,
+  "y": 341903.4,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B283752-339983",
+  "x": 283751.9,
+  "y": 339982.7,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269629-341315",
+  "x": 269628.8,
+  "y": 341315.3,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271986-344233",
+  "x": 271985.8,
+  "y": 344233.4,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B258932-344495",
+  "x": 258931.8,
+  "y": 344494.7,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272089-342624",
+  "x": 272088.6,
+  "y": 342623.7,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B258723-344355",
+  "x": 258723.3,
+  "y": 344354.9,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B256198-336225",
+  "x": 256198.4,
+  "y": 336225.3,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272022-343688",
+  "x": 272022.2,
+  "y": 343688.3,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266991-337780",
+  "x": 266991.1,
+  "y": 337780.1,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276329-330841",
+  "x": 276328.7,
+  "y": 330840.8,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271320-331099",
+  "x": 271320.5,
+  "y": 331099.4,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267215-338292",
+  "x": 267215.3,
+  "y": 338292.0,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273078-335767",
+  "x": 273078.3,
+  "y": 335767.2,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269927-341470",
+  "x": 269927.1,
+  "y": 341470.2,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B275314-344930",
+  "x": 275314.3,
+  "y": 344930.0,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271867-343102",
+  "x": 271866.6,
+  "y": 343101.9,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270634-342519",
+  "x": 270634.2,
+  "y": 342519.5,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269210-340639",
+  "x": 269209.8,
+  "y": 340639.0,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270563-344711",
+  "x": 270562.5,
+  "y": 344710.9,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271516-342613",
+  "x": 271515.6,
+  "y": 342613.4,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270465-328326",
+  "x": 270465.1,
+  "y": 328325.7,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266706-338330",
+  "x": 266705.7,
+  "y": 338330.3,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270581-341803",
+  "x": 270581.2,
+  "y": 341802.9,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269762-341384",
+  "x": 269761.6,
+  "y": 341384.3,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270973-342223",
+  "x": 270972.8,
+  "y": 342223.4,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271589-342519",
+  "x": 271588.8,
+  "y": 342519.1,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270524-342738",
+  "x": 270523.7,
+  "y": 342737.8,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B283319-338993",
+  "x": 283318.9,
+  "y": 338992.7,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B260203-336934",
+  "x": 260202.9,
+  "y": 336934.5,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B254957-334836",
+  "x": 254956.5,
+  "y": 334835.9,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266828-338656",
+  "x": 266828.5,
+  "y": 338656.5,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269116-328551",
+  "x": 269115.8,
+  "y": 328551.0,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271369-345098",
+  "x": 271368.6,
+  "y": 345098.2,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271669-331491",
+  "x": 271669.4,
+  "y": 331491.0,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B277114-342895",
+  "x": 277114.2,
+  "y": 342895.0,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271750-343135",
+  "x": 271750.5,
+  "y": 343134.5,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271525-342358",
+  "x": 271524.8,
+  "y": 342358.4,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267034-337572",
+  "x": 267034.0,
+  "y": 337572.2,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271851-344483",
+  "x": 271850.8,
+  "y": 344483.3,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276626-330258",
+  "x": 276626.2,
+  "y": 330257.9,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B260327-337052",
+  "x": 260326.8,
+  "y": 337052.4,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B274109-336343",
+  "x": 274109.0,
+  "y": 336343.2,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270932-342103",
+  "x": 270932.4,
+  "y": 342103.4,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B260683-336805",
+  "x": 260683.4,
+  "y": 336805.1,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B264362-336162",
+  "x": 264362.4,
+  "y": 336162.3,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273569-336425",
+  "x": 273569.3,
+  "y": 336425.0,
+  "kind": "placówka ochrony zdrowia",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B277349-331681",
+  "x": 277348.6,
+  "y": 331680.9,
+  "kind": "szpital",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B277657-331892",
+  "x": 277657.2,
+  "y": 331892.5,
+  "kind": "szpital",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270361-328800",
+  "x": 270361.3,
+  "y": 328799.5,
+  "kind": "szpital",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B257124-336841",
+  "x": 257123.6,
+  "y": 336840.8,
+  "kind": "szpital",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272568-343487",
+  "x": 272568.3,
+  "y": 343487.3,
+  "kind": "szpital",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B266667-338688",
+  "x": 266667.5,
+  "y": 338688.3,
+  "kind": "szpital",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272668-343420",
+  "x": 272667.6,
+  "y": 343420.0,
+  "kind": "szpital",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272717-343637",
+  "x": 272717.3,
+  "y": 343637.2,
+  "kind": "szpital",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B265434-338422",
+  "x": 265433.6,
+  "y": 338422.0,
+  "kind": "szpital",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270447-341333",
+  "x": 270446.6,
+  "y": 341332.8,
+  "kind": "szpital",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B265360-338350",
+  "x": 265360.2,
+  "y": 338349.9,
+  "kind": "szpital",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B283633-339520",
+  "x": 283632.9,
+  "y": 339520.5,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267873-338631",
+  "x": 267873.1,
+  "y": 338630.6,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269706-341211",
+  "x": 269705.8,
+  "y": 341211.5,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B265490-338176",
+  "x": 265490.0,
+  "y": 338175.8,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B255163-333675",
+  "x": 255163.0,
+  "y": 333675.4,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269199-332880",
+  "x": 269199.0,
+  "y": 332880.2,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B255672-334928",
+  "x": 255672.0,
+  "y": 334928.5,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B277485-329722",
+  "x": 277485.0,
+  "y": 329722.2,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272019-339637",
+  "x": 272018.9,
+  "y": 339637.4,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B268742-331682",
+  "x": 268741.6,
+  "y": 331681.9,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272215-334965",
+  "x": 272214.8,
+  "y": 334965.4,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B271397-330960",
+  "x": 271396.8,
+  "y": 330959.7,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B260730-336676",
+  "x": 260730.2,
+  "y": 336676.2,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276387-330751",
+  "x": 276386.5,
+  "y": 330751.3,
+  "kind": "dom opieki społecznej",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B276502-340110",
+  "x": 276502.3,
+  "y": 340110.0,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B264266-343518",
+  "x": 264265.8,
+  "y": 343518.0,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B267057-338890",
+  "x": 267056.9,
+  "y": 338889.9,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B269409-342162",
+  "x": 269409.4,
+  "y": 342162.3,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B254948-335277",
+  "x": 254948.0,
+  "y": 335277.2,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B283315-339123",
+  "x": 283315.2,
+  "y": 339123.2,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B273934-334762",
+  "x": 273933.9,
+  "y": 334761.5,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B258730-344195",
+  "x": 258729.5,
+  "y": 344194.8,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B263980-337016",
+  "x": 263979.8,
+  "y": 337016.4,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B272089-332014",
+  "x": 272088.8,
+  "y": 332013.9,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B260147-337163",
+  "x": 260146.7,
+  "y": 337163.3,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B248870-333979",
+  "x": 248870.1,
+  "y": 333978.7,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B257758-336933",
+  "x": 257757.7,
+  "y": 336932.8,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B256450-335868",
+  "x": 256449.7,
+  "y": 335867.9,
+  "kind": "dworzec kolejowy",
+  "source": "bdot10k"
+ },
+ {
+  "id": "B270333-342760",
+  "x": 270333.4,
+  "y": 342760.1,
+  "kind": "dworzec autobusowy",
+  "source": "bdot10k"
+ }
+]

@@ -1,0 +1,92 @@
+[
+ {
+  "nr_ref": "NEW-22473",
+  "lat": 50.8507351,
+  "lon": 15.8543147,
+  "moc_w": 300.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "gmina": "Mysłakowice",
+  "new_population": 59.78
+ },
+ {
+  "nr_ref": "NEW-22294",
+  "lat": 50.8739525,
+  "lon": 15.8811931,
+  "moc_w": 900.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "gmina": "Janowice Wielkie",
+  "new_population": 163.98
+ },
+ {
+  "nr_ref": "NEW-22450",
+  "lat": 50.8427039,
+  "lon": 15.7856377,
+  "moc_w": 600.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "gmina": "Mysłakowice",
+  "new_population": 125.3
+ },
+ {
+  "nr_ref": "NEW-22300",
+  "lat": 50.8688104,
+  "lon": 15.8298234,
+  "moc_w": 900.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "gmina": "Mysłakowice",
+  "new_population": 189.04
+ },
+ {
+  "nr_ref": "NEW-22631",
+  "lat": 50.8048918,
+  "lon": 15.8195139,
+  "moc_w": 600.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "gmina": "Mysłakowice",
+  "new_population": 46.61
+ },
+ {
+  "nr_ref": "NEW-22365",
+  "lat": 50.8623465,
+  "lon": 15.7966637,
+  "moc_w": 300.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "gmina": "Mysłakowice",
+  "new_population": 34.84
+ },
+ {
+  "nr_ref": "NEW-22348",
+  "lat": 50.8723902,
+  "lon": 15.7995844,
+  "moc_w": 300.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "gmina": "Mysłakowice",
+  "new_population": 35.49
+ },
+ {
+  "nr_ref": "NEW-22093",
+  "lat": 50.9102292,
+  "lon": 15.7589403,
+  "moc_w": 300.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "gmina": "Jelenia Góra",
+  "new_population": 57.74
+ },
+ {
+  "nr_ref": "NEW-22696",
+  "lat": 50.8048918,
+  "lon": 15.8195139,
+  "moc_w": 300.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "gmina": "Kowary",
+  "new_population": 32.44
+ },
+ {
+  "nr_ref": "NEW-22434",
+  "lat": 50.8427039,
+  "lon": 15.7856377,
+  "moc_w": 300.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "gmina": "Mysłakowice",
+  "new_population": 15.74
+ }
+]

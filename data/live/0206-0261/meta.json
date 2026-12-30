@@ -1,0 +1,84 @@
+{
+ "teryt": "0206-0261",
+ "nazwa": "KM PSP Jelenia Góra",
+ "obszar": "KM PSP Jelenia Góra",
+ "powiaty": [
+  {
+   "teryt": "0206",
+   "nazwa": "karkonoski"
+  },
+  {
+   "teryt": "0261",
+   "nazwa": "Jelenia Góra"
+  }
+ ],
+ "terrain": "NMT GUGiK",
+ "created": "2026-12-29",
+ "gminy": [
+  {
+   "teryt": "0206052",
+   "nazwa": "Janowice Wielkie"
+  },
+  {
+   "teryt": "0206062",
+   "nazwa": "Jeżów Sudecki"
+  },
+  {
+   "teryt": "0206011",
+   "nazwa": "Karpacz"
+  },
+  {
+   "teryt": "0206021",
+   "nazwa": "Kowary"
+  },
+  {
+   "teryt": "0206072",
+   "nazwa": "Mysłakowice"
+  },
+  {
+   "teryt": "0206031",
+   "nazwa": "Piechowice"
+  },
+  {
+   "teryt": "0206082",
+   "nazwa": "Podgórzyn"
+  },
+  {
+   "teryt": "0206092",
+   "nazwa": "Stara Kamienica"
+  },
+  {
+   "teryt": "0206041",
+   "nazwa": "Szklarska Poręba"
+  },
+  {
+   "teryt": "0261011",
+   "nazwa": "Jelenia Góra"
+  }
+ ],
+ "sources": [
+  "Syreny: inwentaryzacja KG PSP, wydanie 2026.05 (V9)",
+  "Teren: NMT GUGiK (PZGiK); poza Polską Copernicus DEM GLO-30",
+  "Las: BDOT10k (GUGiK), las i zagajniki; poza obszarem ESA WorldCover 2021 v200, 10 m",
+  "Zabudowa: BDOT10k (GUGiK); poza obszarem OpenStreetMap (ODbL), warstwa V11",
+  "Ludność: GUS NSP 2021, rozdzielona na budynki w modelu V11",
+  "Granice: PRG, GUGiK",
+  "V10 z BDOT10k: metoda krajowa V10, kary według pokrycia i budynków BDOT10k (GUGiK)",
+  "Strefy powodziowe: ISOK MZP/MRP, raster V12 z wydania 2026.05"
+ ],
+ "schema_version": 2,
+ "grid": {
+  "x0": 244000.0,
+  "y0": 354700.0,
+  "cell": 25.0,
+  "rows": 1235,
+  "cols": 1698
+ },
+ "surface_grid": {
+  "x0": 234000.0,
+  "y0": 364700.0,
+  "cell": 10.0,
+  "rows": 5086,
+  "cols": 6243
+ }
+}

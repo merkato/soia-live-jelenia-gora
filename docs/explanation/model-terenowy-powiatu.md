@@ -1,7 +1,7 @@
 # Model terenowy powiatu
 
-> Liczby i porównania na tej stronie pochodzą z powiatu cieszyńskiego (2403), na którym
-> model powstał. Dla Jeleniej Góry i powiatu karkonoskiego trzeba je policzyć osobno.
+> Model powstał na powiecie cieszyńskim (2403). Fragmenty oznaczone „2403” opisują tamten
+> obszar i służą tu tylko do porównania.
 
 Model krajowy V10 liczy pole swobodne i odejmuje karę zależną tylko od komórki,
 w której stoi odbiorca. Model powiatowy śledzi całą drogę dźwięku nad terenem.
@@ -38,6 +38,40 @@ syreny do 10 km poza granicą powiatu.
 - syrena dominująca jest wybierana po tłumieniu, a nie przed nim.
 
 Wyników obu modeli nie należy mieszać w jednym zestawieniu.
+
+## Wynik dla Jeleniej Góry i powiatu karkonoskiego
+
+Stan z 2026-12-29: 130 syren (65 w obszarze i 65 do 10 km od niego), 139 048 mieszkańców.
+Udział ludności w zasięgu co najmniej 65 dB(A), także po zmianie jednego założenia:
+
+| Wariant | Udział |
+|---|---:|
+| pełny model | 87,8% |
+| bez pochłaniania w powietrzu | 94,0% |
+| bez lasu i zabudowy | 91,6% |
+| teren płaski | 88,1% |
+| teren Copernicus zamiast NMT | 87,5% |
+| model V10 na tych samych danych o ludności | 77,8% |
+| V10 z karami BDOT10k | 80,1% |
+
+| Gmina | Pełny model | V10 |
+|---|---:|---:|
+| Jelenia Góra | 99,2% | 94,2% |
+| Piechowice | 97,8% | 91,8% |
+| Kowary | 89,8% | 78,0% |
+| Karpacz | 86,1% | 53,8% |
+| Jeżów Sudecki | 82,0% | 59,3% |
+| Mysłakowice | 78,8% | 52,1% |
+| Stara Kamienica | 77,4% | 58,8% |
+| Szklarska Poręba | 75,2% | 65,4% |
+| Janowice Wielkie | 52,3% | 48,3% |
+| Podgórzyn | 21,4% | 12,6% |
+
+W Podgórzynie i Janowicach Wielkich ewidencja ma tylko po jednej syrenie. Zanim wynik
+posłuży do decyzji, trzeba potwierdzić, że ewidencja jest tam kompletna.
+
+Zestaw odtwarza opublikowaną analizę krajową: zasięg swobodny V10 w każdej komórce,
+54 z 55 luk V12 i wszystkich 10 kandydatów V13. Brakująca luka ma w publikacji ludność 0.
 
 ## Wrażliwość wyniku (powiat 2403, NMT GUGiK i BDOT10k)
 
@@ -97,13 +131,14 @@ Kary dB z V10 przypisano do rodzajów BDOT10k (`COVER_LOSS_DB` w `national.py`):
 
 Do tego 10 dB, gdy komórki 100 m dotyka jakikolwiek budynek. To przypisanie jest decyzją
 tego projektu. O karze decyduje rodzaj zajmujący największą część komórki; oryginał brał
-ostatni obiekt z pliku OSM. Udział ludności co najmniej 65 dB(A) spada z 66,0% do 61,5%.
+ostatni obiekt z pliku OSM. W powiecie 2403 udział ludności co najmniej 65 dB(A)
+spada przez to z 66,0% do 61,5%, a w obszarze Jeleniej Góry rośnie z 77,8% do 80,1%.
 
 ## Propozycje nowych miejsc
 
 **Metoda V13** jest przeniesiona z krajowych skryptów: luki poniżej 65 dB w strefach
 powodziowych ISOK, punktacja V12, najbliższy budynek publiczny OSM do 2 km i moc z tabeli.
-Na opublikowanym rastrze V10 odtwarza wszystkich 12 kandydatów z wydania 2026.05
+W powiecie 2403 na opublikowanym rastrze V10 odtwarza wszystkich 12 kandydatów z wydania 2026.05
 i 82 z 85 luk; pozostałe trzy przecina granica powiatu. V13 nie liczy zasięgu nowej syreny.
 
 **Dobór dla wszystkich mieszkańców** liczy modelem terenowym zasięg każdego miejsca i wybiera

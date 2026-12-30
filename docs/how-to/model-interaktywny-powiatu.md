@@ -5,9 +5,9 @@ Aplikacja WWW dla powiatu lub kilku sąsiednich powiatów, domyślnie karkonoski
 wyłączać i zmieniać istniejące syreny, dodawać nowe oraz włączać propozycje
 z analizy V13. Po każdej zmianie mapa i liczba mieszkańców przeliczają się od razu.
 
-Aplikacja czyta dane z `data/live/0206-0261`. Tego zestawu jeszcze nie ma w repozytorium.
-Do czasu jego dodania zbuduj go według rozdziału
-[Przygotowanie danych](#przygotowanie-danych-od-zera).
+Gotowe dane są w repozytorium, w `data/live/0206-0261` (ok. 27 MB): teren NMT GUGiK, las
+i budynki BDOT10k oraz dane do propozycji miejsc. Poniższe polecenia `terrain`, `cover`
+i `models` są potrzebne tylko po [zbudowaniu zestawu od zera](#przygotowanie-danych-od-zera).
 
 ## Uruchomienie na własnym komputerze
 

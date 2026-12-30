@@ -13,14 +13,15 @@ KG PSP (KGPSP/soia-analiza-zasiegu).
 
 ## Stan i następne kroki
 
-1. Brak danych. Zbuduj `data/live/0206-0261`: `soia live prepare --teryt 0261 0206
-   --name "KM PSP Jelenia Góra"` (ok. 2 GB pobierania), potem `terrain`, `cover`, `models`.
-2. Kontrola po zbudowaniu: 65 syren w obszarze (31 w mieście, 34 w powiecie), 10 opublikowanych
-   propozycji V13, ok. 109 km² i 627 km². Paczki BDOT10k obu powiatów nie powtarzają obiektów.
+1. Dane w `data/live/0206-0261` zbudowano 2026-12-29 (`prepare`, `cover`, `models`, `terrain`):
+   NMT pokrywa oba powiaty (99,95% i 100%), las i budynki z BDOT10k. Pełny model: 87,8%.
+2. Kontrola zgodności z analizą krajową wypadła dobrze: 65 syren w obszarze, 54 z 55 luk V12
+   (brakująca ma ludność 0), 10 z 10 kandydatów V13.
 3. Usługa WCS NMT bywa niedostępna, a przy kaflach 10 km po cichu zwraca zera w części
    obszaru, dlatego kafel ma 4 km. Za granicą z Czechami teren uzupełnia Copernicus 30 m.
    `soia-live-2403` ma w `main` inną wersję pobierania, z warstwą EVRF2007. Przyda się,
    gdyby NMT nie pokrył całego obszaru.
-4. Tabele w opisie metody dotyczą powiatu cieszyńskiego; po zbudowaniu danych policz własne.
+4. Podgórzyn (21,4%) i Janowice Wielkie (52,3%) mają w ewidencji po jednej syrenie.
+   Do potwierdzenia z KM PSP, czy ewidencja jest kompletna.
 5. Model wymaga kalibracji pomiarami przy kilku syrenach.
 6. Wdrożenie na serwer: `deploy/compose.yml` (Caddy, HTTPS, hasło).
