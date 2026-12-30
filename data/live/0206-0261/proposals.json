@@ -6,7 +6,9 @@
   "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 12.0,
   "gmina": "Mysłakowice",
-  "new_population": 59.78
+  "new_population": 59.78,
+  "place": "punkt w luce, brak budynku",
+  "action": "walidacja_terenowa"
  },
  {
   "nr_ref": "NEW-22294",
@@ -15,7 +17,9 @@
   "moc_w": 900.0,
   "wysokosc_nad_terenem_m": 12.0,
   "gmina": "Janowice Wielkie",
-  "new_population": 163.98
+  "new_population": 163.98,
+  "place": "punkt w luce, brak budynku",
+  "action": "walidacja_terenowa"
  },
  {
   "nr_ref": "NEW-22450",
@@ -24,7 +28,9 @@
   "moc_w": 600.0,
   "wysokosc_nad_terenem_m": 12.0,
   "gmina": "Mysłakowice",
-  "new_population": 125.3
+  "new_population": 125.3,
+  "place": "school",
+  "action": "nowa_syrena"
  },
  {
   "nr_ref": "NEW-22300",
@@ -33,7 +39,9 @@
   "moc_w": 900.0,
   "wysokosc_nad_terenem_m": 12.0,
   "gmina": "Mysłakowice",
-  "new_population": 189.04
+  "new_population": 189.04,
+  "place": "transportation",
+  "action": "walidacja_terenowa"
  },
  {
   "nr_ref": "NEW-22631",
@@ -42,7 +50,9 @@
   "moc_w": 600.0,
   "wysokosc_nad_terenem_m": 12.0,
   "gmina": "Mysłakowice",
-  "new_population": 46.61
+  "new_population": 46.61,
+  "place": "office",
+  "action": "walidacja_terenowa"
  },
  {
   "nr_ref": "NEW-22365",
@@ -51,7 +61,9 @@
   "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 12.0,
   "gmina": "Mysłakowice",
-  "new_population": 34.84
+  "new_population": 34.84,
+  "place": "office",
+  "action": "walidacja_terenowa"
  },
  {
   "nr_ref": "NEW-22348",
@@ -60,7 +72,9 @@
   "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 12.0,
   "gmina": "Mysłakowice",
-  "new_population": 35.49
+  "new_population": 35.49,
+  "place": "transportation",
+  "action": "walidacja_terenowa"
  },
  {
   "nr_ref": "NEW-22093",
@@ -69,7 +83,9 @@
   "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 12.0,
   "gmina": "Jelenia Góra",
-  "new_population": 57.74
+  "new_population": 57.74,
+  "place": "office",
+  "action": "walidacja_terenowa"
  },
  {
   "nr_ref": "NEW-22696",
@@ -78,7 +94,9 @@
   "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 12.0,
   "gmina": "Kowary",
-  "new_population": 32.44
+  "new_population": 32.44,
+  "place": "office",
+  "action": "walidacja_terenowa"
  },
  {
   "nr_ref": "NEW-22434",
@@ -87,6 +105,8 @@
   "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 12.0,
   "gmina": "Mysłakowice",
-  "new_population": 15.74
+  "new_population": 15.74,
+  "place": "school",
+  "action": "walidacja_terenowa"
  }
 ]

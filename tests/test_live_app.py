@@ -168,12 +168,57 @@ def test_pdf_report(client):
         assert response.status_code == 200, response.text
         assert response.headers["content-type"] == "application/pdf"
         text = "\n".join(page.extract_text() for page in PdfReader(io.BytesIO(response.content)).pages)
-        for part in ("A <b> & B", "70 dB(A)", "Mapa pokrycia", "Mapa zmian", "S-0", "S-1"):
+        for part in ("A <b> & B", "70 dB(A)", "Mapa pokrycia", "Mapa zmian", "S-0", "S-1", "sposób montażu", "Szacunkowe koszty"):
             assert part in text
         assert ("N & <1>" in text) == bool(operations)
+        # Nowa syrena i wymiana na mocniejszą: 2 x 40 000 zł.
+        assert ("80\u00a0000\u00a0zł" in text.replace(" ", "\u00a0")) == bool(operations)
     assert client.post("/api/report", json={"threshold": 66}).status_code == 422
     bad = [{"operation": "disable", "nr_ref": "brak"}]
     assert client.post("/api/report", json={"operations": bad}).status_code == 422
+
+
+def test_pareto_stages():
+    from soia.live.report import _stages, _tick
+
+    assert _stages([50, 30, 15, 5]) == [(0.5, 1), (0.8, 2), (0.95, 3), (1.0, 4)]
+    assert _stages([100]) == [(1.0, 1)]
+    assert _stages([]) == _stages([0.0]) == []
+    assert [_tick(v, 5) for v in (5, 17_000, 30_000, 0.9)] == [1, 5_000, 10_000, 0.2]
+
+
+def test_report_costs(client):
+    from soia.live import report
+
+    engine = client.app.state.engine
+    sirens = engine.data.sirens
+    old = [dict(s) for s in sirens]
+    try:
+        for siren, gsm in zip(sirens, (False, False)):
+            siren["gsm"] = gsm
+        new = {"operation": "add", "moc_w": 600.0, "wysokosc_nad_terenem_m": 12.0}
+        spot, other = place(6000, 4000), place(6000, 5000)
+
+        def costs(*operations):
+            return report._Report(engine, list(operations), "", 65, 900, 5, True)._costs()
+        assert costs()["total"] == 2 * 5_000
+        # Doposażenie wszystkich syren daje cały zasięg, najpierw ta z większym zyskiem.
+        curve = report._Report(engine, [], "", 65, 900, 5, True)._gsm_curve()
+        covered = engine.baseline.summary["population"][0]["ge65"]
+        assert curve["start"] == 0 and sum(curve["gains"]) == pytest.approx(covered, abs=1)
+        assert curve["gains"] == sorted(curve["gains"], reverse=True)
+        # Dwie propozycje w jednym punkcie to jedna syrena; wyłączona nie wymaga integracji.
+        found = costs({**new, "nr_ref": "A", **spot}, {**new, "nr_ref": "B", **spot, "moc_w": 900.0},
+                      {**new, "nr_ref": "C", **other}, {"operation": "disable", "nr_ref": "S-0"})
+        assert [len(found[k]) for k in ("added", "stronger", "gsm")] == [2, 0, 1]
+        assert max(s["moc_w"] for s in found["added"]) == 900 and found["total"] == 85_000
+        # Mocniejsza syrena zastępuje integrację, słabsza nie jest zakupem.
+        assert costs({"operation": "update", "nr_ref": "S-0", "moc_w": 900.0})["total"] == 45_000
+        assert costs({"operation": "update", "nr_ref": "S-0", "wysokosc_nad_terenem_m": 15.0})["total"] == 10_000
+    finally:
+        for siren, before in zip(sirens, old):
+            siren.clear()
+            siren.update(before)
 
 
 def test_missing_dataset_has_actionable_error(tmp_path):

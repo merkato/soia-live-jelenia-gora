@@ -7,6 +7,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Piechowice",
   "in_powiat": true
  },
@@ -18,6 +19,7 @@
   "wysokosc_nad_terenem_m": 18.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Wojcieszów",
   "in_powiat": false
  },
@@ -29,6 +31,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": true,
   "gmina": "Karpacz",
   "in_powiat": true
  },
@@ -40,6 +43,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": true,
   "gmina": "Karpacz",
   "in_powiat": true
  },
@@ -51,6 +55,7 @@
   "wysokosc_nad_terenem_m": 5.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Piechowice",
   "in_powiat": true
  },
@@ -62,6 +67,7 @@
   "wysokosc_nad_terenem_m": 4.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Piechowice",
   "in_powiat": true
  },
@@ -73,6 +79,7 @@
   "wysokosc_nad_terenem_m": 5.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Piechowice",
   "in_powiat": true
  },
@@ -84,6 +91,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Piechowice",
   "in_powiat": true
  },
@@ -95,6 +103,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Piechowice",
   "in_powiat": true
  },
@@ -106,6 +115,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Piechowice",
   "in_powiat": true
  },
@@ -117,6 +127,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -128,6 +139,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Stara Kamienica",
   "in_powiat": true
  },
@@ -139,6 +151,7 @@
   "wysokosc_nad_terenem_m": 5.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Stara Kamienica",
   "in_powiat": true
  },
@@ -150,6 +163,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Stara Kamienica",
   "in_powiat": true
  },
@@ -161,6 +175,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Stara Kamienica",
   "in_powiat": true
  },
@@ -172,6 +187,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Stara Kamienica",
   "in_powiat": true
  },
@@ -183,6 +199,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Pielgrzymka",
   "in_powiat": false
  },
@@ -194,6 +211,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Pielgrzymka",
   "in_powiat": false
  },
@@ -205,6 +223,7 @@
   "wysokosc_nad_terenem_m": 20.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Świerzawa",
   "in_powiat": false
  },
@@ -216,6 +235,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Świerzawa",
   "in_powiat": false
  },
@@ -227,6 +247,7 @@
   "wysokosc_nad_terenem_m": 5.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Świerzawa",
   "in_powiat": false
  },
@@ -238,6 +259,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Świerzawa",
   "in_powiat": false
  },
@@ -249,6 +271,7 @@
   "wysokosc_nad_terenem_m": 9.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Wleń",
   "in_powiat": false
  },
@@ -260,6 +283,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "KW PSP",
+  "gsm": true,
   "gmina": "Wleń",
   "in_powiat": false
  },
@@ -271,6 +295,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Wleń",
   "in_powiat": false
  },
@@ -282,6 +307,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "KW PSP",
+  "gsm": true,
   "gmina": "Wleń",
   "in_powiat": false
  },
@@ -293,6 +319,7 @@
   "wysokosc_nad_terenem_m": 15.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": true,
   "gmina": "Wleń",
   "in_powiat": false
  },
@@ -304,6 +331,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Wójt",
+  "gsm": true,
   "gmina": "Kamienna Góra",
   "in_powiat": false
  },
@@ -315,6 +343,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lubawka",
   "in_powiat": false
  },
@@ -326,6 +355,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Świerzawa",
   "in_powiat": false
  },
@@ -337,6 +367,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Świerzawa",
   "in_powiat": false
  },
@@ -348,6 +379,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Świerzawa",
   "in_powiat": false
  },
@@ -359,6 +391,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Kamienna Góra",
   "in_powiat": false
  },
@@ -370,6 +403,7 @@
   "wysokosc_nad_terenem_m": 11.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Marciszów",
   "in_powiat": false
  },
@@ -381,6 +415,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Gryfów Śląski",
   "in_powiat": false
  },
@@ -392,6 +427,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "KW PSP",
+  "gsm": true,
   "gmina": "Mirsk",
   "in_powiat": false
  },
@@ -403,6 +439,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Mirsk",
   "in_powiat": false
  },
@@ -414,6 +451,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Mirsk",
   "in_powiat": false
  },
@@ -425,6 +463,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Mirsk",
   "in_powiat": false
  },
@@ -436,6 +475,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Mirsk",
   "in_powiat": false
  },
@@ -447,6 +487,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "KW PSP",
+  "gsm": true,
   "gmina": "Mirsk",
   "in_powiat": false
  },
@@ -458,6 +499,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Mirsk",
   "in_powiat": false
  },
@@ -469,6 +511,7 @@
   "wysokosc_nad_terenem_m": 9.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Mirsk",
   "in_powiat": false
  },
@@ -480,6 +523,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Mirsk",
   "in_powiat": false
  },
@@ -491,6 +535,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Mirsk",
   "in_powiat": false
  },
@@ -502,6 +547,7 @@
   "wysokosc_nad_terenem_m": 30.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": true,
   "gmina": "Mirsk",
   "in_powiat": false
  },
@@ -513,6 +559,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lwówek Śląski",
   "in_powiat": false
  },
@@ -524,6 +571,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Bolków",
   "in_powiat": false
  },
@@ -535,6 +583,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Bolków",
   "in_powiat": false
  },
@@ -546,6 +595,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Bolków",
   "in_powiat": false
  },
@@ -557,6 +607,7 @@
   "wysokosc_nad_terenem_m": 15.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Bolków",
   "in_powiat": false
  },
@@ -568,6 +619,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Bolków",
   "in_powiat": false
  },
@@ -579,6 +631,7 @@
   "wysokosc_nad_terenem_m": 4.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Kamienna Góra",
   "in_powiat": false
  },
@@ -590,6 +643,7 @@
   "wysokosc_nad_terenem_m": 11.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lubomierz",
   "in_powiat": false
  },
@@ -601,6 +655,7 @@
   "wysokosc_nad_terenem_m": 9.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lubomierz",
   "in_powiat": false
  },
@@ -612,6 +667,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lubomierz",
   "in_powiat": false
  },
@@ -623,6 +679,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lubomierz",
   "in_powiat": false
  },
@@ -634,6 +691,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "KW PSP",
+  "gsm": true,
   "gmina": "Lubomierz",
   "in_powiat": false
  },
@@ -645,6 +703,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lubomierz",
   "in_powiat": false
  },
@@ -656,6 +715,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lubomierz",
   "in_powiat": false
  },
@@ -667,6 +727,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Przedsiębiorca",
+  "gsm": false,
   "gmina": "Lubomierz",
   "in_powiat": false
  },
@@ -678,6 +739,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lubomierz",
   "in_powiat": false
  },
@@ -689,6 +751,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lubomierz",
   "in_powiat": false
  },
@@ -700,6 +763,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "KW PSP",
+  "gsm": true,
   "gmina": "Lubomierz",
   "in_powiat": false
  },
@@ -711,6 +775,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lubomierz",
   "in_powiat": false
  },
@@ -722,6 +787,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Kamienna Góra",
   "in_powiat": false
  },
@@ -733,6 +799,7 @@
   "wysokosc_nad_terenem_m": 6.5,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Marciszów",
   "in_powiat": false
  },
@@ -744,6 +811,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Wójt",
+  "gsm": false,
   "gmina": "Podgórzyn",
   "in_powiat": true
  },
@@ -755,6 +823,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Janowice Wielkie",
   "in_powiat": true
  },
@@ -766,6 +835,7 @@
   "wysokosc_nad_terenem_m": 15.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": true,
   "gmina": "Karpacz",
   "in_powiat": true
  },
@@ -777,6 +847,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Karpacz",
   "in_powiat": true
  },
@@ -788,6 +859,7 @@
   "wysokosc_nad_terenem_m": 15.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Kowary",
   "in_powiat": true
  },
@@ -799,6 +871,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Kowary",
   "in_powiat": true
  },
@@ -810,6 +883,7 @@
   "wysokosc_nad_terenem_m": 15.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Wójt",
+  "gsm": false,
   "gmina": "Mysłakowice",
   "in_powiat": true
  },
@@ -821,6 +895,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Mysłakowice",
   "in_powiat": true
  },
@@ -832,6 +907,7 @@
   "wysokosc_nad_terenem_m": 14.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Mysłakowice",
   "in_powiat": true
  },
@@ -843,6 +919,7 @@
   "wysokosc_nad_terenem_m": 15.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Mysłakowice",
   "in_powiat": true
  },
@@ -854,6 +931,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Wójt",
+  "gsm": false,
   "gmina": "Mysłakowice",
   "in_powiat": true
  },
@@ -865,6 +943,7 @@
   "wysokosc_nad_terenem_m": 15.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -876,6 +955,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Szklarska Poręba",
   "in_powiat": true
  },
@@ -887,6 +967,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Szklarska Poręba",
   "in_powiat": true
  },
@@ -898,6 +979,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Szklarska Poręba",
   "in_powiat": true
  },
@@ -909,6 +991,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Szklarska Poręba",
   "in_powiat": true
  },
@@ -920,6 +1003,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -931,6 +1015,7 @@
   "wysokosc_nad_terenem_m": 9.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -942,6 +1027,7 @@
   "wysokosc_nad_terenem_m": 9.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -953,6 +1039,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -964,6 +1051,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -975,6 +1063,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -986,6 +1075,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -997,6 +1087,7 @@
   "wysokosc_nad_terenem_m": 9.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1008,6 +1099,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1019,6 +1111,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1030,6 +1123,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1041,6 +1135,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1052,6 +1147,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1063,6 +1159,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1074,6 +1171,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1085,6 +1183,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1096,6 +1195,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1107,6 +1207,7 @@
   "wysokosc_nad_terenem_m": 16.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1118,6 +1219,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1129,6 +1231,7 @@
   "wysokosc_nad_terenem_m": 5.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1140,6 +1243,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1151,6 +1255,7 @@
   "wysokosc_nad_terenem_m": 5.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1162,6 +1267,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1173,6 +1279,7 @@
   "wysokosc_nad_terenem_m": 5.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1184,6 +1291,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1195,6 +1303,7 @@
   "wysokosc_nad_terenem_m": 5.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1206,6 +1315,7 @@
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1217,6 +1327,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  },
@@ -1228,6 +1339,7 @@
   "wysokosc_nad_terenem_m": 5.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Jeżów Sudecki",
   "in_powiat": true
  },
@@ -1239,6 +1351,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Jeżów Sudecki",
   "in_powiat": true
  },
@@ -1250,6 +1363,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Jeżów Sudecki",
   "in_powiat": true
  },
@@ -1261,6 +1375,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Jeżów Sudecki",
   "in_powiat": true
  },
@@ -1272,6 +1387,7 @@
   "wysokosc_nad_terenem_m": 18.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "KW PSP",
+  "gsm": true,
   "gmina": "Kamienna Góra",
   "in_powiat": false
  },
@@ -1283,6 +1399,7 @@
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Kamienna Góra",
   "in_powiat": false
  },
@@ -1294,6 +1411,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Świerzawa",
   "in_powiat": false
  },
@@ -1305,6 +1423,7 @@
   "wysokosc_nad_terenem_m": 15.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": true,
   "gmina": "Kamienna Góra",
   "in_powiat": false
  },
@@ -1316,6 +1435,7 @@
   "wysokosc_nad_terenem_m": 24.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
+  "gsm": true,
   "gmina": "Kamienna Góra",
   "in_powiat": false
  },
@@ -1327,6 +1447,7 @@
   "wysokosc_nad_terenem_m": 5.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "KW PSP",
+  "gsm": true,
   "gmina": "Marciszów",
   "in_powiat": false
  },
@@ -1338,6 +1459,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Wójt",
+  "gsm": false,
   "gmina": "Kamienna Góra",
   "in_powiat": false
  },
@@ -1349,6 +1471,7 @@
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": false,
   "gmina": "Marciszów",
   "in_powiat": false
  },
@@ -1360,6 +1483,7 @@
   "wysokosc_nad_terenem_m": 9.5,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lubawka",
   "in_powiat": false
  },
@@ -1371,6 +1495,7 @@
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Jeżów Sudecki",
   "in_powiat": true
  },
@@ -1382,6 +1507,7 @@
   "wysokosc_nad_terenem_m": 9.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
+  "gsm": false,
   "gmina": "Lubawka",
   "in_powiat": false
  },
@@ -1393,6 +1519,7 @@
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Świerzawa",
   "in_powiat": false
  },
@@ -1404,6 +1531,7 @@
   "wysokosc_nad_terenem_m": 9.5,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
+  "gsm": true,
   "gmina": "Świeradów-Zdrój",
   "in_powiat": false
  },
@@ -1415,6 +1543,7 @@
   "wysokosc_nad_terenem_m": 11.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "KW PSP",
+  "gsm": true,
   "gmina": "Świeradów-Zdrój",
   "in_powiat": false
  },
@@ -1426,6 +1555,7 @@
   "wysokosc_nad_terenem_m": 11.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Prezydent Miasta",
+  "gsm": false,
   "gmina": "Jelenia Góra",
   "in_powiat": true
  }

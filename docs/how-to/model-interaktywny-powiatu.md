@@ -125,7 +125,14 @@ Przycisk **Pobierz raport PDF** tworzy raport z bieżącego scenariusza, także 
 - warianty rozbudowy: scenariusz z propozycjami V13 (opublikowanymi i policzonymi na BDOT10k)
   oraz z doborem dla wszystkich mieszkańców;
 - mapę pokrycia, mapę zmian, mapy V10 i mapę skutków każdej listy propozycji;
+- liczbę syren i sposób montażu w gminach (na budynku lub poza nim, oszacowane z BDOT10k);
+- szacunkowe koszty scenariusza i wariantów, także według gmin;
+- krzywe Pareto: koszt narastająco i liczba mieszkańców, osobno dla nowych syren i dla osprzętu GSM;
 - listę zmian, syren w obszarze, ograniczenia i źródła.
+
+Koszty używają stawek z „Analizy kierunkowej SOiA” KG PSP: 40 000 zł za nową syrenę i 5 000 zł
+za integrację syreny bez GSM (stałe `NEW_SIREN_PLN` i `GSM_PLN` w `report.py`). Wymiana na
+większą moc jest liczona jak nowa syrena, co jest założeniem tego projektu.
 
 Próg pochodzi z góry panelu, a liczba, moc i maszty z sekcji „Propozycje miejsc” (na początku
 5 miejsc po 900 W). Pierwszy raport trwa do minuty, bo liczy dobór miejsc. Mapy mają jako tło

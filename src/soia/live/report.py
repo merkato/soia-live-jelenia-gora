@@ -35,7 +35,7 @@ from reportlab.platypus import (
 )
 from shapely.geometry import shape
 
-from . import national
+from . import national, placement
 from .engine import THRESHOLDS, Engine, Result
 
 FONTS = (
@@ -59,6 +59,10 @@ MARKERS = {
     "edited": ("#e08a00", "syrena zmieniona"), "added": ("#0a7d0a", "syrena dodana"),
     "off": ("#ffffff", "syrena wyłączona"), "proposal": ("#ffffff", "propozycja (numer z tabeli)"),
 }
+# Stawki z „Analizy kierunkowej SOiA” KG PSP i MSWiA, wersja 2 z 10 maja 2026 r.
+NEW_SIREN_PLN, GSM_PLN, GSM_MAX_PLN = 40_000, 5_000, 10_000
+STAGES = (0.5, 0.8, 0.95, 1.0)     # etapy krzywej koszt i efekt, część możliwego efektu
+NO_BUILDING = ("maszt wolnostojący", "punkt w luce, brak budynku")
 SITE_NAMES = {
     "school": "szkoła", "kindergarten": "przedszkole", "office": "biuro lub urząd",
     "public": "budynek publiczny", "civic": "budynek publiczny", "fire_station": "remiza",
@@ -89,6 +93,10 @@ def _signed(value: float) -> str:
         return "0"
     color, sign = (UP, "+") if value > 0 else (DOWN, "−")
     return f'<font color="{color}">{sign}{_number(abs(value))}</font>'
+
+
+def _money(value: float) -> str:
+    return f"{_number(value)}\u00a0zł"
 
 
 def _share(row: dict[str, Any], threshold: int) -> str:
@@ -327,12 +335,132 @@ def _variants(engine: Engine, operations: list[dict], power: int, count: int,
     return variants
 
 
+def _stages(gains: list[float], shares: tuple[float, ...] = STAGES) -> list[tuple[float, int]]:
+    """Ile pierwszych pozycji daje kolejne części całego efektu; etapy bez nowych pozycji odpadają."""
+    total = np.cumsum(gains)
+    stages: list[tuple[float, int]] = []
+    for part in shares if len(total) and total[-1] > 0 else ():
+        n = int(np.searchsorted(total, part * total[-1] * (1 - 1e-9))) + 1
+        if stages and stages[-1][1] == n:
+            stages.pop()
+        stages.append((part, n))
+    return stages
+
+
+def _tick(limit: float, count: int) -> float:
+    """Okrągły odstęp osi: 1, 2 albo 5 razy potęga dziesięciu."""
+    base = 10 ** np.floor(np.log10(limit / count))
+    return float(next(base * k for k in (1, 2, 5, 10) if base * k * count >= limit * (1 - 1e-9)))
+
+
+class _Curve(Flowable):
+    """Efekt narastająco wobec kosztu narastająco, od najbardziej opłacalnej pozycji."""
+
+    LEFT, BOTTOM = 44, 30
+
+    def __init__(self, report: _Report, curve: dict[str, Any], height: float):
+        super().__init__()
+        self.report, self.curve = report, curve
+        self.width, self.height = report.width, height
+        # Jedna krzywa bez punktów porównawczych nie potrzebuje legendy.
+        self.top = 32 if curve["points"] else 18
+
+    def wrap(self, *_: float) -> tuple[float, float]:
+        return self.width, self.height
+
+    def draw(self) -> None:
+        c, curve, regular = self.canv, self.curve, self.report.regular
+        price, total = curve["price"], [0.0, *np.cumsum(curve["gains"])]
+        # Ostatni procent efektu to długi płaski ogon, który tylko ścisnąłby początek krzywej.
+        shown = _stages(curve["gains"], (0.99,))[0][1]
+        points = curve["points"]
+        x_max = max([shown * price, *(p["cost"] for p in points)]) * 1.02
+        y_max = max([total[-1], *(p["gain"] for p in points)]) * 1.06
+        w, h = self.width - self.LEFT - 8, self.height - self.BOTTOM - self.top
+
+        def at(cost: float, people: float) -> tuple[float, float]:
+            return self.LEFT + cost / x_max * w, self.BOTTOM + max(people, 0) / y_max * h
+        c.setFont(regular, 7)
+        c.setLineWidth(0.4)
+        step = _tick(y_max, 5)
+        for i in range(int(y_max / step) + 1):
+            _, y = at(0, i * step)
+            c.setStrokeColor(LINE)
+            c.line(self.LEFT, y, self.LEFT + w, y)
+            c.setFillColor(MUTED)
+            c.drawRightString(self.LEFT - 5, y - 2.5, _number(i * step))
+        step = _tick(x_max / 1000, 8)
+        for i in range(int(x_max / 1000 / step) + 1):
+            x, _ = at(i * step * 1000, 0)
+            c.line(x, self.BOTTOM, x, self.BOTTOM - 3)
+            c.drawCentredString(x, self.BOTTOM - 11, _number(i * step))
+        c.drawRightString(self.LEFT + w, 6, "koszt narastająco, tys. zł")
+        c.drawString(0, self.height - self.top + 9, curve["axis"])
+
+        path = c.beginPath()
+        path.moveTo(*at(0, 0))
+        for n in range(1, shown + 1):
+            path.lineTo(*at(n * price, total[n]))
+        c.setStrokeColor(colors.HexColor(COVERAGE[3][0]))
+        c.setLineWidth(2)
+        c.setLineJoin(1)
+        c.drawPath(path, stroke=1, fill=0)
+
+        for part, n in _stages(curve["gains"]):
+            if n > shown:
+                continue
+            x, y = at(n * price, total[n])
+            self._mark(x, y, "", COVERAGE[3][0])
+            c.setFillColor(INK)
+            c.setFont(regular, 7.5)
+            text = f"{part:.0%} efektu: {_number(n)} szt., {_money(n * price)}"
+            # Pod krzywą, po prawej stronie punktu, jest wolne miejsce; przy brzegu nad nią, po lewej.
+            wide = pdfmetrics.stringWidth(text, regular, 7.5)
+            tx, ty = (x + 6, y - 12) if x + 6 + wide <= self.width else (x - wide, y + 7)
+            c.setFillColor(colors.white)
+            c.rect(tx - 1, ty - 2, wide + 2, 9, stroke=0, fill=1)
+            c.setFillColor(INK)
+            c.drawString(tx, ty, text)
+        for p in points:
+            self._mark(*at(p["cost"], p["gain"]), p["letter"])
+
+        x, y = 0.0, self.height - 8
+        for letter, label in (("", curve["name"]), *((p["letter"], p["name"]) for p in points)) if points else ():
+            self._mark(x + 5, y + 2.5, letter, None if letter else COVERAGE[3][0])
+            c.setFillColor(INK)
+            c.setFont(regular, 7.5)
+            c.drawString(x + 14, y, label)
+            x += 30 + pdfmetrics.stringWidth(label, regular, 7.5)
+
+    def _mark(self, x: float, y: float, letter: str, fill: str | None = None) -> None:
+        c = self.canv
+        c.setLineWidth(1)
+        c.setStrokeColor(colors.white if fill else INK)
+        c.setFillColor(colors.HexColor(fill) if fill else colors.white)
+        c.circle(x, y, 4 if fill else 5.5, stroke=1, fill=1)
+        if letter:
+            c.setFillColor(INK)
+            c.setFont(self.report.bold, 6.5)
+            c.drawCentredString(x, y - 2.3, letter)
+
+
+def _places(items: list[dict]) -> dict[tuple[float, float], dict]:
+    """Miejsca montażu: kilka propozycji w tym samym punkcie to jedna syrena, o największej mocy."""
+    places: dict[tuple[float, float], dict] = {}
+    for item in items:
+        key = (item["lon"], item["lat"])
+        if key not in places or item["moc_w"] > places[key]["moc_w"]:
+            places[key] = item
+    return places
+
+
 class _Report:
     def __init__(self, engine: Engine, operations: list[dict], name: str, threshold: int,
                  power: int, count: int, masts: bool):
         self.engine, self.operations, self.name, self.t = engine, operations, name, threshold
         self.base, self.now = engine.baseline, engine.evaluate(operations)
         self.changed = bool(operations)
+        self.power, self.masts = power, masts
         self.variants = _variants(engine, operations, power, count, masts)
         self.regular, self.bold = _fonts()
         self.atlas = _Atlas(engine, self.regular, self.bold)
@@ -458,7 +586,9 @@ class _Report:
             Paragraph(f"Warianty rozbudowy, co najmniej {t} dB(A)", self.h2),
             self._variant_table(),
             Paragraph("Każdy wariant to ten scenariusz z włączonymi wszystkimi propozycjami z danej listy. "
-                      "Listy mają różną liczbę i moc syren, więc porównuj też zysk na jedną syrenę.", self.small),
+                      "Listy mają różną liczbę i moc syren, więc porównuj też zysk na jedną syrenę. Propozycje w tym "
+                      "samym punkcie są wyceniane jako jedna syrena. Założenia do kosztów są w rozdziale "
+                      "„Szacunkowe koszty”.", self.small),
         ]
         return out
 
@@ -466,20 +596,21 @@ class _Report:
         t = self.t
         key = f"ge{t}"
         now = self.now.summary
-        rows = [["Ten scenariusz", "–", _share(now["population"][0], t), "–", "–",
+        rows = [["Ten scenariusz", "–", _share(now["population"][0], t), "–", "–", "–",
                  _share(now["v10_bdot"], t) if self.has_v10_bdot else "–"]]
         for variant in self.variants:
             if variant["result"] is None:
-                rows.append([variant["name"], "0", "brak propozycji", "–", "–", "–"])
+                rows.append([variant["name"], "0", "brak propozycji", "–", "–", "–", "–"])
                 continue
             summary, count = variant["result"].summary, len(variant["proposals"])
             gain = summary["population"][0][key] - now["population"][0][key]
             rows.append([
                 variant["name"], str(count), _share(summary["population"][0], t), _signed(gain),
-                _number(gain / count), _share(summary["v10_bdot"], t) if self.has_v10_bdot else "–",
+                _number(gain / count), _money(NEW_SIREN_PLN * len(_places(variant["proposals"]))),
+                _share(summary["v10_bdot"], t) if self.has_v10_bdot else "–",
             ])
         return self._table(["Wariant", "Nowe syreny", "Model terenowy", "Zysk, os.", "Na syrenę, os.",
-                            "V10 z BDOT10k"], rows, [4, 1.8, 2.2, 1.7, 2, 2])
+                            "Koszt nowych syren", "V10 z BDOT10k"], rows, [3.7, 1.3, 1.6, 1.4, 1.5, 2, 1.7])
 
     def gminy(self) -> list:
         t, key = self.t, f"ge{self.t}"
@@ -596,6 +727,256 @@ class _Report:
                              "dachu. Wysokość montażu propozycji przyjęto jako 12 m.", self.small))
         return out
 
+    # -- syreny, montaż i koszty -------------------------------------------------------------
+
+    def _gmina(self, item: dict) -> str | None:
+        """Gmina według położenia; None poza obszarem."""
+        found = self.engine.gmina_at(item["lon"], item["lat"])
+        return found["nazwa"] if found else None
+
+    def _on_building(self, item: dict) -> bool:
+        cell = self.engine.data.surface_grid.index(*self.engine.project(item["lon"], item["lat"]))
+        return bool(cell and self.engine.data.built[cell])
+
+    def mounting(self) -> list:
+        sirens = [{**self.engine.by_ref.get(s["nr_ref"], {}), **{k: v for k, v in s.items() if v is not None}}
+                  for s in self.now.active]
+        sirens = [{**s, "_gmina": gmina} for s in sirens if (gmina := self._gmina(s))]
+        kinds = sorted({s.get("rodzaj_syreny") or "" for s in sirens})
+        names = [escape(SIREN_KINDS.get(kind, kind) or "brak danych") for kind in kinds]
+        powers = sorted({s["moc_w"] for s in sirens})
+
+        def row(label: str, items: list[dict]) -> list[str]:
+            heights = [s["wysokosc_nad_terenem_m"] for s in items]
+            built = sum(self._on_building(s) for s in items)
+            text = "–"
+            if heights:
+                text = " / ".join(_number(v, 1).removesuffix(",0")
+                                  for v in (min(heights), float(np.median(heights)), max(heights)))
+            return [label, _number(len(items)),
+                    *(_number(sum((s.get("rodzaj_syreny") or "") == kind for s in items)) for kind in kinds),
+                    text, _number(built), _number(len(items) - built)]
+        gminy = [g["nazwa"] for g in self.meta["gminy"]]
+        return [
+            PageBreak(), Paragraph("Liczba syren i sposób montażu", self.h1),
+            Paragraph(f"Syreny działające w tym scenariuszu, w granicach obszaru: <b>{len(sirens)}</b>.", self.text),
+            self._table(["Gmina", "Syreny", *names, "Wysokość [m]: min. / mediana / maks.", "Na budynku",
+                         "Poza budynkiem"],
+                        [row("Razem", sirens),
+                         *(row(escape(g), [s for s in sirens if s["_gmina"] == g]) for g in gminy)],
+                        [2.8, 1.2, *[1.9] * len(kinds), 2.9, 1.5, 1.7], strong=(0,)),
+            Paragraph("Ewidencja podaje wysokość montażu, ale nie jego sposób. „Na budynku” to oszacowanie: "
+                      "współrzędne syreny wypadają w obrysie budynku z BDOT10k (kratka 10 m). „Poza budynkiem” "
+                      "oznacza maszt, słup albo niedokładne współrzędne i wymaga sprawdzenia na miejscu.", self.small),
+            Paragraph("Moc syren", self.h2),
+            self._table(["Rodzaj", *(f"{_number(p)} W" for p in powers), "Razem"], [
+                [name, *(_number(sum(s["moc_w"] == p and (s.get("rodzaj_syreny") or "") == kind for s in sirens))
+                         for p in powers), _number(sum((s.get("rodzaj_syreny") or "") == kind for s in sirens))]
+                for kind, name in zip(kinds, names)], [3, *[1.4] * len(powers), 1.4]),
+        ]
+
+    def _costs(self) -> dict[str, Any]:
+        """Pozycje kosztowe scenariusza jako listy syren, żeby dało się je zliczyć także w gminach."""
+        base = self.engine.by_ref
+        added = list(_places([op for op in self.operations if op["operation"] == "add"]).values())
+        stronger = [{**base[op["nr_ref"]], **{k: v for k, v in op.items() if v is not None}}
+                    for op in self.operations if op["operation"] == "update"
+                    and (op.get("moc_w") or 0) > base[op["nr_ref"]]["moc_w"]]
+        replaced = {s["nr_ref"] for s in stronger}
+        known = any("gsm" in s for s in self.engine.data.sirens)
+        silent = [s for s in self.now.active if s["nr_ref"] in base and s["nr_ref"] not in replaced
+                  and base[s["nr_ref"]].get("gsm") is False and self._gmina(s)]
+        return {"added": added, "stronger": stronger, "gsm": silent, "gsm_known": known,
+                "total": NEW_SIREN_PLN * (len(added) + len(stronger)) + GSM_PLN * len(silent)}
+
+    def costs(self) -> list:
+        t, key = self.t, f"ge{self.t}"
+        cost = self._costs()
+        added, stronger, silent = cost["added"], cost["stronger"], cost["gsm"]
+        rows = [
+            ["Nowe syreny dodane w scenariuszu", _number(len(added)), _money(NEW_SIREN_PLN),
+             _money(NEW_SIREN_PLN * len(added))],
+            ["Wymiana na syrenę większej mocy (założenie: jak nowa)", _number(len(stronger)),
+             _money(NEW_SIREN_PLN), _money(NEW_SIREN_PLN * len(stronger))],
+            ["Integracja działających syren bez GSM", _number(len(silent)) if cost["gsm_known"] else "brak danych",
+             _money(GSM_PLN), _money(GSM_PLN * len(silent))],
+            ["Razem", "", "", _money(cost["total"])],
+        ]
+        out = [
+            PageBreak(), Paragraph("Szacunkowe koszty", self.h1),
+            Paragraph("Stawki pochodzą z „Analizy kierunkowej SOiA” KG PSP i MSWiA (wersja 2 z 10 maja 2026 r.): "
+                      f"{_money(NEW_SIREN_PLN)} za nową dużą syrenę, bez względu na moc, i {_money(GSM_PLN)} za "
+                      "integrację istniejącej syreny bez GSM.", self.text),
+            Paragraph("Ten scenariusz", self.h2),
+            self._table(["Pozycja", "Liczba", "Stawka", "Koszt"], rows, [5.6, 1.5, 1.7, 2], strong=(3,)),
+        ]
+        if silent:
+            out.append(Paragraph(
+                f"KG PSP podaje dla modernizacji przedział 5–10 tys. zł. Przy górnej stawce integracja kosztowałaby "
+                f"{_money(GSM_MAX_PLN * len(silent))}, a całość "
+                f"{_money(cost['total'] + (GSM_MAX_PLN - GSM_PLN) * len(silent))}.", self.small))
+
+        rows, per_gmina = [], []
+        now = self.now.summary["population"][0][key]
+        for variant in self.variants:
+            places = _places(variant["proposals"])
+            price = NEW_SIREN_PLN * len(places)
+            per_gmina.append(Counter(self._gmina(item) for item in places.values()))
+            if variant["result"] is None:
+                rows.append([variant["name"], "0", "–", "–", _money(0), _money(cost["total"]), "–"])
+                continue
+            gain = variant["result"].summary["population"][0][key] - now
+            loose = sum(item.get("place") in NO_BUILDING for item in places.values())
+            named = all(item.get("place") for item in places.values())
+            rows.append([
+                variant["name"], _number(len(places)), _number(len(places) - loose) if named else "–",
+                _number(loose) if named else "–", _money(price), _money(cost["total"] + price),
+                _money(price / gain) if gain > 0 else "–",
+            ])
+        out += [
+            Paragraph("Warianty rozbudowy", self.h2),
+            self._table(["Dodatkowo", "Miejsca", "Na budynku", "Maszt lub brak budynku", "Koszt nowych syren",
+                         "Razem ze scenariuszem", "Koszt na nową osobę"], rows, [3.2, 1.3, 1.5, 1.8, 2, 2.1, 1.8]),
+            Paragraph(f"„Miejsca” liczą propozycje w tym samym punkcie jako jedną syrenę. „Nowa osoba” to mieszkaniec, "
+                      f"który w modelu terenowym zyskuje zasięg co najmniej {t} dB(A).{self._kg_note()}", self.small),
+            Paragraph("Koszty według gmin", self.h2),
+        ]
+        scenario = Counter(self._gmina(s) for s in (*added, *stronger))
+        gsm = Counter(self._gmina(s) for s in silent)
+
+        def line(label: str, new: int, quiet: int, extra: list[int]) -> list[str]:
+            return [label, _money(NEW_SIREN_PLN * new), _money(GSM_PLN * quiet),
+                    _money(NEW_SIREN_PLN * new + GSM_PLN * quiet), *(_money(NEW_SIREN_PLN * n) for n in extra)]
+        gminy = [g["nazwa"] for g in self.meta["gminy"]]
+        table = [line("Razem", len(added) + len(stronger), len(silent), [sum(c.values()) for c in per_gmina]),
+                 *(line(escape(g), scenario[g], gsm[g], [c[g] for c in per_gmina]) for g in gminy)]
+        outside = scenario[None]
+        if outside:
+            table.append(line("Poza obszarem", outside, 0, [0] * len(per_gmina)))
+        short = {"N": "Dodatkowo: V13 krajowa", "V": "Dodatkowo: V13 na BDOT10k", "D": "Dodatkowo: dobór"}
+        out += [
+            self._table(["Gmina", "Nowe i wymieniane", "Integracja GSM", "Razem scenariusz",
+                         *(short[v["letter"]] for v in self.variants)], table,
+                        [2.8, 1.9, 1.8, 1.9, *[2] * len(self.variants)], strong=(0,)),
+            Paragraph("To szacunek do rozmowy o zakresie, a nie kosztorys. KG PSP zastrzega, że stawki wymagają "
+                      "uściślenia w studium wykonalności. Dokument nie określa, czy zawierają VAT, montaż i maszt, ani "
+                      "nie podaje kosztu demontażu i przeniesienia syreny, więc te pozycje nie są policzone. Nie ma tu "
+                      "też kosztów APN, LoRa/TETRA i utrzymania.", self.small),
+        ]
+        return out
+
+    # -- koszt i efekt ------------------------------------------------------------------------
+
+    def _new_curve(self) -> dict[str, Any] | None:
+        """Kolejne nowe syreny z doboru dla wszystkich, aż następna nie obejmie ani jednej osoby."""
+        engine = self.engine
+        if engine.data.v10_loss is None or engine.data.risk is None:
+            return None
+        found = engine.place(self.operations, "all", self.power, len(engine.data.gmina.ravel()), self.masts)
+        now = self.now.summary["population"][0]["ge65"]
+        return {
+            "name": "Dobór dla wszystkich", "price": NEW_SIREN_PLN, "axis": "nowi mieszkańcy w zasięgu 65 dB(A)",
+            "gains": [item["new_population"] for item in found["proposals"]], "start": now,
+            "points": [{
+                "letter": v["letter"], "name": v["name"], "cost": NEW_SIREN_PLN * len(_places(v["proposals"])),
+                "gain": v["result"].summary["population"][0]["ge65"] - now,
+            } for v in self.variants if v["letter"] != "D" and v["result"] is not None],
+        }
+
+    def _gsm_curve(self) -> dict[str, Any] | None:
+        """Doposażanie działających syren w GSM, od obejmującej najwięcej osób bez takiej syreny."""
+        engine, cost = self.engine, self._costs()
+        if not cost["gsm"]:
+            return None
+        population = np.where(engine.mask, engine.data.population, 0).astype(np.float64)
+        index = np.arange(population.size).reshape(population.shape)
+
+        def cells(siren: dict) -> np.ndarray:
+            fp = engine.footprint(siren)
+            rows, cols = fp.levels.shape
+            window = index[fp.row0 : fp.row0 + rows, fp.col0 : fp.col0 + cols]
+            return window[fp.levels >= engine.codes[THRESHOLDS[0]]]
+        # Nowe i wymienione syreny mają już GSM, tak jak w zestawieniu kosztów.
+        replaced = {s["nr_ref"] for s in cost["stronger"]}
+        left = population.ravel().copy()
+        for siren in self.now.active:
+            known = engine.by_ref.get(siren["nr_ref"], {})
+            if known.get("gsm") is not False or siren["nr_ref"] in replaced:
+                left[cells(siren)] = 0
+        chosen = placement.choose([cells(s) for s in cost["gsm"]], left, len(cost["gsm"]))
+        return {
+            "name": "Integracja syren bez GSM", "price": GSM_PLN, "points": [],
+            "axis": "dodatkowi mieszkańcy w zasięgu syreny z GSM", "gains": [gain for _, gain in chosen],
+            "start": float(population.sum() - left.sum()), "available": len(cost["gsm"]),
+        }
+
+    def _stage_table(self, curve: dict[str, Any], unit: str, reach: str) -> Table:
+        people = self.now.summary["population"][0]["total"]
+        total, rows, before = [0.0, *np.cumsum(curve["gains"])], [], 0
+        for part, n in _stages(curve["gains"]):
+            step = total[n] - total[before]
+            rows.append([
+                f"{part:.0%}", _number(n), _money(n * curve["price"]), _number(total[n]),
+                f"{_number(100 * (curve['start'] + total[n]) / people, 1)}%",
+                "–" if step <= 0 else _money(each) if (each := (n - before) * curve["price"] / step) >= 10
+                else f"{_number(each, 1)}\u00a0zł",
+            ])
+            before = n
+        return self._table(["Część możliwego efektu", unit, "Koszt narastająco", "Mieszkańcy narastająco", reach,
+                            "Koszt na osobę w tym etapie"], rows, [2, 1.5, 2, 2, 2.2, 2.2])
+
+    def pareto(self) -> list:
+        new, gsm = self._new_curve(), self._gsm_curve()
+        curves = [curve for curve in (new, gsm) if curve and sum(curve["gains"]) > 0]
+        if not curves:
+            return []
+        out = [
+            PageBreak(), Paragraph("Koszt i efekt: krzywa Pareto", self.h1),
+            Paragraph("Pozycje są ułożone od tej, która obejmuje najwięcej nowych osób. Im bardziej płaska krzywa, "
+                      "tym mniej osób przybywa za te same pieniądze.", self.text),
+        ]
+        if new in curves:
+            n = _stages(new["gains"], (0.8,))[0][1]
+            out += [
+                Paragraph("Nowe syreny", self.h2),
+                Paragraph(f"80% możliwego efektu daje pierwsze <b>{n}</b> z {len(new['gains'])} miejsc, za "
+                          f"<b>{_money(n * NEW_SIREN_PLN)}</b>.", self.text),
+                _Curve(self, new, 192), self._stage_table(new, "Nowe syreny", "Zasięg w obszarze"),
+                Paragraph(f"Model terenowy, próg 65 dB(A), każda nowa syrena {_number(self.power)} W za "
+                          f"{_money(NEW_SIREN_PLN)}. Lista kończy się, gdy następne miejsce nie obejmie już ani jednej "
+                          "nowej osoby. Litery oznaczają gotowe listy V13, policzone tym samym modelem; V13 wybiera "
+                          "miejsca w strefach powodziowych, więc ma inny cel.", self.small),
+            ]
+        if gsm in curves:
+            n, count = _stages(gsm["gains"], (0.8,))[0][1], len(gsm["gains"])
+            rest = gsm["available"] - count
+            note = (f" Pozostałe syreny bez GSM ({rest}) nie obejmują nikogo więcej, ale dają rezerwę na wypadek awarii."
+                    if rest else "")
+            out += [
+                Paragraph("Osprzęt: integracja istniejących syren", self.h2),
+                Paragraph(f"80% możliwego efektu daje pierwsze <b>{n}</b> z {gsm['available']} syren bez GSM, za "
+                          f"<b>{_money(n * GSM_PLN)}</b>.", self.text),
+                _Curve(self, gsm, 145), self._stage_table(gsm, "Syreny", "W zasięgu syreny z GSM"),
+                Paragraph(f"Stawka KG PSP {_money(GSM_PLN)} obejmuje moduł, uruchomienie i integrację. Osprzęt nie "
+                          "zwiększa zasięgu dźwięku. Efektem jest tu liczba mieszkańców, których syrenę można uruchomić "
+                          f"przez GSM.{note}", self.small),
+            ]
+        out.append(Paragraph("Na wykresach pominięto ostatni 1% efektu.", self.small))
+        return out
+
+    def _kg_note(self) -> str:
+        """KG PSP wycenia tylko kandydatów z decyzją „nowa syrena”; resztę kieruje do sprawdzenia."""
+        notes = []
+        for variant in self.variants:
+            items = [item for item in variant["proposals"] if item.get("action")]
+            if items:
+                buy = sum(item["action"] == "nowa_syrena" for item in items)
+                notes.append(f"{variant['name']}: {buy} z {len(items)}")
+        if not notes:
+            return ""
+        return (" Tutaj wyceniono wszystkie miejsca. Metoda KG PSP zaleca od razu zakup tylko części z nich ("
+                + escape("; ".join(notes)) + "), a pozostałe najpierw do sprawdzenia w terenie, bez kosztu zakupu.")
+
     def sirens(self) -> list:
         operations = {op["nr_ref"]: op["operation"] for op in self.operations}
         only, active = self.now.summary["only_covered_by"], {s["nr_ref"]: s for s in self.now.active}
@@ -655,7 +1036,7 @@ class _Report:
 
     def build(self) -> bytes:
         story = [*self.summary(), KeepTogether(self.gminy()), *self.changes(), *self.maps(), *self.proposals(),
-                 *self.sirens(), *self.method()]
+                 *self.mounting(), *self.costs(), *self.pareto(), *self.sirens(), *self.method()]
         buffer = io.BytesIO()
         SimpleDocTemplate(
             buffer, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=14 * mm, bottomMargin=16 * mm,

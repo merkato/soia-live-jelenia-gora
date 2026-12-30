@@ -45,6 +45,7 @@ def layers(tmp_path):
     gpd.GeoDataFrame({
         "candidate_id": [f"K{i}" for i in range(4)], "lat": wgs.y, "lon": wgs.x,
         "recommended_power_class_w": 600, "new_pop_ge65_proxy": 5.0,
+        "candidate_type": "gap_centroid", "recommended_action": "nowa_syrena",
         "gmina": frame["gmina"], "teryt_gmi": frame["teryt_gmi"],
     }, geometry=points, crs=2180).to_file(path, layer="candidates")
     return path
@@ -93,7 +94,7 @@ def test_prepare_builds_one_dataset(layers, tmp_path, monkeypatch):
     monkeypatch.setattr(prep, "table_path", lambda root, name: root / name)
     monkeypatch.setattr(prep, "read_csv", lambda path: [
         {"nr_ref": f"S{i}", "lat": p.y, "lon": p.x, "moc_w": "600", "wysokosc_nad_terenem_m": "10",
-         "rodzaj_syreny": "cyfrowa", "wlasciciel": "OSP", "gmina": "Alfa"} for i, p in enumerate(wgs)
+         "rodzaj_syreny": "cyfrowa", "wlasciciel": "OSP", "gsm_flag": str(i % 2), "gmina": "Alfa"} for i, p in enumerate(wgs)
     ])
     result = prep.prepare(
         ["0261", "0206"], data_root=tmp_path, manifest_path=tmp_path, cache=tmp_path,
@@ -106,6 +107,8 @@ def test_prepare_builds_one_dataset(layers, tmp_path, monkeypatch):
     assert float(data.population.sum()) == 111.5       # bez domu poza obszarem
     assert [s["in_powiat"] for s in data.sirens] == [True, True, True, False]
     assert {s["wlasciciel"] for s in data.sirens} == {"OSP"}
+    assert [s["gsm"] for s in data.sirens] == [False, True, False, True]
+    assert {(p["place"], p["action"]) for p in data.proposals} == {("punkt w luce, brak budynku", "nowa_syrena")}
     assert sorted(p["nr_ref"] for p in data.proposals) == ["K0", "K1", "K2"]
     levels = [f["properties"]["level"] for f in data.boundary["features"]]
     assert levels.count("powiat") == 2 and levels.count("gmina") == 3

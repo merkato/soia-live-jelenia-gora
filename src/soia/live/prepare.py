@@ -99,12 +99,17 @@ def _sirens(data_root: Path, area: Any, powiat: Any) -> list[dict[str, Any]]:
             "wysokosc_nad_terenem_m": float(row["wysokosc_nad_terenem_m"]),
             "rodzaj_syreny": row["rodzaj_syreny"],
             "wlasciciel": row["wlasciciel"],
+            "gsm": row["gsm_flag"] == "1",
             "gmina": row["gmina"],
             "in_powiat": bool(inside[i]),
         }
         for i, row in enumerate(rows)
         if near[i]
     ]
+
+
+# Kandydat bez budynku publicznego w pobliżu; nazwa jak w metodzie V13 liczonej w aplikacji.
+PROPOSAL_PLACES = {"gap_centroid": "punkt w luce, brak budynku"}
 
 
 def _proposals(layers: Path, codes: Sequence[str]) -> list[dict[str, Any]]:
@@ -119,6 +124,8 @@ def _proposals(layers: Path, codes: Sequence[str]) -> list[dict[str, Any]]:
             "wysokosc_nad_terenem_m": PROPOSAL_HEIGHT_M,
             "gmina": row.gmina,
             "new_population": float(row.new_pop_ge65_proxy),
+            "place": PROPOSAL_PLACES.get(row.candidate_type, row.candidate_type),
+            "action": row.recommended_action,
         }
         for row in frame.itertuples()
     ]
