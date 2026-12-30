@@ -94,6 +94,29 @@ class ScenarioStore:
             )
         return identifier
 
+    def replace(self, identifier: str, scenario: SavedScenario) -> bool:
+        with closing(self._connect()) as db, db:
+            return db.execute(
+                "UPDATE scenarios SET name=?, created=?, operations=? WHERE id=?",
+                (scenario.name, datetime.now(UTC).isoformat(timespec="seconds"),
+                 json.dumps(scenario.rows(), ensure_ascii=False), identifier),
+            ).rowcount > 0
+
+    def delete(self, identifier: str) -> bool:
+        with closing(self._connect()) as db, db:
+            return db.execute("DELETE FROM scenarios WHERE id=?", (identifier,)).rowcount > 0
+
+    def list(self) -> list[dict]:
+        """Zapisane analizy od ostatnio zapisanej; `created` to czas ostatniego zapisu."""
+        with closing(self._connect()) as db:
+            rows = db.execute(
+                "SELECT id,name,created,operations FROM scenarios ORDER BY created DESC, rowid DESC"
+            ).fetchall()
+        return [
+            {"id": row[0], "name": row[1], "created": row[2], "changes": len(json.loads(row[3]))}
+            for row in rows
+        ]
+
     def load(self, identifier: str) -> dict | None:
         with closing(self._connect()) as db:
             row = db.execute(
@@ -124,7 +147,11 @@ def create_app(data_dir: Path | None = None, state_dir: Path | None = None) -> F
     async def limit_body(request: Request, call_next):
         if int(request.headers.get("content-length") or 0) > MAX_BODY:
             return JSONResponse({"detail": "Zbyt duże żądanie"}, status_code=413)
-        return await call_next(request)
+        response = await call_next(request)
+        if request.url.path.startswith("/static/"):
+            # Po aktualizacji przeglądarka nie może łączyć nowej strony ze starym skryptem.
+            response.headers["Cache-Control"] = "no-cache"
+        return response
 
     @app.exception_handler(InventoryUpdateError)
     async def invalid_update(_: Request, error: InventoryUpdateError) -> JSONResponse:
@@ -224,6 +251,22 @@ def create_app(data_dir: Path | None = None, state_dir: Path | None = None) -> F
     def save(body: SavedScenario) -> dict:
         engine().apply(body.rows())
         return {"id": app.state.store.save(body)}
+
+    @app.get("/api/scenarios")
+    def saved_list() -> dict:
+        return {"scenarios": app.state.store.list()}
+
+    @app.put("/api/scenarios/{identifier}")
+    def replace(identifier: str, body: SavedScenario) -> dict:
+        engine().apply(body.rows())
+        if not app.state.store.replace(identifier, body):
+            raise HTTPException(404, "Nie ma takiego scenariusza")
+        return {"id": identifier}
+
+    @app.delete("/api/scenarios/{identifier}", status_code=204)
+    def delete(identifier: str) -> None:
+        if not app.state.store.delete(identifier):
+            raise HTTPException(404, "Nie ma takiego scenariusza")
 
     @app.get("/api/scenarios/{identifier}")
     def load(identifier: str) -> dict:

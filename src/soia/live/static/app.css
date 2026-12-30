@@ -27,11 +27,14 @@ button:disabled{opacity:.5;cursor:default}
 .link{border:0;padding:2px;background:none;color:var(--accent);text-decoration:underline}
 .check{display:block;margin-top:10px}
 .buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-#changes,#place-list{list-style:none;margin:0;padding:0}
-#changes li,#place-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
-#changes small,#place-list small{display:block;color:var(--muted)}
+#changes,#place-list,#analyses{list-style:none;margin:0;padding:0}
+#changes li,#place-list li,#analyses li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+#changes small,#place-list small,#analyses small{display:block;color:var(--muted)}
 #changes .link,#place-list .link:last-child{flex:none}
-#place-list .link:first-child{text-align:left;color:var(--ink);text-decoration:none}
+#place-list .link:first-child,#analyses .link:first-child{text-align:left;color:var(--ink);text-decoration:none}
+#analyses .link:first-child{flex:1;overflow-wrap:anywhere}
+#analyses .current .link:first-child{font-weight:600}
+#analyses small{font-weight:400}
 .field select{display:block;width:100%;margin-top:4px}
 #place-all{width:100%;margin-top:8px}
 #siren-filter{width:100%;margin:8px 0;padding:6px 8px;border:1px solid #b9c1cb;border-radius:5px}

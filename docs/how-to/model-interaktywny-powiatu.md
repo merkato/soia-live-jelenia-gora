@@ -100,6 +100,23 @@ W sekcji „Propozycje miejsc” są trzy sposoby wyboru:
 Oba przeliczane tryby uwzględniają zmiany w scenariuszu. Warstwa „V10 z BDOT10k” pokazuje
 model krajowy z karami według BDOT10k i też reaguje na zmiany.
 
+## Zapisywanie analiz
+
+Sekcja „Zapisane analizy” przechowuje dodane, wyłączone i zmienione syreny pod własną nazwą.
+
+- **Zapisz** nadpisuje otwartą analizę, a przy nowej pyta o nazwę. **Zapisz jako nową** tworzy
+  osobny wariant, a **Nowa analiza** wraca do stanu z ewidencji.
+- Kliknięcie nazwy na liście otwiera analizę. **Kopiuj link** daje jej stały adres.
+- Zapis jest w wolumenie Dockera `state`. Przeżywa restart i przebudowę kontenera oraz
+  aktualizację kodu. Usuwa go `docker compose down -v`, usunięcie wolumenu lub reset Docker Desktop,
+  dlatego ważne analizy zachowaj też jako plik przyciskiem **Eksport CSV**.
+- Niezapisana praca zostaje w przeglądarce, także po jej zamknięciu, ale tylko na tym komputerze
+  i pod tym samym adresem.
+- Zapis nie obejmuje wyników, tylko zmiany. Po aktualizacji danych lub modelu zasięg liczy się
+  od nowa i może się różnić. Zmiany dotyczące syren, których nie ma już w ewidencji, są pomijane
+  z komunikatem.
+- Nie zapisują się: wybrana warstwa, próg, położenie mapy ani propozycje niewłączone do scenariusza.
+
 ## Wdrożenie na serwerze (np. OVH)
 
 Wymagania: Docker z Compose, 2 GB RAM, 10 GB wolnego dysku, rekord DNS `A`
@@ -120,8 +137,8 @@ Wpisz domenę, użytkownika i hash (w apostrofach) do `deploy/.env`, a potem:
 docker compose up -d --build
 ```
 
-Cała aplikacja jest za hasłem. Zapisane scenariusze są w wolumenie `state`;
-kto ma hasło i link, może otworzyć scenariusz. Działa jeden proces aplikacji,
+Cała aplikacja jest za hasłem. Zapisane analizy są w wolumenie `state` i są wspólne:
+kto ma hasło, widzi je wszystkie, może je nadpisać i usunąć. Działa jeden proces aplikacji,
 bo wyniki scenariuszy są trzymane w jego pamięci.
 
 ## Przygotowanie danych od zera

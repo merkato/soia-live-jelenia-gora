@@ -68,11 +68,21 @@
     <ul id="changes"></ul>
     <p id="no-changes" class="muted">Kliknij syrenę, aby ją wyłączyć lub zmienić jej parametry.</p>
     <div class="buttons">
-      <button id="save">Zapisz i kopiuj link</button>
       <button id="export">Eksport CSV</button>
       <button id="import">Import CSV</button>
       <input id="file" type="file" accept=".csv,text/csv" hidden>
     </div>
+  </section>
+
+  <section>
+    <div class="row"><h2>Zapisane analizy</h2><button id="new-analysis" class="link" hidden>Nowa analiza</button></div>
+    <p id="analysis" class="muted"></p>
+    <div class="buttons">
+      <button id="save" class="primary">Zapisz</button>
+      <button id="save-as" hidden>Zapisz jako nową</button>
+    </div>
+    <ul id="analyses"></ul>
+    <p id="no-analyses" class="muted">Nie ma jeszcze zapisanych analiz.</p>
   </section>
 
   <section>

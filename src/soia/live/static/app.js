@@ -31,7 +31,7 @@ async function api(path, options = {}) {
       const body = await response.json();
       detail = typeof body.detail === "string" ? body.detail : "Niepoprawne dane: sprawdź moc, wysokość i położenie";
     } catch { /* odpowiedź bez JSON */ }
-    throw new Error(detail);
+    throw Object.assign(new Error(detail), { status: response.status });
   }
   return response;
 }
@@ -63,7 +63,8 @@ function toast(text) {
 async function refresh() {
   controller?.abort();
   const mine = (controller = new AbortController());
-  sessionStorage.setItem("soia-ops", JSON.stringify(operations()));
+  keepDraft();
+  drawAnalysis();
   drawMarkers();
   drawChanges();
   drawProposals();
@@ -307,7 +308,7 @@ function drawChanges() {
   $("change-count").textContent = ops.size ? `(${ops.size})` : "";
   $("no-changes").hidden = ops.size > 0;
   $("reset").hidden = !ops.size;
-  $("save").disabled = $("export").disabled = !ops.size;
+  $("export").disabled = !ops.size;
 }
 
 // -- lista z włącznikami --------------------------------------------------------
@@ -417,23 +418,123 @@ async function mapClick({ latlng }) {
 function loadOperations(list) {
   ops.clear();
   edits.clear();
-  for (const op of list) ops.set(op.nr_ref, op);
+  // Po aktualizacji danych syrena z zapisu może zniknąć z ewidencji, a dodana już w niej być.
+  const skipped = list.filter((op) => (op.operation === "add") === sirens.has(op.nr_ref));
+  for (const op of list) if (!skipped.includes(op)) ops.set(op.nr_ref, op);
   // Marker dodanej syreny może zmienić rolę lub położenie, więc rysujemy od nowa.
   for (const marker of markers.values()) marker.remove();
   markers.clear();
   refresh();
+  if (skipped.length) toast(`Pominięto zmiany niezgodne z aktualną ewidencją: ${skipped.map((op) => op.nr_ref).join(", ")}`);
+  return !skipped.length;
 }
 
-async function save() {
-  const name = prompt("Nazwa scenariusza", "Wariant 1");
+// -- zapisane analizy --------------------------------------------------------------
+// Zapis jest w bazie na serwerze, a szkic bieżącej pracy w przeglądarce.
+let analysis = null;            // otwarta analiza: { id, name, saved: operacje z chwili zapisu }
+let analyses = [];
+const DRAFT = "soia-draft";
+const dirty = () => JSON.stringify(operations()) !== (analysis?.saved ?? "[]");
+const mayDiscard = () => !dirty() || confirm("Bieżące zmiany nie są zapisane i przepadną. Kontynuować?");
+const hashId = () => location.hash.match(/^#s=([\w-]+)$/)?.[1];
+
+function setAnalysis(next) {
+  analysis = next;
+  history.replaceState(null, "", next ? `#s=${next.id}` : location.pathname);
+}
+
+function keepDraft() {
+  const text = JSON.stringify({ operations: operations(), analysis });
+  // Karta ma własny szkic; wspólny przydaje się po zamknięciu przeglądarki.
+  for (const storage of [sessionStorage, localStorage]) {
+    try { storage.setItem(DRAFT, text); } catch { /* brak miejsca lub blokada */ }
+  }
+}
+
+function readDraft() {
+  for (const storage of [sessionStorage, localStorage]) {
+    try {
+      const draft = JSON.parse(storage.getItem(DRAFT));
+      if (Array.isArray(draft?.operations)) return draft;
+    } catch { /* uszkodzony zapis */ }
+  }
+  try { return { operations: JSON.parse(sessionStorage.getItem("soia-ops")) ?? [], analysis: null }; }
+  catch { return { operations: [], analysis: null }; }
+}
+
+function drawAnalysis() {
+  const changed = dirty();
+  $("analysis").textContent = analysis
+    ? `Otwarta analiza: ${analysis.name}${changed ? " (niezapisane zmiany)" : ""}`
+    : changed ? "Zmiany nie są jeszcze zapisane jako analiza." : "Wprowadź zmiany i zapisz je pod własną nazwą.";
+  $("save").disabled = !changed;
+  $("save-as").hidden = !analysis;
+  $("new-analysis").hidden = !analysis && !ops.size;
+  const list = $("analyses");
+  list.replaceChildren();
+  for (const item of analyses) {
+    const li = document.createElement("li");
+    if (item.id === analysis?.id) li.className = "current";
+    const when = new Date(item.created).toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" });
+    li.innerHTML = `<button class="link" title="Otwórz">${esc(item.name)}<small>${esc(when)}, liczba zmian: ${nf.format(item.changes)}</small></button><button class="link">Kopiuj link</button><button class="link">Usuń</button>`;
+    const [open, copy, remove] = li.children;
+    open.onclick = () => openSaved(item.id);
+    copy.onclick = () => copyLink(item.id);
+    remove.onclick = () => removeAnalysis(item);
+    list.append(li);
+  }
+  $("no-analyses").hidden = analyses.length > 0;
+}
+
+async function loadAnalyses() {
+  try { analyses = (await (await api("/api/scenarios")).json()).scenarios; }
+  catch (error) { toast(error.message); }
+  drawAnalysis();
+}
+
+async function copyLink(id) {
+  const link = `${location.origin}/#s=${id}`;
+  try { await navigator.clipboard.writeText(link); toast("Link jest w schowku."); }
+  catch { prompt("Skopiuj link:", link); }
+}
+
+async function save(asNew) {
+  const target = asNew ? null : analysis;
+  const name = target ? target.name : prompt("Nazwa analizy", `Wariant ${analyses.length + 1}`)?.trim();
   if (!name) return;
+  const list = operations();
   try {
-    const { id } = await (await post("/api/scenarios", { name, operations: operations() })).json();
-    const link = `${location.origin}/#s=${id}`;
-    history.replaceState(null, "", `#s=${id}`);
-    try { await navigator.clipboard.writeText(link); toast("Zapisano. Link jest w schowku."); }
-    catch { prompt("Zapisano. Skopiuj link:", link); }
-  } catch (error) { toast(error.message); }
+    const body = JSON.stringify({ name, operations: list });
+    const { id } = await (await api(target ? `/api/scenarios/${target.id}` : "/api/scenarios",
+      { method: target ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body })).json();
+    setAnalysis({ id, name, saved: JSON.stringify(list) });
+    toast(`Zapisano: ${name}`);
+  } catch (error) {
+    if (target && error.status === 404) {
+      setAnalysis(null);
+      toast("Tę analizę usunięto. Zapisz zmiany jako nową.");
+    } else toast(error.message);
+  }
+  keepDraft();
+  await loadAnalyses();
+}
+
+async function removeAnalysis(item) {
+  if (!confirm(`Usunąć analizę „${item.name}”? Tego nie można cofnąć.`)) return;
+  try {
+    await api(`/api/scenarios/${item.id}`, { method: "DELETE" });
+    toast(`Usunięto: ${item.name}`);
+  } catch (error) { if (error.status !== 404) return toast(error.message); }
+  // Zmiany z usuniętej analizy zostają na mapie jako niezapisane.
+  if (analysis?.id === item.id) setAnalysis(null);
+  keepDraft();
+  await loadAnalyses();
+}
+
+function newAnalysis() {
+  if (!mayDiscard()) return;
+  setAnalysis(null);
+  loadOperations([]);
 }
 
 async function exportCsv() {
@@ -451,20 +552,28 @@ async function importCsv(event) {
   if (!file) return;
   try {
     const { operations: list } = await (await api("/api/import", { method: "POST", headers: { "Content-Type": "text/csv" }, body: file })).json();
-    loadOperations(list);
-    toast(`Wczytano zmiany: ${list.length}`);
+    if (!mayDiscard()) return;
+    setAnalysis(null);
+    if (loadOperations(list)) toast(`Wczytano zmiany: ${list.length}`);
   } catch (error) { toast(error.message); }
 }
 
-async function openSaved() {
-  const id = location.hash.match(/^#s=([\w-]+)$/)?.[1];
-  if (!id) return false;
+async function openSaved(id) {
+  if (!mayDiscard()) {
+    setAnalysis(analysis);
+    return;
+  }
   try {
     const saved = await (await api(`/api/scenarios/${id}`)).json();
-    loadOperations(saved.operations);
-    toast(`Scenariusz: ${saved.name}`);
-    return true;
-  } catch (error) { toast(error.message); return false; }
+    setAnalysis({ id, name: saved.name, saved: JSON.stringify(saved.operations) });
+    if (loadOperations(saved.operations)) toast(`Otwarto: ${saved.name}`);
+  } catch (error) {
+    if (error.status === 404 && analysis?.id === id) analysis = null;
+    setAnalysis(analysis);
+    keepDraft();
+    drawAnalysis();
+    toast(error.status === 404 ? "Tej analizy nie ma już na serwerze." : error.message);
+  }
 }
 
 async function start() {
@@ -504,16 +613,21 @@ async function start() {
   $("add").onclick = () => setAdding(!adding);
   $("show-proposals").onchange = drawMarkers;
   $("reset").onclick = () => { ops.clear(); edits.clear(); refresh(); };
-  $("save").onclick = save;
+  $("save").onclick = () => save(false);
+  $("save-as").onclick = () => save(true);
+  $("new-analysis").onclick = newAnalysis;
   $("export").onclick = exportCsv;
   $("import").onclick = () => $("file").click();
   $("file").onchange = importCsv;
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") setAdding(false); });
-  window.addEventListener("hashchange", openSaved);
-  if (!(await openSaved())) {
-    let previous = [];
-    try { previous = JSON.parse(sessionStorage.getItem("soia-ops")) ?? []; } catch { /* uszkodzony zapis */ }
-    loadOperations(previous);
-  }
+  window.addEventListener("hashchange", () => { const id = hashId(); if (id && id !== analysis?.id) openSaved(id); });
+  const draft = readDraft(), linked = hashId();
+  analysis = draft.analysis;
+  loadOperations(draft.operations);
+  const id = linked ?? analysis?.id;
+  // Niezapisane poprawki otwartej analizy mają pierwszeństwo przed wersją z serwera.
+  if (id && !(id === analysis?.id && dirty())) await openSaved(id);
+  else setAnalysis(analysis);
+  await loadAnalyses();
 }
 start().catch((error) => { $("subtitle").textContent = `Nie udało się uruchomić: ${error.message}`; });

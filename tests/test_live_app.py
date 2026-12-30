@@ -127,6 +127,36 @@ def test_saved_scenario_and_point(client):
     assert client.post("/api/point", json=place(1000, 50)).status_code == 422
 
 
+def test_saved_analyses_survive_restart_and_can_be_managed(client, tmp_path):
+    data = client.app.state.engine.data
+    save_dataset(data, tmp_path / "data")
+    disable = [{"operation": "disable", "nr_ref": "S-0"}]
+
+    def start():
+        return TestClient(create_app(tmp_path / "data", tmp_path / "state"))
+
+    with start() as first:
+        assert first.get("/api/scenarios").json() == {"scenarios": []}
+        ids = [first.post("/api/scenarios", json={"name": n, "operations": disable}).json()["id"]
+               for n in ("A", "B")]
+        bad = {"name": "A", "operations": [{"operation": "disable", "nr_ref": "brak"}]}
+        assert first.put(f"/api/scenarios/{ids[0]}", json=bad).status_code == 422
+        both = [*disable, {"operation": "disable", "nr_ref": "S-1"}]
+        assert first.put(f"/api/scenarios/{ids[0]}", json={"name": "A2", "operations": both}).json() == {"id": ids[0]}
+    with start() as second:
+        listed = {s["id"]: (s["name"], s["changes"]) for s in second.get("/api/scenarios").json()["scenarios"]}
+        assert listed == {ids[0]: ("A2", 2), ids[1]: ("B", 1)}
+        assert second.delete(f"/api/scenarios/{ids[1]}").status_code == 204
+        assert second.delete(f"/api/scenarios/{ids[1]}").status_code == 404
+        assert second.put(f"/api/scenarios/{ids[1]}", json={"name": "B", "operations": []}).status_code == 404
+        assert [s["id"] for s in second.get("/api/scenarios").json()["scenarios"]] == [ids[0]]
+
+
+def test_interface_files_are_revalidated(client):
+    for path in ("/", "/static/app.js", "/static/app.css"):
+        assert client.get(path).headers["cache-control"] == "no-cache"
+
+
 def test_missing_dataset_has_actionable_error(tmp_path):
     with pytest.raises(FileNotFoundError, match="soia live prepare"):
         load_dataset(tmp_path)

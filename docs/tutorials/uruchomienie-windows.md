@@ -94,12 +94,15 @@ Zamknięcie przeglądarki ani terminala nie zatrzymuje aplikacji. Aby ją zatrzy
 docker compose -f deploy/local.yml down
 ```
 
-Zapisane scenariusze zostają. Nie dopisuj do tego polecenia `-v`, bo to by je usunęło.
+Zapisane analizy zostają. Nie dopisuj do tego polecenia `-v`, bo to by je usunęło.
 
 ## Aktualizacja
 
 1. W GitHub Desktop kliknij **Fetch origin**, a jeśli pojawi się **Pull origin**, kliknij także to.
 2. Uruchom `uruchom.ps1` tak jak zwykle.
+
+Zapisane analizy zostają także po aktualizacji. Ważne warianty zachowaj dodatkowo jako plik
+przyciskiem **Eksport CSV**.
 
 ## Gdy coś nie działa
 
