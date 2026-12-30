@@ -537,13 +537,31 @@ function newAnalysis() {
   loadOperations([]);
 }
 
+function download(blob, name) {
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 async function exportCsv() {
   try {
-    const blob = await (await post("/api/export", { operations: operations() })).blob();
-    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `zmiany_syren_${config.teryt}.csv` });
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    download(await (await post("/api/export", { operations: operations() })).blob(), `zmiany_syren_${config.teryt}.csv`);
   } catch (error) { toast(error.message); }
+}
+
+async function makeReport() {
+  if (!$("place-count").checkValidity()) return toast("Liczba miejsc musi mieścić się w zakresie 1–30");
+  const button = $("report"), text = button.textContent;
+  button.disabled = true;
+  button.textContent = "Przygotowuję raport, do minuty…";
+  try {
+    const name = analysis ? `${analysis.name}${dirty() ? " (z niezapisanymi zmianami)" : ""}` : "";
+    const pdf = await (await post("/api/report", { operations: operations(), name, threshold: +$("threshold").value, moc_w: +$("place-power").value, count: +$("place-count").value, masts: $("place-masts").checked })).blob();
+    download(pdf, `raport_syren_${config.teryt}_${new Date().toLocaleDateString("sv")}.pdf`);
+    toast("Raport jest w pobranych plikach.");
+  } catch (error) { toast(error.message); }
+  button.disabled = false;
+  button.textContent = text;
 }
 
 async function importCsv(event) {
@@ -617,6 +635,7 @@ async function start() {
   $("save-as").onclick = () => save(true);
   $("new-analysis").onclick = newAnalysis;
   $("export").onclick = exportCsv;
+  $("report").onclick = makeReport;
   $("import").onclick = () => $("file").click();
   $("file").onchange = importCsv;
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") setAdding(false); });

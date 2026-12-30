@@ -7,6 +7,7 @@ import os
 import secrets
 import sqlite3
 import tempfile
+import threading
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, closing
 from datetime import UTC, datetime
@@ -24,6 +25,7 @@ from soia.inventory import InventoryUpdateError, read_updates
 
 from .dataset import load_dataset
 from .engine import Engine
+from .report import build_report
 
 STATIC = Path(__file__).with_name("static")
 CSV_FIELDS = [
@@ -62,6 +64,14 @@ class PointQuery(Scenario):
 
 class PlacementQuery(Scenario):
     mode: Literal["v13", "all"]
+    moc_w: Literal[300, 600, 900, 1200] = 900
+    count: int = Field(5, ge=1, le=30)
+    masts: bool = True
+
+
+class ReportQuery(Scenario):
+    name: str = Field("", max_length=160)
+    threshold: Literal[65, 70, 75] = 65
     moc_w: Literal[300, 600, 900, 1200] = 900
     count: int = Field(5, ge=1, le=30)
     masts: bool = True
@@ -140,6 +150,8 @@ def create_app(data_dir: Path | None = None, state_dir: Path | None = None) -> F
     app = FastAPI(title="SOIA live", lifespan=lifespan, docs_url="/api/docs", redoc_url=None)
     app.add_middleware(GZipMiddleware, minimum_size=2000)
 
+    report_lock = threading.Lock()
+
     def engine() -> Engine:
         return app.state.engine
 
@@ -205,6 +217,16 @@ def create_app(data_dir: Path | None = None, state_dir: Path | None = None) -> F
     @app.post("/api/placement")
     def place(body: PlacementQuery) -> dict:
         return engine().place(body.rows(), body.mode, body.moc_w, body.count, body.masts)
+
+    @app.post("/api/report")
+    def report(body: ReportQuery) -> Response:
+        # Raport trzyma w pamięci kilka map naraz, więc powstaje jeden na raz.
+        with report_lock:
+            pdf = build_report(
+                engine(), body.rows(), name=body.name, threshold=body.threshold,
+                power=body.moc_w, count=body.count, masts=body.masts,
+            )
+        return Response(pdf, media_type="application/pdf")
 
     @app.post("/api/export", response_class=PlainTextResponse)
     def export(body: Scenario) -> Response:

@@ -117,6 +117,20 @@ Sekcja „Zapisane analizy” przechowuje dodane, wyłączone i zmienione syreny
   z komunikatem.
 - Nie zapisują się: wybrana warstwa, próg, położenie mapy ani propozycje niewłączone do scenariusza.
 
+## Raport PDF
+
+Przycisk **Pobierz raport PDF** tworzy raport z bieżącego scenariusza, także niezapisanego:
+
+- pokrycie według modelu terenowego, V10 krajowego i V10 z BDOT10k, dla obszaru i gmin;
+- warianty rozbudowy: scenariusz z propozycjami V13 (opublikowanymi i policzonymi na BDOT10k)
+  oraz z doborem dla wszystkich mieszkańców;
+- mapę pokrycia, mapę zmian, mapy V10 i mapę skutków każdej listy propozycji;
+- listę zmian, syren w obszarze, ograniczenia i źródła.
+
+Próg pochodzi z góry panelu, a liczba, moc i maszty z sekcji „Propozycje miejsc” (na początku
+5 miejsc po 900 W). Pierwszy raport trwa do minuty, bo liczy dobór miejsc. Mapy mają jako tło
+cieniowany teren z danych aplikacji, więc raport nie wymaga internetu.
+
 ## Wdrożenie na serwerze (np. OVH)
 
 Wymagania: Docker z Compose, 2 GB RAM, 10 GB wolnego dysku, rekord DNS `A`

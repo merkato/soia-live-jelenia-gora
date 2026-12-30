@@ -157,6 +157,25 @@ def test_interface_files_are_revalidated(client):
         assert client.get(path).headers["cache-control"] == "no-cache"
 
 
+def test_pdf_report(client):
+    from pypdf import PdfReader
+
+    added = {"operation": "add", "nr_ref": "N & <1>", "moc_w": 600, "wysokosc_nad_terenem_m": 12,
+             **place(6000, 4000)}
+    for operations in ([], [added, {"operation": "disable", "nr_ref": "S-0"},
+                            {"operation": "update", "nr_ref": "S-1", "moc_w": 900}]):
+        response = client.post("/api/report", json={"operations": operations, "name": "A <b> & B", "threshold": 70})
+        assert response.status_code == 200, response.text
+        assert response.headers["content-type"] == "application/pdf"
+        text = "\n".join(page.extract_text() for page in PdfReader(io.BytesIO(response.content)).pages)
+        for part in ("A <b> & B", "70 dB(A)", "Mapa pokrycia", "Mapa zmian", "S-0", "S-1"):
+            assert part in text
+        assert ("N & <1>" in text) == bool(operations)
+    assert client.post("/api/report", json={"threshold": 66}).status_code == 422
+    bad = [{"operation": "disable", "nr_ref": "brak"}]
+    assert client.post("/api/report", json={"operations": bad}).status_code == 422
+
+
 def test_missing_dataset_has_actionable_error(tmp_path):
     with pytest.raises(FileNotFoundError, match="soia live prepare"):
         load_dataset(tmp_path)
