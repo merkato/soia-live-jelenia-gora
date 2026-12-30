@@ -37,6 +37,10 @@ docker compose -f deploy/local.yml up
 
 Interfejs działa pod adresem `http://localhost:8001` i nie jest widoczny z sieci.
 
+Popup syreny na mapie i lista „Włączone syreny” podają jej rodzaj i właściciela. Ewidencja
+zna tylko podział na syreny analogowe i cyfrowe: analogowe są opisane jako mechaniczne,
+a cyfrowe jako elektroniczne. Pole wyszukiwania nad listą przyjmuje też rodzaj i właściciela.
+
 ## Podmiana terenu na NMT GUGiK
 
 Początkowy zestaw używa Copernicus DEM GLO-30, który opisuje powierzchnię razem

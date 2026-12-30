@@ -44,6 +44,7 @@ button:disabled{opacity:.5;cursor:default}
 .siren-row button{border:0;padding:2px 0;background:none;text-align:left;flex:1}
 .siren-row button:hover{text-decoration:underline}
 .siren-row small{color:var(--muted);text-align:right}
+.siren-row button small{display:block;text-align:left}
 table{width:100%;border-collapse:collapse;margin-top:6px}
 th{font-weight:500;color:var(--muted);font-size:13px;text-align:right}
 tbody th{font-weight:600;color:var(--ink);font-size:14px;padding:8px 0 4px;border-top:1px solid var(--line)}

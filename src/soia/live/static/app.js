@@ -156,6 +156,10 @@ function drawMarkers() {
   }
 }
 
+// Ewidencja dzieli syreny na analogowe i cyfrowe; tutaj pokazujemy, czym wytwarzają dźwięk.
+const SIREN_KINDS = { analogowa: "mechaniczna", cyfrowa: "elektroniczna" };
+const sirenKind = (item) => SIREN_KINDS[item.rodzaj_syreny] ?? item.rodzaj_syreny ?? "";
+
 function popup(ref) {
   const box = document.createElement("div");
   box.className = "popup";
@@ -178,7 +182,9 @@ function popup(ref) {
   const only = summary?.only_covered_by[ref];
   const power = [300, 600, 900, 1200].find((w) => item.moc_w <= w + 150) ?? 1200;
   box.innerHTML = `<h3>${esc(ref)}</h3>
-    <p>${esc([item.gmina, item.rodzaj_syreny].filter(Boolean).join(", "))}</p>
+    ${item.gmina ? `<p>${esc(item.gmina)}</p>` : ""}
+    ${sirenKind(item) ? `<p>Rodzaj: <b>${esc(sirenKind(item))}</b>${SIREN_KINDS[item.rodzaj_syreny] ? ` <span class="muted">(w ewidencji: ${esc(item.rodzaj_syreny)})</span>` : ""}</p>` : ""}
+    ${added ? "" : `<p>Właściciel: <b>${esc(item.wlasciciel || "brak danych")}</b></p>`}
     ${off ? "<p><b>Wyłączona w tym scenariuszu.</b></p>" : `<p>${only ? `Tylko ta syrena obejmuje <b>${nf.format(only)}</b> osób.` : "Jej zasięg pokrywają też inne syreny."}</p>
     <div class="row"><label>Moc <select>${[300, 600, 900, 1200].map((w) => `<option value="${w}"${w === power ? " selected" : ""}>${w} W</option>`).join("")}</select></label>
     <label>Wys. <input type="number" min="3" max="30" step="0.5" value="${esc(item.wysokosc_nad_terenem_m)}"> m</label></div>`}
@@ -327,7 +333,7 @@ function buildSirenList() {
     for (const ref of groups.get(name)) {
       const row = document.createElement("div");
       row.className = "siren-row";
-      row.innerHTML = `<input type="checkbox" aria-label="Syrena ${esc(ref)}"><button title="Pokaż na mapie">${esc(ref.replace(/^SOiA-/, ""))}</button><small></small>`;
+      row.innerHTML = `<input type="checkbox" aria-label="Syrena ${esc(ref)}"><button title="Pokaż na mapie">${esc(ref.replace(/^SOiA-/, ""))}<small>${esc([sirenKind(sirens.get(ref)), sirens.get(ref).wlasciciel].filter(Boolean).join(", "))}</small></button><small class="reach"></small>`;
       row.querySelector("input").onchange = (event) => { setActive(ref, event.target.checked); refresh(); };
       row.querySelector("button").onclick = () => {
         const item = current(ref);
@@ -350,7 +356,7 @@ function drawSirenList() {
       active += on;
       row.querySelector("input").checked = on;
       const only = on ? summary?.only_covered_by[ref] : 0;
-      row.querySelector("small").textContent = `${nf.format(current(ref).moc_w)} W${only ? `, wyłącznie ${nf.format(only)} os.` : ""}`;
+      row.querySelector(".reach").textContent = `${nf.format(current(ref).moc_w)} W${only ? `, wyłącznie ${nf.format(only)} os.` : ""}`;
     }
     all.checked = active === rows.size;
     all.indeterminate = active > 0 && active < rows.size;
@@ -364,7 +370,9 @@ function filterSirens() {
     const whole = name.toLocaleLowerCase("pl").includes(text);
     let shown = 0;
     for (const [ref, row] of rows) {
-      row.hidden = !(whole || ref.toLocaleLowerCase("pl").includes(text));
+      const siren = sirens.get(ref);
+      const words = [ref, sirenKind(siren), siren.wlasciciel ?? ""].join(" ").toLocaleLowerCase("pl");
+      row.hidden = !(whole || words.includes(text));
       shown += !row.hidden;
     }
     details.hidden = !shown;
