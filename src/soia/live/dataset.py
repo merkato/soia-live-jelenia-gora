@@ -64,6 +64,8 @@ class Dataset:
     # Dane metod krajowych (`soia live models`); starsze zestawy ich nie mają.
     v10_loss: np.ndarray | None = None  # uint8, kara V10 z BDOT10k w 0,1 dB
     risk: np.ndarray | None = None      # uint8, strefa powodziowa ISOK: 1 niskie, 2 wysokie
+    # Rodzaj hałasu tła (`soia live noise`), numery według noise.CLASSES; 0 = poza obszarem.
+    noise: np.ndarray | None = None
     sites: list[dict[str, Any]] = field(default_factory=list)  # miejsca montażu w powiecie
 
     @property
@@ -72,7 +74,7 @@ class Dataset:
 
 
 _ARRAYS = ("forest", "built", "gmina", "population", "v10_class")
-_OPTIONAL_ARRAYS = ("v10_loss", "risk")
+_OPTIONAL_ARRAYS = ("v10_loss", "risk", "noise")
 
 
 def _pack_terrain(terrain: np.ndarray) -> np.ndarray:

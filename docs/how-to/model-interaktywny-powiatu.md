@@ -79,6 +79,21 @@ Podmiana obejmuje tylko powiat, bo paczka GUGiK kończy się na jego granicy. W 
 zostają WorldCover i OpenStreetMap. Paczka zostaje w `data/cache/live/bdot10k`; aby pobrać
 nowszą, usuń ją i uruchom polecenie ponownie. Aplikacja wczytuje dane przy starcie.
 
+## Panel boczny
+
+Kliknij nagłówek grupy, np. „Nowa syrena”, aby ją zwinąć lub rozwinąć. „Zwiń wszystkie” zostawia
+same nagłówki i główny wynik. Przeglądarka pamięta układ na danym komputerze.
+
+## Poprawki ewidencji
+
+Zmiany potwierdzone przez KM PSP są w `data/corrections/live/km-psp-jelenia-gora-2026-10.csv`, w formacie
+eksportu CSV z dodatkową kolumną `reason`. Plików wydania krajowego nie zmieniaj. `soia live prepare` nakłada
+poprawki sam, a gotowy zestaw odświeża polecenie (za pierwszym razem pobiera wydanie krajowe):
+
+```bash
+docker compose -f deploy/local.yml run --rm app sirens
+```
+
 ## Propozycje nowych miejsc i V10 z BDOT10k
 
 Po każdym `soia live prepare` dodaj potrzebne dane poleceniem
@@ -88,17 +103,65 @@ Po każdym `soia live prepare` dodaj potrzebne dane poleceniem
 docker compose -f deploy/local.yml run --rm app models
 ```
 
-W sekcji „Propozycje miejsc” są trzy sposoby wyboru:
+W sekcji „Propozycje miejsc” są cztery sposoby wyboru:
 
 - **Analiza krajowa V13, opublikowana**: kandydaci z wydania 2026.05, bez zmian;
 - **Metoda V13 na danych BDOT10k**: ta sama metoda dla bieżącego scenariusza. Szuka tylko
   w strefach powodziowych, a liczba osób to ludność luki, nie policzony zasięg;
 - **Dla wszystkich mieszkańców**: miejsca, które w modelu terenowym obejmą najwięcej osób
   spoza zasięgu, dla wybranej mocy i liczby syren. Pierwsze liczenie dla danej mocy trwa
-  do minuty, następne ułamek sekundy.
+  do minuty, następne ułamek sekundy;
+- **Rozmieść określoną liczbę syren**: wskaż gminę, powiat albo cały obszar i podaj, ile syren
+  jakiej mocy jest do zamontowania. Zamiast liczby można wpisać budżet; program przeliczy go na
+  syreny 600 W po 40 000 zł. Wynik podaje zasięg wskazanego terenu przed zmianą i po niej.
 
-Oba przeliczane tryby uwzględniają zmiany w scenariuszu. Warstwa „V10 z BDOT10k” pokazuje
+W dwóch ostatnich trybach można dołączyć hotele, pensjonaty, internaty i inne obiekty zamieszkania
+zbiorowego (ZL V). Zwykle są prywatne, więc montaż wymaga zgody właściciela.
+
+Dodaną lub proponowaną syrenę można na chwilę **wyłączyć** i włączyć ponownie: w okienku na mapie albo
+na liście „Zmiany”. Zostaje w zapisanej analizie, ale nie wpływa na wyniki, raport ani koszty. Eksport CSV
+pomija takie syreny.
+
+Trzy przeliczane tryby uwzględniają zmiany w scenariuszu. Warstwa „V10 z BDOT10k” pokazuje
 model krajowy z karami według BDOT10k i też reaguje na zmiany.
+
+## Hałas tła i komunikaty głosowe
+
+Pod głównym wynikiem są trzy dodatkowe: ilu mieszkańców słyszy sygnał ponad hałasem tła, ilu ma
+w zasięgu głos z syren cyfrowych i ilu słyszy ten głos ponad tłem. Te same kryteria można wybrać
+w polu „Ludność w zasięgu”, wtedy dotyczy ich też tabela gmin. Na mapie służą do tego warstwy
+„Ponad tłem” i „Głos”.
+
+Poziomy tła zmienia się w „Zakładany hałas tła” (całe dB, od 40 do 80). Własne poziomy zapisują
+się razem z analizą i trafiają do raportu. Eksport CSV ich nie obejmuje.
+
+Zestaw `0206-0261` ma już potrzebne dane. Po ponownym `soia live prepare` dodaj je poleceniem:
+
+```bash
+docker compose -f deploy/local.yml run --rm app noise
+```
+
+## Pomiary w terenie
+
+Sekcja „Pomiary” porównuje zmierzoną głośność syren z modelem. Punkt wskazuje się na mapie albo
+przyciskiem **Użyj mojego położenia** (w telefonie działa tylko pod adresem z HTTPS).
+
+Przy pomiarze:
+
+- mikrofon ustaw 1,5 m nad ziemią i odczytaj poziom równoważny LAeq w dB(A) w czasie emisji, np. przez 30 s;
+- hałas tła zmierz w tym samym miejscu tuż przed uruchomieniem syreny. Program odejmie go od
+  wyniku, a gdy różnica jest mniejsza niż 3 dB, pominie pomiar w porównaniu;
+- wskaż syrenę, która działała, albo „wszystkie naraz” przy próbie ogólnej;
+- dla jednej syreny wybierz miejsca w odległości 25, 50, 75 i 100% jej zasięgu, w różnych kierunkach.
+  Zapisz też wiatr, temperaturę i wilgotność (zalecenia CNBOP-PIB z 2026 r.).
+
+**Pomiar − model** ze znakiem minus oznacza, że model zawyża. Liczba na znaczniku to różnica w dB:
+czerwona, gdy model zawyża o ponad 3 dB, niebieska, gdy zaniża. Porównanie zawsze używa syren
+z ewidencji, więc zmiany w scenariuszu go nie zmieniają. Pomiary nie korygują modelu samoczynnie.
+
+Pomiary leżą w tej samej bazie co analizy i przetrwają aktualizację aplikacji. **Import CSV** czyta plik o takich kolumnach jak eksport; wymagane są
+`siren` (`*` to wszystkie syreny), `measured_at` (`2027-01-15T12:00`), `lat`, `lon` i `level_db`.
+Pomiary już zapisane są przy imporcie pomijane.
 
 ## Zapisywanie analiz
 
@@ -124,17 +187,20 @@ Przycisk **Pobierz raport PDF** tworzy raport z bieżącego scenariusza, także 
 - pokrycie według modelu terenowego, V10 krajowego i V10 z BDOT10k, dla obszaru i gmin;
 - warianty rozbudowy: scenariusz z propozycjami V13 (opublikowanymi i policzonymi na BDOT10k)
   oraz z doborem dla wszystkich mieszkańców;
+- słyszalność ponad hałasem tła i zasięg głosu z syren cyfrowych, z mapami i przyjętymi poziomami;
+- pomiary w terenie, jeśli są: średnią różnicę, wykres, tabelę i mapę punktów;
 - mapę pokrycia, mapę zmian, mapy V10 i mapę skutków każdej listy propozycji;
 - liczbę syren i sposób montażu w gminach (na budynku lub poza nim, oszacowane z BDOT10k);
 - szacunkowe koszty scenariusza i wariantów, także według gmin;
-- krzywe Pareto: koszt narastająco i liczba mieszkańców, osobno dla nowych syren i dla osprzętu GSM;
+- krzywe Pareto: koszt narastająco i liczba mieszkańców. Dla nowych syren trzy listy (dobór i obie V13),
+  z efektem według modelu terenowego i według V10; osobno osprzęt GSM;
 - listę zmian, syren w obszarze, ograniczenia i źródła.
 
 Koszty używają stawek z „Analizy kierunkowej SOiA” KG PSP: 40 000 zł za nową syrenę i 5 000 zł
 za integrację syreny bez GSM (stałe `NEW_SIREN_PLN` i `GSM_PLN` w `report.py`). Wymiana na
 większą moc jest liczona jak nowa syrena, co jest założeniem tego projektu.
 
-Próg pochodzi z góry panelu, a liczba, moc i maszty z sekcji „Propozycje miejsc” (na początku
+Próg pochodzi z góry panelu, a liczba, moc, maszty i obiekty ZL z sekcji „Propozycje miejsc” (na początku
 5 miejsc po 900 W). Pierwszy raport trwa do minuty, bo liczy dobór miejsc. Mapy mają jako tło
 cieniowany teren z danych aplikacji, więc raport nie wymaga internetu.
 
@@ -187,6 +253,10 @@ soia live cover
 
 ```bash
 soia live models
+```
+
+```bash
+soia live noise
 ```
 
 ```bash

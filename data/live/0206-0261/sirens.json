@@ -78,10 +78,11 @@
   "moc_w": 600.0,
   "wysokosc_nad_terenem_m": 5.0,
   "rodzaj_syreny": "cyfrowa",
-  "wlasciciel": "OSP",
-  "gsm": false,
+  "wlasciciel": "KW PSP",
+  "gsm": true,
   "gmina": "Piechowice",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "właściciel: KW PSP; uruchamianie przez GSM"
  },
  {
   "nr_ref": "SOiA-20260422-96127",
@@ -99,25 +100,27 @@
   "nr_ref": "SOiA-20260422-96998",
   "lat": 50.850457,
   "lon": 15.588437,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
   "gsm": false,
   "gmina": "Piechowice",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 250 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260422-17199",
   "lat": 50.855281,
   "lon": 15.621196,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
   "gsm": false,
   "gmina": "Piechowice",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 250 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260422-22805",
@@ -135,13 +138,14 @@
   "nr_ref": "SOiA-20260422-66682",
   "lat": 50.88049,
   "lon": 15.643941,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
   "gsm": true,
   "gmina": "Stara Kamienica",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 300 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260422-41408",
@@ -159,37 +163,40 @@
   "nr_ref": "SOiA-20260422-89945",
   "lat": 50.894101,
   "lon": 15.581414,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
   "gsm": true,
   "gmina": "Stara Kamienica",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 300 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260422-98571",
   "lat": 50.916258,
   "lon": 15.623685,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
   "gsm": true,
   "gmina": "Stara Kamienica",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 300 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260422-92113",
   "lat": 50.918595,
   "lon": 15.572748,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
   "gsm": true,
   "gmina": "Stara Kamienica",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 300 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260422-22649",
@@ -819,13 +826,14 @@
   "nr_ref": "SOiA-20260415-99345",
   "lat": 50.879589,
   "lon": 15.919054,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 12.0,
-  "rodzaj_syreny": "analogowa",
-  "wlasciciel": "OSP",
+  "rodzaj_syreny": "cyfrowa",
+  "wlasciciel": "KW PSP",
   "gsm": true,
   "gmina": "Janowice Wielkie",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "modernizacja: syrena cyfrowa 300 W zamiast analogowej; właściciel: KW PSP"
  },
  {
   "nr_ref": "SOiA-20260415-31779",
@@ -855,25 +863,14 @@
   "nr_ref": "SOiA-20260415-61371",
   "lat": 50.793366,
   "lon": 15.835497,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 15.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Burmistrz",
   "gsm": false,
   "gmina": "Kowary",
-  "in_powiat": true
- },
- {
-  "nr_ref": "SOiA-20260415-39503",
-  "lat": 50.800837,
-  "lon": 15.832587,
-  "moc_w": 900.0,
-  "wysokosc_nad_terenem_m": 12.0,
-  "rodzaj_syreny": "analogowa",
-  "wlasciciel": "Burmistrz",
-  "gsm": false,
-  "gmina": "Kowary",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 280 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260415-44850",
@@ -937,15 +934,16 @@
  },
  {
   "nr_ref": "SOiA-20260415-70992",
-  "lat": 50.83059,
-  "lon": 15.527386,
+  "lat": 50.873021,
+  "lon": 15.751941,
   "moc_w": 600.0,
   "wysokosc_nad_terenem_m": 15.0,
   "rodzaj_syreny": "cyfrowa",
-  "wlasciciel": "Burmistrz",
+  "wlasciciel": "Prezydent Miasta",
   "gsm": false,
   "gmina": "Jelenia Góra",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "poprawione współrzędne; właściciel: Prezydent Miasta"
  },
  {
   "nr_ref": "SOiA-20260415-76273",
@@ -961,15 +959,16 @@
  },
  {
   "nr_ref": "SOiA-20260415-42137",
-  "lat": 50.863683,
-  "lon": 15.699594,
+  "lat": 50.830262,
+  "lon": 15.518694,
   "moc_w": 600.0,
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "cyfrowa",
   "wlasciciel": "Burmistrz",
   "gsm": false,
   "gmina": "Szklarska Poręba",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "poprawione współrzędne"
  },
  {
   "nr_ref": "SOiA-20260415-85880",
@@ -999,85 +998,92 @@
   "nr_ref": "SOiA-20260415-31859",
   "lat": 50.902259,
   "lon": 15.755751,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 10.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
   "gsm": false,
   "gmina": "Jelenia Góra",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 400 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260415-36224",
   "lat": 50.91707,
   "lon": 15.752691,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 9.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
   "gsm": false,
   "gmina": "Jelenia Góra",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 280 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260415-23465",
   "lat": 50.895603,
   "lon": 15.792418,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 9.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
   "gsm": false,
   "gmina": "Jelenia Góra",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 550 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260415-20838",
   "lat": 50.897757,
   "lon": 15.734887,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 12.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
   "gsm": false,
   "gmina": "Jelenia Góra",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 280 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260415-27668",
   "lat": 50.900606,
   "lon": 15.751239,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
   "gsm": false,
   "gmina": "Jelenia Góra",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 350 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260415-51366",
   "lat": 50.916972,
   "lon": 15.731357,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 8.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
   "gsm": false,
   "gmina": "Jelenia Góra",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 280 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260415-17333",
   "lat": 50.902898,
   "lon": 15.761582,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "Prezydent Miasta",
   "gsm": false,
   "gmina": "Jelenia Góra",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 280 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260415-30481",
@@ -1158,10 +1164,11 @@
   "moc_w": 900.0,
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "cyfrowa",
-  "wlasciciel": "Prezydent Miasta",
+  "wlasciciel": "OSP",
   "gsm": false,
   "gmina": "Jelenia Góra",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "właściciel: OSP"
  },
  {
   "nr_ref": "SOiA-20260415-83528",
@@ -1326,10 +1333,11 @@
   "moc_w": 600.0,
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "cyfrowa",
-  "wlasciciel": "Prezydent Miasta",
+  "wlasciciel": "OSP",
   "gsm": false,
   "gmina": "Jelenia Góra",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "właściciel: OSP"
  },
  {
   "nr_ref": "SOiA-20260415-70929",
@@ -1338,18 +1346,6 @@
   "moc_w": 600.0,
   "wysokosc_nad_terenem_m": 5.0,
   "rodzaj_syreny": "cyfrowa",
-  "wlasciciel": "OSP",
-  "gsm": false,
-  "gmina": "Jeżów Sudecki",
-  "in_powiat": true
- },
- {
-  "nr_ref": "SOiA-20260415-53088",
-  "lat": 50.941265,
-  "lon": 15.795143,
-  "moc_w": 900.0,
-  "wysokosc_nad_terenem_m": 6.0,
-  "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
   "gsm": false,
   "gmina": "Jeżów Sudecki",
@@ -1371,13 +1367,14 @@
   "nr_ref": "SOiA-20260415-69418",
   "lat": 50.936259,
   "lon": 15.687447,
-  "moc_w": 900.0,
+  "moc_w": 300.0,
   "wysokosc_nad_terenem_m": 6.0,
   "rodzaj_syreny": "analogowa",
   "wlasciciel": "OSP",
   "gsm": false,
   "gmina": "Jeżów Sudecki",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "moc silnika 1500 W, w modelu równoważny profil 300 W"
  },
  {
   "nr_ref": "SOiA-20260415-10527",
@@ -1494,10 +1491,11 @@
   "moc_w": 1200.0,
   "wysokosc_nad_terenem_m": 7.0,
   "rodzaj_syreny": "analogowa",
-  "wlasciciel": "OSP",
+  "wlasciciel": "KW PSP",
   "gsm": true,
   "gmina": "Jeżów Sudecki",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "właściciel: KW PSP"
  },
  {
   "nr_ref": "SOiA-20260415-79182",
@@ -1554,9 +1552,101 @@
   "moc_w": 600.0,
   "wysokosc_nad_terenem_m": 11.0,
   "rodzaj_syreny": "cyfrowa",
-  "wlasciciel": "Prezydent Miasta",
+  "wlasciciel": "OSP",
   "gsm": false,
   "gmina": "Jelenia Góra",
-  "in_powiat": true
+  "in_powiat": true,
+  "poprawka": "właściciel: OSP"
+ },
+ {
+  "nr_ref": "KMPSP-JG-2026-10-01",
+  "lat": 50.800837,
+  "lon": 15.832587,
+  "moc_w": 600.0,
+  "wysokosc_nad_terenem_m": 7.0,
+  "rodzaj_syreny": "cyfrowa",
+  "wlasciciel": "KW PSP",
+  "gsm": true,
+  "gmina": "Kowary",
+  "in_powiat": true,
+  "poprawka": "nowa syrena: Kowary, Zamkowa 2a; zastąpiła analogową"
+ },
+ {
+  "nr_ref": "KMPSP-JG-2026-10-02",
+  "lat": 50.822716,
+  "lon": 15.718966,
+  "moc_w": 600.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "rodzaj_syreny": "cyfrowa",
+  "wlasciciel": "KW PSP",
+  "gsm": true,
+  "gmina": "Podgórzyn",
+  "in_powiat": true,
+  "poprawka": "nowa syrena: Sosnówka, Strażacka 7"
+ },
+ {
+  "nr_ref": "KMPSP-JG-2026-10-03",
+  "lat": 50.809002,
+  "lon": 15.762248,
+  "moc_w": 600.0,
+  "wysokosc_nad_terenem_m": 14.0,
+  "rodzaj_syreny": "cyfrowa",
+  "wlasciciel": "OSP",
+  "gsm": false,
+  "gmina": "Podgórzyn",
+  "in_powiat": true,
+  "poprawka": "nowa syrena: Miłków, Nowowiejska 55"
+ },
+ {
+  "nr_ref": "KMPSP-JG-2026-10-04",
+  "lat": 50.790993,
+  "lon": 15.781635,
+  "moc_w": 300.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "rodzaj_syreny": "analogowa",
+  "wlasciciel": "OSP",
+  "gsm": false,
+  "gmina": "Podgórzyn",
+  "in_powiat": true,
+  "poprawka": "nowa syrena: Ścięgny, Sportowa 1C; moc silnika 600 W, w modelu równoważny profil 300 W"
+ },
+ {
+  "nr_ref": "KMPSP-JG-2026-10-05",
+  "lat": 50.830862,
+  "lon": 15.527697,
+  "moc_w": 600.0,
+  "wysokosc_nad_terenem_m": 12.0,
+  "rodzaj_syreny": "cyfrowa",
+  "wlasciciel": "Burmistrz",
+  "gsm": false,
+  "gmina": "Szklarska Poręba",
+  "in_powiat": true,
+  "poprawka": "nowa syrena: Szklarska Poręba, Obrońców Pokoju 17"
+ },
+ {
+  "nr_ref": "KMPSP-JG-2026-10-06",
+  "lat": 50.901158,
+  "lon": 15.736819,
+  "moc_w": 600.0,
+  "wysokosc_nad_terenem_m": 14.0,
+  "rodzaj_syreny": "cyfrowa",
+  "wlasciciel": "KW PSP",
+  "gsm": true,
+  "gmina": "Jelenia Góra",
+  "in_powiat": true,
+  "poprawka": "nowa syrena: Jelenia Góra, Sudecka 2"
+ },
+ {
+  "nr_ref": "KMPSP-JG-2026-10-07",
+  "lat": 50.870986,
+  "lon": 15.699855,
+  "moc_w": 600.0,
+  "wysokosc_nad_terenem_m": 7.0,
+  "rodzaj_syreny": "cyfrowa",
+  "wlasciciel": "KW PSP",
+  "gsm": true,
+  "gmina": "Jelenia Góra",
+  "in_powiat": true,
+  "poprawka": "nowa syrena: Jelenia Góra, Sokoliki 6"
  }
 ]

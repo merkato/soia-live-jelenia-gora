@@ -57,6 +57,7 @@ def _parser() -> argparse.ArgumentParser:
         ("terrain", "podmień teren gotowego zestawu na NMT GUGiK"),
         ("cover", "podmień las i zabudowę w powiecie na BDOT10k"),
         ("models", "dodaj dane do V10 z BDOT10k, V13 i doboru miejsc"),
+        ("noise", "dodaj rodzaj hałasu tła z BDOT10k"),
     ):
         step = live_commands.add_parser(name, help=text)
         step.add_argument("--data", type=Path, default=Path("data/live/0206-0261"))
@@ -65,6 +66,11 @@ def _parser() -> argparse.ArgumentParser:
             step.add_argument(
                 "--manifest", type=Path, default=Path("data/manifests/data-manifest.json")
             )
+    step = live_commands.add_parser("sirens", help="nałóż trwałe poprawki ewidencji na gotowy zestaw")
+    step.add_argument("--data", type=Path, default=Path("data/live/0206-0261"))
+    step.add_argument("--manifest", type=Path, default=Path("data/manifests/data-manifest.json"))
+    step.add_argument("--data-dir", type=Path, default=Path("data"), help="katalog z wydaniem danych")
+    step.add_argument("--corrections", type=Path, default=Path("data/corrections/live"))
     serve = live_commands.add_parser("serve", help="uruchom interfejs WWW")
     serve.add_argument("--data", type=Path, default=Path("data/live/0206-0261"))
     serve.add_argument("--state", type=Path, default=Path("outputs/live-state"))
@@ -84,15 +90,23 @@ def _live(args: argparse.Namespace) -> None:
             return
         from .live.prepare import (
             add_national_models,
+            add_noise,
             check_sources,
             dataset_code,
             prepare,
             replace_cover,
+            replace_sirens,
             replace_terrain,
         )
     except ImportError as error:
         raise RuntimeError(f"brak zależności ({error.name}); zainstaluj dodatek 'live'") from error
-    steps = {"check": check_sources, "terrain": replace_terrain, "cover": replace_cover}
+    steps = {"check": check_sources, "terrain": replace_terrain, "cover": replace_cover,
+             "noise": add_noise}
+    if args.live_command == "sirens":
+        release = fetch_release(load_manifest(args.manifest), args.data_dir, role="quickstart")
+        result = replace_sirens(args.data, release, args.corrections)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
     if args.live_command == "models":
         result = add_national_models(args.data, args.cache, args.manifest)
         print(json.dumps(result, ensure_ascii=False, indent=2))

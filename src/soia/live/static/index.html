@@ -22,88 +22,171 @@
         <option value="65">≥ 65 dB(A)</option>
         <option value="70">≥ 70 dB(A)</option>
         <option value="75">≥ 75 dB(A)</option>
+        <option value="audible" data-noise>ponad hałas tła o 15 dB</option>
+        <option value="voice65">głos, ≥ 65 dB(A)</option>
+        <option value="voice_audible" data-noise>głos, ponad hałas tła o 15 dB</option>
       </select>
     </div>
     <p class="hero"><span id="pct">–</span> <span id="delta" class="delta"></span></p>
     <p id="people" class="muted"></p>
     <p id="v10" class="muted"></p>
+    <table id="criteria"></table>
+    <p class="muted">Dotyczy osób na zewnątrz budynków. Komunikat głosowy nadają tylko syreny cyfrowe, a słyszalny głos nie zawsze jest zrozumiały.</p>
+    <details id="noise" hidden>
+      <summary>Zakładany hałas tła</summary>
+      <p class="muted">Sygnał uznajemy za słyszalny, gdy jest głośniejszy od tła o co najmniej 15 dB. Poziomy to założenia, nie pomiar.</p>
+      <div id="noise-levels"></div>
+      <button id="noise-reset" class="link" hidden>Przywróć domyślne</button>
+    </details>
   </section>
 
-  <section>
-    <h2>Nowa syrena</h2>
-    <div class="row">
-      <label>Moc <select id="new-power">
-        <option value="300">300 W</option><option value="600" selected>600 W</option>
-        <option value="900">900 W</option><option value="1200">1200 W</option>
+  <div id="groups"><button id="groups-toggle" class="link">Zwiń wszystkie</button></div>
+
+  <details class="group" id="group-new" open>
+    <summary><h2>Nowa syrena</h2></summary>
+    <div>
+      <div class="row">
+        <label>Moc <select id="new-power">
+          <option value="300">300 W</option><option value="600" selected>600 W</option>
+          <option value="900">900 W</option><option value="1200">1200 W</option>
+        </select></label>
+        <label>Wysokość <input id="new-height" type="number" min="3" max="30" step="0.5" value="12"> m</label>
+      </div>
+      <button id="add" class="primary" aria-pressed="false">Wskaż miejsce na mapie</button>
+    </div>
+  </details>
+
+  <details class="group" id="group-places" open>
+    <summary><h2>Propozycje miejsc</h2></summary>
+    <div>
+      <label class="field">Sposób wyboru <select id="place-mode">
+        <option value="published">Analiza krajowa V13, opublikowana</option>
+        <option value="v13">Metoda V13 na danych BDOT10k</option>
+        <option value="all">Dla wszystkich mieszkańców</option>
+        <option value="plan">Rozmieść określoną liczbę syren (gmina, powiat)</option>
       </select></label>
-      <label>Wysokość <input id="new-height" type="number" min="3" max="30" step="0.5" value="12"> m</label>
+      <p id="place-help" class="muted"></p>
+      <div class="row" id="place-options" hidden>
+        <label>Liczba <input id="place-count" type="number" min="1" max="30" value="5"></label>
+        <label id="place-power-label">Moc <select id="place-power">
+          <option value="300">300 W</option><option value="600">600 W</option>
+          <option value="900" selected>900 W</option><option value="1200">1200 W</option>
+        </select></label>
+      </div>
+      <div id="plan" hidden>
+        <label class="field">Teren <select id="plan-scope"></select></label>
+        <p>Liczba nowych syren według mocy</p>
+        <div class="devices">
+          <label>300 W <input data-device="300" type="number" min="0" max="30" value="0"></label>
+          <label>600 W <input data-device="600" type="number" min="0" max="30" value="3"></label>
+          <label>900 W <input data-device="900" type="number" min="0" max="30" value="0"></label>
+          <label>1200 W <input data-device="1200" type="number" min="0" max="30" value="0"></label>
+        </div>
+        <label class="line">albo budżet <span><input id="plan-budget" type="number" min="0" step="1000"> zł</span></label>
+        <p id="plan-cost" class="muted"></p>
+      </div>
+      <label class="check" id="place-lodging-label" hidden><input type="checkbox" id="place-lodging" checked> Także hotele, pensjonaty, internaty i inne obiekty zamieszkania zbiorowego (ZL V)</label>
+      <label class="check" id="place-masts-label" hidden><input type="checkbox" id="place-masts" checked> Także maszty tam, gdzie brak budynku publicznego</label>
+      <button id="place" class="primary" hidden>Wyznacz miejsca</button>
+      <ul id="place-list"></ul>
+      <button id="place-all" hidden>Włącz wszystkie do scenariusza</button>
+      <label class="check"><input type="checkbox" id="show-proposals" checked> <span id="proposals-label">Pokaż propozycje na mapie</span></label>
     </div>
-    <button id="add" class="primary" aria-pressed="false">Wskaż miejsce na mapie</button>
-  </section>
+  </details>
 
-  <section>
-    <h2>Propozycje miejsc</h2>
-    <label class="field">Sposób wyboru <select id="place-mode">
-      <option value="published">Analiza krajowa V13, opublikowana</option>
-      <option value="v13">Metoda V13 na danych BDOT10k</option>
-      <option value="all">Dla wszystkich mieszkańców</option>
-    </select></label>
-    <p id="place-help" class="muted"></p>
-    <div class="row" id="place-options" hidden>
-      <label>Liczba <input id="place-count" type="number" min="1" max="30" value="5"></label>
-      <label id="place-power-label">Moc <select id="place-power">
-        <option value="300">300 W</option><option value="600">600 W</option>
-        <option value="900" selected>900 W</option><option value="1200">1200 W</option>
-      </select></label>
+  <details class="group" id="group-changes" open>
+    <summary><h2>Zmiany <span id="change-count"></span></h2></summary>
+    <div>
+      <div class="group-link"><button id="reset" class="link" hidden>Cofnij wszystkie</button></div>
+      <ul id="changes"></ul>
+      <p id="no-changes" class="muted">Kliknij syrenę, aby ją wyłączyć lub zmienić jej parametry.</p>
+      <div class="buttons">
+        <button id="export">Eksport CSV</button>
+        <button id="import">Import CSV</button>
+        <input id="file" type="file" accept=".csv,text/csv" hidden>
+      </div>
     </div>
-    <label class="check" id="place-masts-label" hidden><input type="checkbox" id="place-masts" checked> Także maszty tam, gdzie brak budynku publicznego</label>
-    <button id="place" class="primary" hidden>Wyznacz miejsca</button>
-    <ul id="place-list"></ul>
-    <button id="place-all" hidden>Włącz wszystkie do scenariusza</button>
-    <label class="check"><input type="checkbox" id="show-proposals" checked> <span id="proposals-label">Pokaż propozycje na mapie</span></label>
-  </section>
+  </details>
 
-  <section>
-    <div class="row"><h2>Zmiany <span id="change-count"></span></h2><button id="reset" class="link" hidden>Cofnij wszystkie</button></div>
-    <ul id="changes"></ul>
-    <p id="no-changes" class="muted">Kliknij syrenę, aby ją wyłączyć lub zmienić jej parametry.</p>
-    <div class="buttons">
-      <button id="export">Eksport CSV</button>
-      <button id="import">Import CSV</button>
-      <input id="file" type="file" accept=".csv,text/csv" hidden>
+  <details class="group" id="group-analyses" open>
+    <summary><h2>Zapisane analizy</h2></summary>
+    <div>
+      <div class="group-link"><button id="new-analysis" class="link" hidden>Nowa analiza</button></div>
+      <p id="analysis" class="muted"></p>
+      <div class="buttons">
+        <button id="save" class="primary">Zapisz</button>
+        <button id="save-as" hidden>Zapisz jako nową</button>
+      </div>
+      <ul id="analyses"></ul>
+      <p id="no-analyses" class="muted">Nie ma jeszcze zapisanych analiz.</p>
     </div>
-  </section>
+  </details>
 
-  <section>
-    <div class="row"><h2>Zapisane analizy</h2><button id="new-analysis" class="link" hidden>Nowa analiza</button></div>
-    <p id="analysis" class="muted"></p>
-    <div class="buttons">
-      <button id="save" class="primary">Zapisz</button>
-      <button id="save-as" hidden>Zapisz jako nową</button>
+  <details class="group" id="group-measures" open>
+    <summary><h2>Pomiary <span id="m-count"></span></h2></summary>
+    <div>
+      <p class="muted">Porównanie zmierzonej głośności z modelem, zawsze dla syren z ewidencji. Zmiany w scenariuszu na nie nie wpływają.</p>
+      <div class="buttons">
+        <button id="m-add" class="primary" aria-pressed="false">Wskaż punkt pomiaru na mapie</button>
+        <button id="m-here">Użyj mojego położenia</button>
+      </div>
+      <form id="m-form" hidden>
+        <h3 id="m-title"></h3>
+        <p id="m-place" class="muted"></p>
+        <label class="field">Syrena <select id="m-siren" required></select></label>
+        <label class="field">Co mierzono <select id="m-kind"><option value="sygnał">sygnał alarmowy</option><option value="głos">komunikat głosowy</option></select></label>
+        <label class="field">Data i godzina <input id="m-measured_at" type="datetime-local" required></label>
+        <label class="line">Poziom z syreną, LAeq <span><input id="m-level_db" type="number" min="20" max="140" step="0.1" required> dB(A)</span></label>
+        <label class="line">Hałas tła <span><input id="m-background_db" type="number" min="10" max="120" step="0.1"> dB(A)</span></label>
+        <details>
+          <summary>Nazwa punktu, pogoda i uwagi</summary>
+          <label class="field">Nazwa punktu <input id="m-point" maxlength="80"></label>
+          <label class="line">Wiatr <span><input id="m-wind_ms" type="number" min="0" max="60" step="0.1"> m/s</span></label>
+          <label class="line">Kierunek, z którego wieje <span><input id="m-wind_dir" type="number" min="0" max="360" step="1"> °</span></label>
+          <label class="line">Temperatura <span><input id="m-temperature_c" type="number" min="-40" max="50" step="0.1"> °C</span></label>
+          <label class="line">Wilgotność <span><input id="m-humidity" type="number" min="0" max="100" step="1"> %</span></label>
+          <label class="line">Zrozumiałość mowy STI <span><input id="m-sti" type="number" min="0" max="1" step="0.01"></span></label>
+          <label class="field">Uwagi <input id="m-note" maxlength="300"></label>
+        </details>
+        <p class="muted">Mikrofon 1,5 m nad ziemią. Tło zmierz tuż przed uruchomieniem syreny.</p>
+        <div class="buttons"><button type="submit" class="primary">Zapisz pomiar</button><button type="button" id="m-cancel">Anuluj</button></div>
+      </form>
+      <div id="m-summary"></div>
+      <ul id="m-list"></ul>
+      <label class="check"><input type="checkbox" id="m-show" checked> Pokaż pomiary na mapie</label>
+      <div class="buttons">
+        <button id="m-export">Eksport CSV</button>
+        <button id="m-import">Import CSV</button>
+        <input id="m-file" type="file" accept=".csv,text/csv" hidden>
+      </div>
     </div>
-    <ul id="analyses"></ul>
-    <p id="no-analyses" class="muted">Nie ma jeszcze zapisanych analiz.</p>
-  </section>
+  </details>
 
-  <section>
-    <h2>Raport</h2>
-    <p class="muted">Wyniki, porównanie z V10, propozycje miejsc, mapa pokrycia i mapa zmian dla bieżącego scenariusza.</p>
-    <div class="buttons"><button id="report">Pobierz raport PDF</button></div>
-  </section>
+  <details class="group" id="group-report" open>
+    <summary><h2>Raport</h2></summary>
+    <div>
+      <p class="muted">Wyniki, porównanie z V10, propozycje miejsc, mapa pokrycia i mapa zmian dla bieżącego scenariusza.</p>
+      <div class="buttons"><button id="report">Pobierz raport PDF</button></div>
+    </div>
+  </details>
 
-  <section>
-    <h2>Włączone syreny</h2>
-    <input id="siren-filter" type="search" placeholder="Gmina, numer, rodzaj lub właściciel" aria-label="Szukaj syreny">
-    <div id="siren-list"></div>
-  </section>
+  <details class="group" id="group-sirens" open>
+    <summary><h2>Włączone syreny</h2></summary>
+    <div>
+      <input id="siren-filter" type="search" placeholder="Gmina, numer, rodzaj lub właściciel" aria-label="Szukaj syreny">
+      <div id="siren-list"></div>
+    </div>
+  </details>
 
-  <section>
-    <h2>Gminy</h2>
-    <table>
-      <thead><tr><th>Gmina</th><th>W zasięgu</th><th>Zmiana, os.</th></tr></thead>
-      <tbody id="gminy"></tbody>
-    </table>
-  </section>
+  <details class="group" id="group-gminy" open>
+    <summary><h2>Gminy</h2></summary>
+    <div>
+      <table>
+        <thead><tr><th>Gmina</th><th>W zasięgu</th><th>Zmiana, os.</th></tr></thead>
+        <tbody id="gminy"></tbody>
+      </table>
+    </div>
+  </details>
 
   <footer>
     <p>Model planistyczny, nie pomiar. Lokalizacja wymaga sprawdzenia w terenie.</p>
@@ -114,6 +197,8 @@
   <div id="map"></div>
   <div id="layers" role="group" aria-label="Warstwa mapy">
     <button data-layer="coverage" aria-pressed="true">Zasięg</button>
+    <button data-layer="audible" aria-pressed="false" hidden>Ponad tłem</button>
+    <button data-layer="voice" aria-pressed="false">Głos</button>
     <button data-layer="diff" aria-pressed="false">Zmiana</button>
     <button data-layer="redundancy" aria-pressed="false">Liczba syren</button>
     <button data-layer="v10" aria-pressed="false">Model krajowy V10</button>

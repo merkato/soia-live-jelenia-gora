@@ -41,30 +41,33 @@ Wyników obu modeli nie należy mieszać w jednym zestawieniu.
 
 ## Wynik dla Jeleniej Góry i powiatu karkonoskiego
 
-Stan z 2026-12-29: 130 syren (65 w obszarze i 65 do 10 km od niego), 139 048 mieszkańców.
+Stan z 2026-12-31: 135 syren (70 w obszarze i 65 do 10 km od niego), 139 048 mieszkańców. Ewidencję
+poprawiono według inwentaryzacji i odpowiedzi KM PSP Jelenia Góra (`data/corrections/live`).
 Teren: NMT GUGiK, las i zabudowa: BDOT10k. Udział ludności w zasięgu co najmniej 65 dB(A):
 
 | Model | Udział |
 |---|---:|
-| pełny model terenowy | 87,8% |
-| model krajowy V10 na tych samych danych o ludności | 77,8% |
-| V10 z karami BDOT10k | 80,1% |
+| pełny model terenowy | 85,9% |
+| V10 z karami BDOT10k | 67,7% |
+| głos z syren cyfrowych, model terenowy | 80,5% |
 
-| Gmina | Pełny model | V10 |
+| Gmina | Pełny model | Głos |
 |---|---:|---:|
-| Jelenia Góra | 99,2% | 94,2% |
-| Piechowice | 97,8% | 91,8% |
-| Kowary | 89,8% | 78,0% |
-| Karpacz | 86,1% | 53,8% |
-| Jeżów Sudecki | 82,0% | 59,3% |
-| Mysłakowice | 78,8% | 52,1% |
-| Stara Kamienica | 77,4% | 58,8% |
-| Szklarska Poręba | 75,2% | 65,4% |
-| Janowice Wielkie | 52,3% | 48,3% |
-| Podgórzyn | 21,4% | 12,6% |
+| Jelenia Góra | 97,5% | 96,1% |
+| Piechowice | 94,9% | 93,9% |
+| Karpacz | 86,1% | 86,1% |
+| Szklarska Poręba | 86,0% | 86,0% |
+| Mysłakowice | 76,9% | 76,3% |
+| Jeżów Sudecki | 75,2% | 55,9% |
+| Kowary | 66,3% | 47,9% |
+| Podgórzyn | 62,3% | 53,5% |
+| Stara Kamienica | 54,8% | 13,9% |
+| Janowice Wielkie | 33,6% | 33,6% |
 
-W Podgórzynie i Janowicach Wielkich ewidencja ma tylko po jednej syrenie. Zanim wynik
-posłuży do decyzji, trzeba potwierdzić, że ewidencja jest tam kompletna.
+Na ewidencji z wydania krajowego, bez poprawek, pełny model dawał 87,8%, a V10 z karami BDOT10k 80,1%.
+Moc silnika syren analogowych jest teraz przeliczona na profil głośności tak jak w V9, dlatego wynik spadł
+mimo większej liczby syren. Warstwa „V10 krajowy” to opublikowany raster (77,8%) i nadal opisuje
+ewidencję sprzed poprawek, więc nie należy jej porównywać wprost z pozostałymi wynikami.
 
 Zestaw odtwarza opublikowaną analizę krajową: zasięg swobodny V10 w każdej komórce,
 54 z 55 luk V12 i wszystkich 10 kandydatów V13. Brakująca luka ma w publikacji ludność 0.
@@ -75,12 +78,12 @@ Udział ludności w zasięgu co najmniej 65 dB(A) po zmianie jednego założenia
 
 | Wariant | Udział | Zmiana |
 |---|---:|---:|
-| pełny model | 87,8% | |
-| bez pochłaniania w powietrzu | 94,0% | +6,2 p.p. |
-| bez lasu i zabudowy | 91,6% | +3,8 p.p. |
-| bez zabudowy | 90,2% | +2,4 p.p. |
-| bez lasu | 89,7% | +1,9 p.p. |
-| teren płaski | 88,1% | +0,3 p.p. |
+| pełny model | 85,9% | |
+| bez pochłaniania w powietrzu | 93,1% | +7,2 p.p. |
+| bez lasu i zabudowy | 92,5% | +6,6 p.p. |
+| bez zabudowy | 90,7% | +4,8 p.p. |
+| bez lasu | 88,3% | +2,4 p.p. |
+| teren płaski | 86,3% | +0,4 p.p. |
 
 Wariant bez powietrza ma `air_db_per_km = 0`, a pozostałe mają wyzerowane odpowiednie rastry.
 
@@ -88,30 +91,31 @@ Wariant bez powietrza ma `air_db_per_km = 0`, a pozostałe mają wyzerowane odpo
 
 | Gmina | Pełny model | Bez powietrza | Bez lasu i zabudowy | Teren płaski |
 |---|---:|---:|---:|---:|
-| Jelenia Góra | 99,2% | 99,8% | 99,7% | 99,1% |
-| Piechowice | 97,8% | 98,9% | 98,7% | 99,2% |
-| Kowary | 89,8% | 98,8% | 94,6% | 89,5% |
+| Jelenia Góra | 97,5% | 99,7% | 99,7% | 97,2% |
+| Piechowice | 94,9% | 98,5% | 98,3% | 99,0% |
 | Karpacz | 86,1% | 93,9% | 98,7% | 84,0% |
-| Jeżów Sudecki | 82,0% | 93,3% | 86,6% | 85,6% |
-| Mysłakowice | 78,8% | 94,9% | 90,2% | 78,3% |
-| Stara Kamienica | 77,4% | 96,1% | 85,4% | 78,3% |
-| Szklarska Poręba | 75,2% | 88,3% | 96,1% | 79,9% |
-| Janowice Wielkie | 52,3% | 76,3% | 56,1% | 52,6% |
-| Podgórzyn | 21,4% | 41,8% | 28,2% | 21,1% |
+| Szklarska Poręba | 86,0% | 93,1% | 99,0% | 87,7% |
+| Mysłakowice | 76,9% | 94,4% | 89,2% | 76,3% |
+| Jeżów Sudecki | 75,2% | 86,4% | 81,5% | 77,6% |
+| Kowary | 66,3% | 79,7% | 87,9% | 69,8% |
+| Podgórzyn | 62,3% | 79,4% | 72,7% | 63,3% |
+| Stara Kamienica | 54,8% | 81,5% | 66,6% | 54,4% |
+| Janowice Wielkie | 33,6% | 47,1% | 47,6% | 33,1% |
 
-- **Jelenia Góra i Piechowice** mają wynik bliski pełnego przy każdym założeniu.
-- **Szklarska Poręba i Karpacz** zależą najmocniej od lasu i zabudowy. Sam las obniża
-  wynik Szklarskiej Poręby o 14,9 p.p., a Karpacza o 11,4 p.p.
-- **Janowice Wielkie, Podgórzyn, Stara Kamienica i Mysłakowice** zależą najmocniej od
-  pochłaniania w powietrzu, czyli od zasięgu na dużych odległościach.
-- **Podgórzyn** pozostaje poniżej 42% w każdym wariancie, więc jego niski wynik nie wynika
-  z jednego założenia modelu, tylko z małej liczby syren w ewidencji.
+- **Jelenia Góra i Piechowice** mają ponad 94% przy każdym założeniu.
+- **Szklarska Poręba i Karpacz** zależą najmocniej od lasu. Sam las obniża wynik Szklarskiej Poręby
+  o 12,0 p.p., a Karpacza o 11,4 p.p.
+- **Kowary** zależą najmocniej od zabudowy, która obniża wynik o 17,9 p.p.
+- **Stara Kamienica, Mysłakowice i Podgórzyn** zależą najmocniej od pochłaniania w powietrzu,
+  czyli od zasięgu na dużych odległościach.
+- **Janowice Wielkie** pozostają poniżej 48% w każdym wariancie. Mają jedną syrenę, więc niski wynik
+  nie wynika z jednego założenia modelu.
 
 Wpływ rzeźby w skali obszaru się znosi: grzbiety tłumią, a tor biegnący wysoko nad ziemią
-traci mniej na gruncie. Lokalnie działa w obie strony: rzeźba obniża wynik Szklarskiej
-Poręby o 4,7 p.p. i Jeżowa Sudeckiego o 3,6 p.p., a podnosi wynik Karpacza o 2,1 p.p.
+traci mniej na gruncie. Lokalnie działa w obie strony: rzeźba obniża wynik Piechowic o 4,1 p.p.
+i Kowar o 3,5 p.p., a podnosi wynik Karpacza o 2,1 p.p.
 
-Wpływ źródeł danych na pełny model:
+Wpływ źródeł danych na pełny model policzono 2026-12-29, przed poprawkami ewidencji:
 
 | Teren | Las | Zabudowa | Udział |
 |---|---|---|---:|
@@ -123,8 +127,8 @@ Wpływ źródeł danych na pełny model:
 
 Spośród źródeł najwięcej zmienia las (+4,3 p.p.). WorldCover umieszczał w zwartym lesie 10,7%
 mieszkańców, a BDOT10k 0,2%. Prawie cała różnica to miejsca, gdzie BDOT10k nie ma ani lasu,
-ani zadrzewień, najpewniej ogrody. Zieleń przy domach też trochę tłumi, więc 87,8% może być
-zawyżone. Najmocniej dotyczy to Karpacza (74,1% z lasem WorldCover) i Szklarskiej Poręby (64,8%).
+ani zadrzewień, najpewniej ogrody. Zieleń przy domach też trochę tłumi, więc wynik może być
+zawyżony. Najmocniej dotyczy to Karpacza i Szklarskiej Poręby.
 
 Wartość bezwzględna zależy głównie od pochłaniania w powietrzu oraz tłumienia lasu
 i zabudowy, dlatego model wymaga kalibracji pomiarami przy kilku syrenach. Najwięcej
@@ -154,7 +158,8 @@ Kary dB z V10 przypisano do rodzajów BDOT10k (`COVER_LOSS_DB` w `national.py`):
 
 Do tego 10 dB, gdy komórki 100 m dotyka jakikolwiek budynek. To przypisanie jest decyzją
 tego projektu. O karze decyduje rodzaj zajmujący największą część komórki; oryginał brał
-ostatni obiekt z pliku OSM. Udział ludności co najmniej 65 dB(A) rośnie z 77,8% do 80,1%.
+ostatni obiekt z pliku OSM. Na ewidencji z wydania krajowego
+udział ludności co najmniej 65 dB(A) rośnie przez to z 77,8% do 80,1%.
 
 ## Propozycje nowych miejsc
 
@@ -168,6 +173,62 @@ kolejno te, które dodają najwięcej osób (co najmniej 65 dB(A)). Miejsca to b
 z BDOT10k (remizy, urzędy, szkoły, domy kultury i podobne, jedno na 100 m) oraz maszty tam,
 gdzie co najmniej 30 osób poza zasięgiem mieszka dalej niż 1 km od takiego budynku.
 Dobór nie zna własności, zasilania, stanu dachu ani uciążliwości hałasu dla sąsiadów.
+
+Na życzenie dochodzą **obiekty zamieszkania zbiorowego** (kategoria ZL V i podobne): hotele, sanatoria,
+schroniska, domy wypoczynkowe, pensjonaty, internaty i domy dziecka z BDOT10k. Brane są budynki od 200 m²,
+jeden na 200 m i tylko tam, gdzie w promieniu 200 m nie ma budynku publicznego. Dane o ludności obejmują
+stałych mieszkańców. Turystów model nie liczy, więc korzyść dla nich nie jest widoczna w wynikach.
+
+**Rozmieszczenie określonej liczby syren** szuka miejsc w gminie, powiecie albo całym obszarze i liczy
+tylko mieszkańców tego terenu. Zaczyna od doboru zachłannego, a potem przestawia syreny, dopóki przybywa
+osób w zasięgu. W testach na małych zadaniach wynik był najwyżej o 3% gorszy od najlepszego możliwego.
+
+## Hałas tła i komunikaty głosowe
+
+Progi 65, 70 i 75 dB(A) nie zależą od miejsca. Wytyczne CNBOP-PIB z 2026 r., za PN-EN ISO 7731,
+wymagają, by sygnał był głośniejszy od średniego hałasu tła o co najmniej 15 dB(A). Model
+sprawdza to w każdej komórce 25 m, z tłem zależnym od rodzaju terenu w BDOT10k (`noise.py`):
+
+| Teren | Przyjęte tło | Potrzebny sygnał |
+|---|---:|---:|
+| pola, łąki, lasy i wody | 45 dB(A) | 60 dB(A) |
+| zabudowa jednorodzinna i rozproszona | 50 dB(A) | 65 dB(A) |
+| zabudowa wielorodzinna i usługi | 55 dB(A) | 70 dB(A) |
+| przemysł, składy i tereny techniczne | 60 dB(A) | 75 dB(A) |
+| do 50 m od drogi zbiorczej | 60 dB(A) | 75 dB(A) |
+| do 100 m od drogi głównej lub szybszej | 65 dB(A) | 80 dB(A) |
+
+**Te poziomy i odległości są założeniem tego projektu, a nie pomiarem ani wymaganiem CNBOP.**
+Użytkownik może je zmienić. Punkty odniesienia:
+
+- [Dz.U. 2014 poz. 112](https://eli.gov.pl/api/acts/DU/2014/112/text.html): dopuszczalny hałas w dzień
+  to 50 dB (zabudowa jednorodzinna) i 55 dB (wielorodzinna) od źródeł innych niż drogi oraz
+  61 i 65 dB od dróg. To limity, a nie zmierzone poziomy;
+- [EPA 550/9-74-004](https://www.nonoise.org/library/levels74/levels74.htm), dane z USA z 1974 r.: poza
+  miastem 35–50 dB, spokojne przedmieścia około 50 dB, zwykłe około 55 dB (wskaźnik dobowy Ldn).
+
+Drogi mają pierwszeństwo przed zabudową, a główne przed zbiorczymi. Kolej, lotniska, wiatr i pora
+dnia nie są uwzględnione; w nocy tło jest zwykle niższe.
+
+**Komunikat głosowy** nadają tylko syreny cyfrowe, więc jego zasięg liczy się z samych syren, które
+w ewidencji mają rodzaj „cyfrowa”. Przyjęto dla głosu ten sam poziom przy 30 m co dla sygnału
+alarmowego, a mowa bywa cichsza, więc wynik jest raczej górną granicą. Słyszalny głos nie musi
+być zrozumiały: o tym decyduje wskaźnik STI (według CNBOP średnio co najmniej 0,50), którego
+ten model nie liczy.
+
+Oba kryteria dotyczą osób na zewnątrz budynków.
+
+## Porównanie z pomiarami
+
+Od zmierzonego poziomu odejmowany jest energetycznie hałas tła:
+`10·log10(10^(L/10) − 10^(B/10))`. Pomiar mniej niż 3 dB powyżej tła jest pomijany. Wynik porównuje się
+z poziomem modelu w tej samej komórce 25 m, dla zmierzonej syreny z ewidencji, a przy próbie ogólnej dla
+najgłośniejszej z nich (model nie sumuje syren, więc przy kilku podobnie głośnych może zaniżać do kilku dB).
+
+Pokazywane są średnia różnica i odchylenie standardowe, osobno dla sygnału i głosu, a dla sygnału także
+według odległości i rodzaju terenu. Pominięte są punkty, w których model nie podaje poziomu. Są to zwykle
+miejsca, gdzie model może zaniżać, więc przy wielu takich punktach średnia jest przesunięta. Parametry
+modelu nie są na razie dopasowywane do pomiarów.
 
 ## Ograniczenia
 

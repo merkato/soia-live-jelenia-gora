@@ -15,6 +15,7 @@ from soia.live.dataset import Dataset, Grid, load_dataset, save_dataset  # noqa:
 
 TO_WGS = Transformer.from_crs(2180, 4326, always_xy=True)
 X0, Y0 = 480000.0, 220000.0
+API = "/api/areas/9999"
 
 
 def place(dx: float, dy: float) -> dict[str, float]:
@@ -51,7 +52,7 @@ def client(tmp_path_factory):
 
 
 def evaluate(client, *operations):
-    response = client.post("/api/scenario", json={"operations": list(operations)})
+    response = client.post(f"{API}/scenario", json={"operations": list(operations)})
     assert response.status_code == 200, response.text
     return response.json()
 
@@ -77,9 +78,9 @@ def test_disable_add_and_exclusive_coverage(client):
 @pytest.mark.parametrize("layer", ["coverage", "diff", "redundancy", "v10"])
 def test_render(client, layer):
     key = evaluate(client)["key"]
-    response = client.get(f"/api/render/{key}/{layer}.png")
+    response = client.get(f"{API}/render/{key}/{layer}.png")
     assert response.status_code == 200 and response.content.startswith(b"\x89PNG")
-    assert client.get(f"/api/render/brak/{layer}.png").status_code == 404
+    assert client.get(f"{API}/render/brak/{layer}.png").status_code == 404
 
 
 @pytest.mark.parametrize("operation", [
@@ -91,7 +92,7 @@ def test_render(client, layer):
     {"operation": "update", "nr_ref": "S-0", "moc_w": 9000},
 ])
 def test_invalid_operations_are_rejected(client, operation):
-    assert client.post("/api/scenario", json={"operations": [operation]}).status_code == 422
+    assert client.post(f"{API}/scenario", json={"operations": [operation]}).status_code == 422
 
 
 def test_csv_round_trip_uses_repository_format(client, tmp_path):
@@ -102,33 +103,33 @@ def test_csv_round_trip_uses_repository_format(client, tmp_path):
         {"operation": "update", "nr_ref": "S-1", "moc_w": 1200},
         {"operation": "add", "nr_ref": "N", "moc_w": 600, "wysokosc_nad_terenem_m": 12, **place(6000, 4000)},
     ]
-    text = client.post("/api/export", json={"operations": operations}).text
+    text = client.post(f"{API}/export", json={"operations": operations}).text
     assert list(csv.DictReader(io.StringIO(text)))[2]["teryt_gmi"] == "9999022"
     path = tmp_path / "zmiany.csv"
     path.write_text(text, encoding="utf-8")
-    inventory = [{k: str(v) for k, v in s.items()} for s in client.get("/api/config").json()["sirens"]]
+    inventory = [{k: str(v) for k, v in s.items()} for s in client.get(f"{API}/config").json()["sirens"]]
     apply_updates(inventory, read_updates(path), valid_gmina_codes={"9999022"})
-    imported = client.post("/api/import", content=text.encode()).json()["operations"]
+    imported = client.post(f"{API}/import", content=text.encode()).json()["operations"]
     assert evaluate(client, *imported)["key"] == evaluate(client, *operations)["key"]
 
 
 def test_bad_csv_is_rejected(client):
     for content in (b"a,b\n1,2\n", b"operation,nr_ref,moc_w\nupdate,S-0,abc\n", b"\xff\xfe\x00"):
-        assert client.post("/api/import", content=content).status_code == 422
+        assert client.post(f"{API}/import", content=content).status_code == 422
 
 
 def test_saved_scenario_and_point(client):
     operations = [{"operation": "disable", "nr_ref": "S-0"}]
-    saved = client.post("/api/scenarios", json={"name": "W1", "operations": operations}).json()
-    assert client.get(f"/api/scenarios/{saved['id']}").json()["operations"][0]["nr_ref"] == "S-0"
-    assert client.get("/api/scenarios/brak").status_code == 404
-    heard = client.post("/api/point", json={**place(2050, 4100), "operations": operations}).json()
+    saved = client.post(f"{API}/scenarios", json={"name": "W1", "operations": operations}).json()
+    assert client.get(f"{API}/scenarios/{saved['id']}").json()["operations"][0]["nr_ref"] == "S-0"
+    assert client.get(f"{API}/scenarios/brak").status_code == 404
+    heard = client.post(f"{API}/point", json={**place(2050, 4100), "operations": operations}).json()
     assert [s["nr_ref"] for s in heard["sirens"]] == ["S-1"]
-    assert client.post("/api/point", json=place(1000, 50)).status_code == 422
+    assert client.post(f"{API}/point", json=place(1000, 50)).status_code == 422
 
 
 def test_saved_analyses_survive_restart_and_can_be_managed(client, tmp_path):
-    data = client.app.state.engine.data
+    data = client.app.state.areas.get("9999").data
     save_dataset(data, tmp_path / "data")
     disable = [{"operation": "disable", "nr_ref": "S-0"}]
 
@@ -136,20 +137,20 @@ def test_saved_analyses_survive_restart_and_can_be_managed(client, tmp_path):
         return TestClient(create_app(tmp_path / "data", tmp_path / "state"))
 
     with start() as first:
-        assert first.get("/api/scenarios").json() == {"scenarios": []}
-        ids = [first.post("/api/scenarios", json={"name": n, "operations": disable}).json()["id"]
+        assert first.get(f"{API}/scenarios").json() == {"scenarios": []}
+        ids = [first.post(f"{API}/scenarios", json={"name": n, "operations": disable}).json()["id"]
                for n in ("A", "B")]
         bad = {"name": "A", "operations": [{"operation": "disable", "nr_ref": "brak"}]}
-        assert first.put(f"/api/scenarios/{ids[0]}", json=bad).status_code == 422
+        assert first.put(f"{API}/scenarios/{ids[0]}", json=bad).status_code == 422
         both = [*disable, {"operation": "disable", "nr_ref": "S-1"}]
-        assert first.put(f"/api/scenarios/{ids[0]}", json={"name": "A2", "operations": both}).json() == {"id": ids[0]}
+        assert first.put(f"{API}/scenarios/{ids[0]}", json={"name": "A2", "operations": both}).json() == {"id": ids[0]}
     with start() as second:
-        listed = {s["id"]: (s["name"], s["changes"]) for s in second.get("/api/scenarios").json()["scenarios"]}
+        listed = {s["id"]: (s["name"], s["changes"]) for s in second.get(f"{API}/scenarios").json()["scenarios"]}
         assert listed == {ids[0]: ("A2", 2), ids[1]: ("B", 1)}
-        assert second.delete(f"/api/scenarios/{ids[1]}").status_code == 204
-        assert second.delete(f"/api/scenarios/{ids[1]}").status_code == 404
-        assert second.put(f"/api/scenarios/{ids[1]}", json={"name": "B", "operations": []}).status_code == 404
-        assert [s["id"] for s in second.get("/api/scenarios").json()["scenarios"]] == [ids[0]]
+        assert second.delete(f"{API}/scenarios/{ids[1]}").status_code == 204
+        assert second.delete(f"{API}/scenarios/{ids[1]}").status_code == 404
+        assert second.put(f"{API}/scenarios/{ids[1]}", json={"name": "B", "operations": []}).status_code == 404
+        assert [s["id"] for s in second.get(f"{API}/scenarios").json()["scenarios"]] == [ids[0]]
 
 
 def test_interface_files_are_revalidated(client):
@@ -164,7 +165,7 @@ def test_pdf_report(client):
              **place(6000, 4000)}
     for operations in ([], [added, {"operation": "disable", "nr_ref": "S-0"},
                             {"operation": "update", "nr_ref": "S-1", "moc_w": 900}]):
-        response = client.post("/api/report", json={"operations": operations, "name": "A <b> & B", "threshold": 70})
+        response = client.post(f"{API}/report", json={"operations": operations, "name": "A <b> & B", "threshold": 70})
         assert response.status_code == 200, response.text
         assert response.headers["content-type"] == "application/pdf"
         text = "\n".join(page.extract_text() for page in PdfReader(io.BytesIO(response.content)).pages)
@@ -173,9 +174,9 @@ def test_pdf_report(client):
         assert ("N & <1>" in text) == bool(operations)
         # Nowa syrena i wymiana na mocniejszą: 2 x 40 000 zł.
         assert ("80\u00a0000\u00a0zł" in text.replace(" ", "\u00a0")) == bool(operations)
-    assert client.post("/api/report", json={"threshold": 66}).status_code == 422
+    assert client.post(f"{API}/report", json={"threshold": 66}).status_code == 422
     bad = [{"operation": "disable", "nr_ref": "brak"}]
-    assert client.post("/api/report", json={"operations": bad}).status_code == 422
+    assert client.post(f"{API}/report", json={"operations": bad}).status_code == 422
 
 
 def test_pareto_stages():
@@ -190,7 +191,7 @@ def test_pareto_stages():
 def test_report_costs(client):
     from soia.live import report
 
-    engine = client.app.state.engine
+    engine = client.app.state.areas.get("9999")
     sirens = engine.data.sirens
     old = [dict(s) for s in sirens]
     try:
@@ -330,3 +331,12 @@ def test_cover_replacement_rejects_foreign_package(tmp_path):
     with pytest.raises(sources.SourceError, match="dane bez zmian"):
         replace_cover(tmp_path, tmp_path)
     assert files == {p.name: p.read_bytes() for p in tmp_path.glob("*.*") if p.is_file()}
+
+
+def test_single_user_without_accounts(client):
+    assert client.get("/api/session").json()["areas"][0]["code"] == "9999"
+    assert set(client.get("/api/session").json()) == {"areas"}
+    for path in ("/logowanie", "/administracja", "/api/admin/users", "/9999", "/api/areas/0000/config"):
+        assert client.get(path).status_code == 404
+    page = client.get("/").text + client.get("/static/app.js").text
+    assert not any(word in page for word in ("logowanie", "administracja", "Wyloguj"))

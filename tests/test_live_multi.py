@@ -98,7 +98,7 @@ def test_prepare_builds_one_dataset(layers, tmp_path, monkeypatch):
     ])
     result = prep.prepare(
         ["0261", "0206"], data_root=tmp_path, manifest_path=tmp_path, cache=tmp_path,
-        output=tmp_path / "out", terrain_source="copernicus", name="KM PSP Miasto",
+        output=tmp_path / "out", terrain_source="copernicus", name="KM PSP Miasto", corrections=None,
     )
     data = load_dataset(tmp_path / "out")
     assert result["obszar"] == data.meta["nazwa"] == "KM PSP Miasto"
@@ -114,10 +114,10 @@ def test_prepare_builds_one_dataset(layers, tmp_path, monkeypatch):
     assert levels.count("powiat") == 2 and levels.count("gmina") == 3
 
     with TestClient(create_app(tmp_path / "out", tmp_path / "state")) as client:
-        config = client.get("/api/config").json()
+        config = client.get("/api/areas/0206-0261/config").json()
         assert config["obszar"] == "KM PSP Miasto"
         assert [p["teryt"] for p in config["powiaty"]] == CODES
-        rows = client.post("/api/scenario", json={}).json()["population"]
+        rows = client.post("/api/areas/0206-0261/scenario", json={}).json()["population"]
         assert [row["teryt"] for row in rows] == ["0206-0261", "0206012", "0206022", "0261011"]
 
 
@@ -178,3 +178,23 @@ def test_terrain_must_cover_each_powiat(tmp_path, monkeypatch):
         prep.replace_terrain(tmp_path, tmp_path)
     monkeypatch.setattr(sources, "gugik_terrain", lambda *a: np.full((300, 300), 400, "f4"))
     assert prep.replace_terrain(tmp_path, tmp_path)["pokrycie_powiatu"] == {"0206": 1, "0261": 1}
+
+
+def test_town_and_rural_gmina_with_one_name_are_told_apart():
+    import geopandas as gpd
+    from shapely.geometry import box
+
+    from soia.live import prepare as prep
+
+    x, y = 480000.0, 220000.0
+    frame = gpd.GeoDataFrame({"teryt_gmi": ["0207011", "0207032", "0207043"], "gmina": ["Góra", "Góra", "Lubawka"]},
+                             geometry=[box(x + i * 1000, y, x + i * 1000 + 1000, y + 1000) for i in range(3)], crs=2180)
+    named = prep.distinct_names(frame)
+    assert list(named.gmina) == ["Góra (miasto)", "Góra (gmina wiejska)", "Lubawka"]
+    points = gpd.GeoSeries(gpd.points_from_xy([x + 500, x + 1500, x + 2500, x + 9000], [y + 500] * 4), crs=2180).to_crs(4326)
+    # Nazwa spoza swojego terenu zostaje, żeby panel pokazał ją „do sprawdzenia”.
+    items = [{"gmina": "Góra", "lon": p.x, "lat": p.y} for p in points]
+    assert [i["gmina"] for i in prep._rename_by_place(items, named)] == [
+        "Góra (miasto)", "Góra (gmina wiejska)", "Góra", "Góra"]
+    single = frame.iloc[1:].reset_index(drop=True)
+    assert "ewidencja" not in prep.distinct_names(single) and prep._rename_by_place(items, single) is items

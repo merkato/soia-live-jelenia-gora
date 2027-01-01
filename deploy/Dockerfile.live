@@ -15,7 +15,7 @@ COPY src ./src
 COPY data/live ./data/live
 RUN uv sync --frozen --no-dev --extra live --no-editable \
     && useradd --uid 10001 --create-home soia \
-    && install -d -o soia /state /var/cache/numba
+    && install -d -o soia /state /areas /var/cache/numba
 USER soia
 VOLUME ["/state"]
 EXPOSE 8000

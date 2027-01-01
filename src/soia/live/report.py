@@ -35,8 +35,9 @@ from reportlab.platypus import (
 )
 from shapely.geometry import shape
 
-from . import national, placement
-from .engine import THRESHOLDS, Engine, Result
+from . import national, noise, placement
+from .engine import THRESHOLDS, Engine, Result, in_use, is_digital
+from .measurements import ALL_SIRENS, FEW, summarise
 
 FONTS = (
     ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
@@ -50,6 +51,10 @@ COVERAGE = {
     1: ("#c9a5ab", "poniżej 65 dB(A)"), 2: ("#8fb8ee", "65–70 dB(A)"),
     3: ("#3987e5", "70–75 dB(A)"), 4: ("#184f95", "75 dB(A) i więcej"),
 }
+AUDIBLE = {
+    1: ("#c9a5ab", "poza zasięgiem"), 2: ("#fab219", "≥ 65 dB(A), ale za cicho wobec tła"),
+    3: ("#3987e5", "słychać: tło + 15 dB lub więcej"),
+}
 CHANGE = {
     1: ("#dadde2", "bez zmian, w zasięgu"), 2: ("#a9afb8", "bez zmian, poza zasięgiem"),
     3: ("#008300", "nowy zasięg"), 4: ("#eb6834", "utracony zasięg"),
@@ -58,10 +63,13 @@ MARKERS = {
     "active": ("#17202b", "syrena"), "outside": ("#7b8591", "syrena poza obszarem"),
     "edited": ("#e08a00", "syrena zmieniona"), "added": ("#0a7d0a", "syrena dodana"),
     "off": ("#ffffff", "syrena wyłączona"), "proposal": ("#ffffff", "propozycja (numer z tabeli)"),
+    "measured": ("#fff3c4", "punkt pomiaru (numer z tabeli)"),
 }
 # Stawki z „Analizy kierunkowej SOiA” KG PSP i MSWiA, wersja 2 z 10 maja 2026 r.
 NEW_SIREN_PLN, GSM_PLN, GSM_MAX_PLN = 40_000, 5_000, 10_000
 STAGES = (0.5, 0.8, 0.95, 1.0)     # etapy krzywej koszt i efekt, część możliwego efektu
+# Kolory list na wykresie kosztów; pary rozróżnialne także przy zaburzeniach widzenia barw.
+LIST_COLORS = {"D": "#257de0", "N": "#f47230", "V": "#00b894"}
 NO_BUILDING = ("maszt wolnostojący", "punkt w luce, brak budynku")
 SITE_NAMES = {
     "school": "szkoła", "kindergarten": "przedszkole", "office": "biuro lub urząd",
@@ -69,8 +77,6 @@ SITE_NAMES = {
     "city_hall": "ratusz", "government": "urząd", "sports_centre": "obiekt sportowy",
     "transportation": "transport",
 }
-# Nazwy rodzaju syreny takie jak w panelu; brak wpisu oznacza nazwę z ewidencji.
-SIREN_KINDS: dict[str, str] = {"analogowa": "mechaniczna", "cyfrowa": "elektroniczna"}
 
 
 def _fonts() -> tuple[str, str]:
@@ -99,9 +105,13 @@ def _money(value: float) -> str:
     return f"{_number(value)}\u00a0zł"
 
 
-def _share(row: dict[str, Any], threshold: int) -> str:
+def _part(row: dict[str, Any], field: str) -> str:
     total = row["total"]
-    return f"{_number(100 * row[f'ge{threshold}'] / total if total else 0, 1)}%"
+    return f"{_number(100 * row[field] / total if total else 0, 1)}%"
+
+
+def _share(row: dict[str, Any], threshold: int) -> str:
+    return _part(row, f"ge{threshold}")
 
 
 class _Map(Flowable):
@@ -178,10 +188,11 @@ class _Map(Flowable):
         c = self.canv
         c.setFillColor(colors.HexColor(MARKERS[state][0]))
         c.setLineWidth(0.7)
-        c.setStrokeColor({"off": colors.HexColor("#c0392b"), "proposal": colors.HexColor("#0a7d0a")}
+        c.setStrokeColor({"off": colors.HexColor("#c0392b"), "proposal": colors.HexColor("#0a7d0a"),
+                          "measured": colors.HexColor("#8a5a00")}
                          .get(state, colors.white))
         radius = size * 0.32
-        if state == "proposal":
+        if state in ("proposal", "measured"):
             font = max(6.0, size * 0.85)
             half = max(3.5, pdfmetrics.stringWidth(label, self.atlas.bold, font) / 2 + 1.5)
             c.rect(x - half, y - font * 0.6, 2 * half, font * 1.2, fill=1)
@@ -307,7 +318,7 @@ def _as_additions(engine: Engine, operations: list[dict], proposals: list[dict])
 
 
 def _variants(engine: Engine, operations: list[dict], power: int, count: int,
-              masts: bool) -> list[dict[str, Any]]:
+              masts: bool, lodging: bool = False) -> list[dict[str, Any]]:
     """Trzy zestawy propozycji, każdy policzony tak, jakby włączono go w całości."""
     found = [("Analiza krajowa V13", "N", "Kandydaci z wydania krajowego 2026.05: strefy powodziowe, "
               "zasięg według opublikowanego V10.", engine.data.proposals)]
@@ -320,8 +331,9 @@ def _variants(engine: Engine, operations: list[dict], power: int, count: int,
         found.append((
             "Dobór dla wszystkich", "D", "Miejsca, które w modelu terenowym obejmą najwięcej osób "
             f"spoza zasięgu 65 dB(A); moc {_number(power)} W"
-            f"{', także maszty wolnostojące' if masts else ', tylko budynki publiczne'}.",
-            engine.place(operations, "all", power, count, masts)["proposals"],
+            f"; budynki publiczne{', obiekty noclegowe (ZL V)' if lodging else ''}"
+            f"{', maszty wolnostojące' if masts else ''}.",
+            engine.place(operations, "all", power, count, masts, lodging)["proposals"],
         ))
     variants = []
     for name, letter, note, proposals in found:
@@ -362,20 +374,23 @@ class _Curve(Flowable):
         super().__init__()
         self.report, self.curve = report, curve
         self.width, self.height = report.width, height
-        # Jedna krzywa bez punktów porównawczych nie potrzebuje legendy.
-        self.top = 32 if curve["points"] else 18
+        # Jedna krzywa nie potrzebuje legendy.
+        self.top = 32 if curve["others"] else 18
 
     def wrap(self, *_: float) -> tuple[float, float]:
         return self.width, self.height
 
     def draw(self) -> None:
         c, curve, regular = self.canv, self.curve, self.report.regular
-        price, total = curve["price"], [0.0, *np.cumsum(curve["gains"])]
-        # Ostatni procent efektu to długi płaski ogon, który tylko ścisnąłby początek krzywej.
-        shown = _stages(curve["gains"], (0.99,))[0][1]
-        points = curve["points"]
-        x_max = max([shown * price, *(p["cost"] for p in points)]) * 1.02
-        y_max = max([total[-1], *(p["gain"] for p in points)]) * 1.06
+        price, others = curve["price"], [o for o in curve["others"] if sum(o["gains"]) > 0]
+
+        def line_of(gains: list[float]) -> list[float]:
+            # Ostatni procent efektu to długi płaski ogon, który tylko ścisnąłby początek krzywej.
+            return [0.0, *np.cumsum(gains)][:_stages(gains, (0.99,))[0][1] + 1]
+        total = line_of(curve["gains"])
+        shown, lines = len(total) - 1, [line_of(o["gains"]) for o in others]
+        x_max = max(len(values) - 1 for values in (total, *lines)) * price * 1.02
+        y_max = max(values[-1] for values in (total, *lines)) * 1.07
         w, h = self.width - self.LEFT - 8, self.height - self.BOTTOM - self.top
 
         def at(cost: float, people: float) -> tuple[float, float]:
@@ -397,20 +412,22 @@ class _Curve(Flowable):
         c.drawRightString(self.LEFT + w, 6, "koszt narastająco, tys. zł")
         c.drawString(0, self.height - self.top + 9, curve["axis"])
 
-        path = c.beginPath()
-        path.moveTo(*at(0, 0))
-        for n in range(1, shown + 1):
-            path.lineTo(*at(n * price, total[n]))
-        c.setStrokeColor(colors.HexColor(COVERAGE[3][0]))
-        c.setLineWidth(2)
-        c.setLineJoin(1)
-        c.drawPath(path, stroke=1, fill=0)
+        main = LIST_COLORS["D"]
+        for values, color in ((total, main), *((v, LIST_COLORS[o["letter"]]) for v, o in zip(lines, others))):
+            path = c.beginPath()
+            path.moveTo(*at(0, 0))
+            for n, value in enumerate(values[1:], 1):
+                path.lineTo(*at(n * price, value))
+            c.setStrokeColor(colors.HexColor(color))
+            c.setLineWidth(2)
+            c.setLineJoin(1)
+            c.drawPath(path, stroke=1, fill=0)
 
         for part, n in _stages(curve["gains"]):
             if n > shown:
                 continue
             x, y = at(n * price, total[n])
-            self._mark(x, y, "", COVERAGE[3][0])
+            self._mark(x, y, "", main)
             c.setFillColor(INK)
             c.setFont(regular, 7.5)
             text = f"{part:.0%} efektu: {_number(n)} szt., {_money(n * price)}"
@@ -421,27 +438,85 @@ class _Curve(Flowable):
             c.rect(tx - 1, ty - 2, wide + 2, 9, stroke=0, fill=1)
             c.setFillColor(INK)
             c.drawString(tx, ty, text)
-        for p in points:
-            self._mark(*at(p["cost"], p["gain"]), p["letter"])
+        for values, other in zip(lines, others):
+            self._mark(*at((len(values) - 1) * price, values[-1]), other["letter"], LIST_COLORS[other["letter"]])
 
         x, y = 0.0, self.height - 8
-        for letter, label in (("", curve["name"]), *((p["letter"], p["name"]) for p in points)) if points else ():
-            self._mark(x + 5, y + 2.5, letter, None if letter else COVERAGE[3][0])
+        for letter, label in (("", curve["name"]), *((o["letter"], o["name"]) for o in others)) if others else ():
+            self._mark(x + 5, y + 2.5, letter, LIST_COLORS[letter or "D"])
             c.setFillColor(INK)
             c.setFont(regular, 7.5)
             c.drawString(x + 14, y, label)
             x += 30 + pdfmetrics.stringWidth(label, regular, 7.5)
 
-    def _mark(self, x: float, y: float, letter: str, fill: str | None = None) -> None:
+    def _mark(self, x: float, y: float, letter: str, color: str) -> None:
+        """Koło na krzywej głównej albo litera w kole na końcu krzywej porównywanej listy."""
         c = self.canv
-        c.setLineWidth(1)
-        c.setStrokeColor(colors.white if fill else INK)
-        c.setFillColor(colors.HexColor(fill) if fill else colors.white)
-        c.circle(x, y, 4 if fill else 5.5, stroke=1, fill=1)
+        c.setLineWidth(1.6 if letter else 1)
+        c.setStrokeColor(colors.HexColor(color) if letter else colors.white)
+        c.setFillColor(colors.white if letter else colors.HexColor(color))
+        c.circle(x, y, 5.5 if letter else 4, stroke=1, fill=1)
         if letter:
             c.setFillColor(INK)
             c.setFont(self.report.bold, 6.5)
             c.drawCentredString(x, y - 2.3, letter)
+
+
+class _Scatter(Flowable):
+    """Pomiar wobec modelu; punkty na przekątnej oznaczają pełną zgodność."""
+
+    def __init__(self, report: _Report, items: list[dict[str, Any]], size: float):
+        super().__init__()
+        self.report, self.items, self.size = report, items, size
+        self.width, self.height = report.width, size + 34
+
+    def wrap(self, *_: float) -> tuple[float, float]:
+        return self.width, self.height
+
+    def draw(self) -> None:
+        c, font, size = self.canv, self.report.regular, self.size
+        left, bottom = 34, 26
+        values = [v for i in self.items for v in (i["model_db"], i["corrected_db"])]
+        low, high = 5 * np.floor(min(values) / 5 - 0.4), 5 * np.ceil(max(values) / 5 + 0.4)
+        step = 5 if high - low <= 45 else 10
+
+        def at(model: float, measured: float) -> tuple[float, float]:
+            return (left + (model - low) / (high - low) * size, bottom + (measured - low) / (high - low) * size)
+        c.setFont(font, 7)
+        c.setLineWidth(0.4)
+        for value in np.arange(low, high + 1, step):
+            x, y = at(value, value)
+            c.setStrokeColor(LINE)
+            c.line(left, y, left + size, y)
+            c.line(x, bottom, x, bottom + size)
+            c.setFillColor(MUTED)
+            c.drawRightString(left - 4, y - 2.5, _number(value))
+            c.drawCentredString(x, bottom - 10, _number(value))
+        c.setStrokeColor(INK)
+        c.setLineWidth(1)
+        c.line(*at(low, low), *at(high, high))
+        c.setDash(3, 3)
+        c.setLineWidth(0.6)
+        for shift in (-5, 5):
+            c.line(*at(low + max(0, -shift), low + max(0, shift)), *at(high - max(0, shift), high + min(0, shift)))
+        c.setDash()
+        c.setFillColor(MUTED)
+        c.drawString(left, bottom - 21, "model, dB(A)")
+        c.drawString(0, bottom + size + 4, "pomiar bez hałasu tła, dB(A)")
+        for item in self.items:
+            x, y = at(item["model_db"], item["corrected_db"])
+            c.setStrokeColor(colors.white if item["kind"] == "sygnał" else INK)
+            c.setFillColor(colors.HexColor(COVERAGE[3][0]) if item["kind"] == "sygnał" else colors.white)
+            c.setLineWidth(1)
+            c.circle(x, y, 3.6, stroke=1, fill=1)
+        c.setFont(font, 7.5)
+        c.setFillColor(INK)
+        notes = ["Linia ciągła: pomiar równy modelowi.", "Linie przerywane: różnica 5 dB.",
+                 "Punkty pod linią: model zawyża.", "Punkty nad linią: model zaniża."]
+        if any(i["kind"] == "głos" for i in self.items):
+            notes.append("Koła wypełnione: sygnał, puste: głos.")
+        for n, note in enumerate(notes):
+            c.drawString(left + size + 18, bottom + size - 10 - 13 * n, note)
 
 
 def _places(items: list[dict]) -> dict[tuple[float, float], dict]:
@@ -456,18 +531,28 @@ def _places(items: list[dict]) -> dict[tuple[float, float], dict]:
 
 class _Report:
     def __init__(self, engine: Engine, operations: list[dict], name: str, threshold: int,
-                 power: int, count: int, masts: bool):
+                 power: int, count: int, masts: bool, background: list[float] | None = None,
+                 measurements: list[dict[str, Any]] | None = None, lodging: bool = False):
+        self.parked = len(operations) - len(in_use(operations))
+        operations = in_use(operations)
+        self.measurements = measurements or []
         self.engine, self.operations, self.name, self.t = engine, operations, name, threshold
         self.base, self.now = engine.baseline, engine.evaluate(operations)
         self.changed = bool(operations)
-        self.power, self.masts = power, masts
-        self.variants = _variants(engine, operations, power, count, masts)
+        self.background = background or list(noise.DEFAULTS)
+        self.has_noise = engine.data.noise is not None
+        heard = engine.summary(self.now, self.background)
+        self.heard, self.heard_base = heard["population"], heard["baseline"]
+        self.power, self.masts, self.lodging = power, masts, lodging
+        self.variants = _variants(engine, operations, power, count, masts, lodging)
         self.regular, self.bold = _fonts()
         self.atlas = _Atlas(engine, self.regular, self.bold)
         self.has_v10_bdot = engine.data.v10_loss is not None
         self.v10_base = self._v10(self.base)
         self.v10_now = self._v10(self.now)
         self.meta = engine.data.meta
+        # Własne nazwy rodzajów syren z danych obszaru; bez nich zostają nazwy z ewidencji.
+        self.kinds: dict[str, str] = self.meta.get("siren_kinds") or {}
         self.area = self.meta.get("obszar") or f"powiat {self.meta['nazwa']}"
         try:
             self.when = datetime.now(ZoneInfo("Europe/Warsaw"))
@@ -498,17 +583,21 @@ class _Report:
         covered = {t: levels >= t for t in THRESHOLDS}
         return covered, engine._population_by_class(covered)
 
-    def _markers(self, proposals: list[dict] = (), letter: str = "") -> list[tuple]:
+    def _markers(self, proposals: list[dict] = (), letter: str = "",
+                 only: set[str] | None = None) -> list[tuple]:
+        """`only` ogranicza mapę do syren o podanych numerach."""
         operations = {op["nr_ref"]: op for op in self.operations}
         engine, markers = self.engine, []
         for siren in sorted(self.engine.data.sirens, key=lambda s: s["in_powiat"]):
+            if only is not None and siren["nr_ref"] not in only:
+                continue
             op = operations.get(siren["nr_ref"], {})
             state = {"disable": "off", "update": "edited"}.get(
                 op.get("operation"), "active" if siren["in_powiat"] else "outside")
             moved = {**siren, **{k: op[k] for k in ("lat", "lon") if op.get(k) is not None}}
             markers.append((*engine.project(moved["lon"], moved["lat"]), state, ""))
         for op in self.operations:
-            if op["operation"] == "add":
+            if op["operation"] == "add" and (only is None or op["nr_ref"] in only):
                 markers.append((*engine.project(op["lon"], op["lat"]), "added", ""))
         places: dict[tuple[float, float], list[int]] = {}
         for i, item in enumerate(proposals, 1):  # kilka luk może wskazać ten sam budynek
@@ -583,6 +672,13 @@ class _Report:
             self._table(["Próg", "Stan z ewidencji", "Ten scenariusz", "Zmiana, os."], [
                 [f"≥ {x} dB(A)", _share(base, x), _share(now, x), _signed(now[f"ge{x}"] - base[f"ge{x}"])]
                 for x in THRESHOLDS], [5, 2, 2, 2]),
+            Paragraph("Słyszalność ponad tłem i komunikaty głosowe", self.h2),
+            self._table(["Kryterium", "Stan z ewidencji", "Ten scenariusz", "Zmiana, os."], [
+                [label, _part(self.heard_base[0], field), _part(self.heard[0], field),
+                 _signed(self.heard[0][field] - self.heard_base[0][field])]
+                for field, label in self._criteria()], [5, 2, 2, 2]),
+            Paragraph("Dotyczy osób na zewnątrz budynków. Założenia są w rozdziale „Hałas tła i komunikaty "
+                      "głosowe”.", self.small),
             Paragraph(f"Warianty rozbudowy, co najmniej {t} dB(A)", self.h2),
             self._variant_table(),
             Paragraph("Każdy wariant to ten scenariusz z włączonymi wszystkimi propozycjami z danej listy. "
@@ -591,6 +687,12 @@ class _Report:
                       "„Szacunkowe koszty”.", self.small),
         ]
         return out
+
+    def _criteria(self) -> list[tuple[str, str]]:
+        fields = [("audible", "Sygnał głośniejszy od tła o co najmniej 15 dB"),
+                  ("voice65", "Głos z syren cyfrowych, co najmniej 65 dB(A)"),
+                  ("voice_audible", "Głos głośniejszy od tła o co najmniej 15 dB")]
+        return [item for item in fields if self.has_noise or item[0] == "voice65"]
 
     def _variant_table(self) -> Table:
         t = self.t
@@ -635,6 +737,9 @@ class _Report:
 
     def changes(self) -> list:
         out = [Paragraph("Zmiany w scenariuszu", self.h1)]
+        if self.parked:
+            out.append(Paragraph(f"Planowane syreny wyłączone na próbę: {self.parked}. Raport ich nie uwzględnia.",
+                                 self.text))
         if not self.changed:
             return [*out, Paragraph("Brak zmian: raport opisuje stan z ewidencji.", self.text)]
         names = {"add": "dodana", "disable": "wyłączona", "update": "zmieniona"}
@@ -694,6 +799,127 @@ class _Report:
                                             "V10 z karami BDOT10k, ten scenariusz", markers, part)]
         return out
 
+    def hearing(self) -> list:
+        """Hałas tła + 15 dB i zasięg głosu z syren cyfrowych."""
+        engine, now, base = self.engine, self.heard, self.heard_base
+        digital = {s["nr_ref"] for s in self.now.active if is_digital(s)}
+        voice = {t: self.now.voice >= engine.codes[t] for t in THRESHOLDS}
+        out = [PageBreak(), Paragraph("Hałas tła i komunikaty głosowe", self.h1)]
+        if self.has_noise:
+            people = [float(engine.data.population[engine.data.noise == i].sum())
+                      for i in range(1, len(noise.CLASSES) + 1)]
+            out += [
+                Paragraph("Wytyczne CNBOP-PIB z 2026 r. (za PN-EN ISO 7731) wymagają, by sygnał był głośniejszy od "
+                          "średniego hałasu tła o co najmniej 15 dB(A). W cichym terenie wystarcza więc mniej niż "
+                          "65 dB(A), a przy ruchliwej drodze potrzeba więcej.", self.text),
+                self._table(["Teren", "Przyjęte tło", "Potrzebny sygnał", "Mieszkańcy"], [
+                    [name, f"{_number(level, 1).removesuffix(',0')} dB(A)"
+                     + ("" if level == default else f" (domyślnie {_number(default)})"),
+                     f"{_number(level + noise.MARGIN_DB, 1).removesuffix(',0')} dB(A)", _number(count)]
+                    for (name, default), level, count in zip(noise.CLASSES, self.background, people, strict=True)
+                ], [4.6, 2.6, 2, 1.6]),
+                Paragraph("Poziomy tła to założenie planistyczne dla typowego dnia, a nie pomiar. Teren i klasy dróg "
+                          "pochodzą z BDOT10k; kolej, wiatr i pojedyncze źródła hałasu nie są uwzględnione.", self.small),
+            ]
+        fields = self._criteria()
+        short = {"audible": "Ponad tłem", "voice65": "Głos ≥ 65 dB(A)", "voice_audible": "Głos ponad tłem"}
+        rows = [[escape(row["nazwa"] if i else f"Razem: {row['nazwa']}"), _number(row["total"]),
+                 *(cell for field, _ in fields
+                   for cell in (_part(row, field), _signed(row[field] - base[i][field])))]
+                for i, row in enumerate(now)]
+        out += [
+            Paragraph("Gminy", self.h2),
+            self._table(["Gmina", "Mieszkańcy",
+                         *(cell for field, _ in fields for cell in (short[field], "Zmiana, os."))],
+                        rows, [2.9, 2, *[1.6, 1.4] * len(fields)], strong=(0,)),
+            Paragraph("„Zmiana” to różnica między tym scenariuszem a stanem z ewidencji.", self.small),
+            Paragraph(f"Komunikat głosowy nadają tylko syreny cyfrowe, w obliczeniach {len(digital)} z "
+                      f"{len(self.now.active)} działających (razem z syrenami do 10 km poza obszarem). Wynik "
+                      "mówi, gdzie głos jest wystarczająco głośny, a nie gdzie jest zrozumiały: zrozumiałość "
+                      "zależy też od pogłosu, echa i nakładania się kilku syren i wymaga pomiaru wskaźnika STI. "
+                      "Wyniki dotyczą osób na zewnątrz budynków.", self.text),
+            PageBreak(),
+        ]
+        if self.has_noise:
+            out += [self._map(engine.audible_classes(self.now, self.background), AUDIBLE,
+                              "Sygnał syren wobec hałasu tła, ten scenariusz",
+                              self._markers(), 0.47), Spacer(1, 6)]
+        out.append(self._map(_coverage_classes(engine, voice), COVERAGE,
+                             "Głos: tylko syreny cyfrowe, ten scenariusz",
+                             self._markers(only=digital), 0.47))
+        return out
+
+    def measured(self) -> list:
+        """Pomiary w terenie wobec modelu; rozdział jest tylko wtedy, gdy są pomiary."""
+        items = self.measurements
+        if not items:
+            return []
+        stats = summarise(items)
+        out = [
+            PageBreak(), Paragraph("Pomiary i porównanie z modelem", self.h1),
+            Paragraph("Różnica to pomiar minus model: wartość ujemna oznacza, że model zawyża. Porównanie "
+                      "dotyczy syren z ewidencji, bez zmian ze scenariusza. Gdy zmierzono hałas tła, jest on "
+                      "odjęty od wyniku; pomiary mniej niż 3 dB powyżej tła nie są porównywane.", self.text),
+        ]
+        rows = []
+        for label, own in (("Sygnał alarmowy", stats["signal"]), ("Komunikat głosowy", stats["voice"])):
+            if own["total"]:
+                every = own["all"]
+                rows.append([label, _number(own["total"]), _number(every["count"]) if every else "0",
+                             self._decibels(every["mean"]) if every else "–",
+                             f"±{_number(every['spread'], 1)} dB" if every and every["spread"] is not None else "–",
+                             f"{every['within5']} z {every['count']}" if every else "–"])
+        out.append(self._table(["Rodzaj", "Pomiary", "Porównane", "Średnia różnica", "Rozrzut",
+                                "Różnica do 5 dB"], rows, [3, 1.4, 1.5, 2, 1.6, 2]))
+        few = [name for name, own in (("sygnału", stats["signal"]), ("głosu", stats["voice"]))
+               if own["total"] and (own["all"] or {"count": 0})["count"] < FEW]
+        if few:
+            out.append(Paragraph(f"Dla {' i '.join(few)} jest mniej niż {FEW} porównanych pomiarów, a to za mało, "
+                                 "by oceniać model.", self.small))
+        used = [i for i in items if i["status"] == "ok"]
+        if used:
+            out.append(KeepTogether([Spacer(1, 8), _Scatter(self, used, 190)]))
+        groups = [[escape(g["name"]), _number(g["count"]), self._decibels(g["mean"]),
+                   "–" if g["spread"] is None else f"±{_number(g['spread'], 1)} dB"]
+                  for g in (*stats["distance"], *stats["surroundings"])]
+        if groups:
+            out += [Paragraph("Sygnał według odległości od syreny i rodzaju terenu", self.h2),
+                    self._table(["Grupa", "Pomiary", "Średnia różnica", "Rozrzut"], groups, [4.6, 1.4, 2, 1.6])]
+        reasons = {"near_background": "za blisko tła", "below_model": "poza zasięgiem modelu",
+                   "no_siren": "brak syreny w ewidencji", "outside": "poza obszarem"}
+
+        def level(value: float | None) -> str:
+            return "–" if value is None else _number(value, 1)
+        rows = [[
+            f"P{n}", escape(item["point"] or item["gmina"] or "–"),
+            "wszystkie" if item["siren"] == ALL_SIRENS else escape(item["siren"]), escape(item["kind"]),
+            item["measured_at"].replace("T", " "),
+            "–" if item["distance_m"] is None else _number(item["distance_m"]), level(item["level_db"]),
+            level(item["background_db"]), level(item["model_db"]),
+            self._decibels(item["difference_db"]) if item["status"] == "ok" else reasons[item["status"]],
+        ] for n, item in enumerate(items, 1)]
+        out += [
+            Paragraph("Punkty pomiarowe", self.h2),
+            self._table(["Nr", "Punkt", "Syrena", "Rodzaj", "Czas", "Odl. [m]", "Pomiar", "Tło", "Model",
+                         "Różnica"], rows, [0.8, 1.6, 3.05, 1.25, 2.4, 1, 1.35, 0.95, 1.15, 1.5], left=5),
+            Paragraph("Poziomy w dB(A). „Pomiar” to odczyt razem z hałasem tła.", self.small),
+        ]
+        spots = []
+        for n, item in enumerate(items, 1):
+            if item["status"] != "outside":
+                spots.append((*self.engine.project(item["lon"], item["lat"]), "measured", str(n)))
+        sirens = [m for m in self._markers() if m[2] in ("active", "outside")]
+        base = {t: self.base.best >= self.engine.codes[t] for t in THRESHOLDS}
+        out.append(KeepTogether([Spacer(1, 6), self._map(
+            _coverage_classes(self.engine, base), COVERAGE, "Punkty pomiarowe na tle modelu, stan z ewidencji",
+            [*sirens, *spots], 0.6)]))
+        return out
+
+    @staticmethod
+    def _decibels(value: float) -> str:
+        sign = "+" if value > 0 else "−" if value < 0 else ""
+        return f"{sign}{_number(abs(value), 1)} dB"
+
     def proposals(self) -> list:
         engine, t = self.engine, self.t
         out = [PageBreak(), Paragraph("Propozycje lokalizacji", self.h1),
@@ -743,7 +969,7 @@ class _Report:
                   for s in self.now.active]
         sirens = [{**s, "_gmina": gmina} for s in sirens if (gmina := self._gmina(s))]
         kinds = sorted({s.get("rodzaj_syreny") or "" for s in sirens})
-        names = [escape(SIREN_KINDS.get(kind, kind) or "brak danych") for kind in kinds]
+        names = [escape(self.kinds.get(kind, kind) or "brak danych") for kind in kinds]
         powers = sorted({s["moc_w"] for s in sirens})
 
         def row(label: str, items: list[dict]) -> list[str]:
@@ -867,21 +1093,78 @@ class _Report:
 
     # -- koszt i efekt ------------------------------------------------------------------------
 
-    def _new_curve(self) -> dict[str, Any] | None:
-        """Kolejne nowe syreny z doboru dla wszystkich, aż następna nie obejmie ani jednej osoby."""
+    def _new_curves(self) -> tuple[dict[str, Any], dict[str, Any]] | None:
+        """Koszt i efekt trzech pełnych list, z efektem według modelu terenowego i według V10."""
         engine = self.engine
-        if engine.data.v10_loss is None or engine.data.risk is None:
+        data = engine.data
+        if data.v10_loss is None or data.risk is None:
             return None
-        found = engine.place(self.operations, "all", self.power, len(engine.data.gmina.ravel()), self.masts)
-        now = self.now.summary["population"][0]["ge65"]
-        return {
-            "name": "Dobór dla wszystkich", "price": NEW_SIREN_PLN, "axis": "nowi mieszkańcy w zasięgu 65 dB(A)",
-            "gains": [item["new_population"] for item in found["proposals"]], "start": now,
-            "points": [{
-                "letter": v["letter"], "name": v["name"], "cost": NEW_SIREN_PLN * len(_places(v["proposals"])),
-                "gain": v["result"].summary["population"][0]["ge65"] - now,
-            } for v in self.variants if v["letter"] != "D" and v["result"] is not None],
-        }
+        everything = len(data.gmina.ravel())
+        found = engine.place(
+            self.operations, "all", self.power, everything, self.masts, self.lodging)["proposals"]
+        v13 = engine.place(self.operations, "v13", self.power, everything, self.masts)["proposals"]
+
+        def places(proposals: list[dict]) -> list[dict]:
+            allowed = {op["nr_ref"] for op in _as_additions(engine, self.operations, proposals)}
+            return list(_places([item for item in proposals if item["nr_ref"] in allowed]).values())
+        lists = {"D": found, "N": places(data.proposals), "V": places(v13)}
+        names = {"N": "Analiza krajowa V13", "V": "Metoda V13 na BDOT10k"}
+        population = np.where(engine.mask, data.population, 0).astype(np.float64)
+        inhabited = population > 0
+        index = np.full(population.shape, -1, np.int32)
+        index[inhabited] = np.arange(int(inhabited.sum()), dtype=np.int32)
+
+        def terrain(item: dict) -> np.ndarray:
+            x, y = engine.project(item["lon"], item["lat"])
+            return engine._covered_people(x, y, item["moc_w"], index)
+        # V10 ma jeden poziom na komórkę 100 m, więc wystarczy ludność zsumowana w tych komórkach.
+        coarse = national._blocks(data.grid, population).sum(axis=(1, 3))
+        step = int(national.V10_CELL_M / data.grid.cell)
+        loss = data.v10_loss[::step, ::step] / 10.0
+
+        def v10(item: dict) -> np.ndarray:
+            source = (*engine.project(item["lon"], item["lat"]), item["moc_w"])
+            levels = national.v10_levels(data.grid, loss, [source], THRESHOLDS[0])
+            return np.flatnonzero((levels >= THRESHOLDS[0]) & (coarse > 0))
+
+        def curve(reach: Any, left: np.ndarray, start: float, axis: str, known: dict[str, list]) -> dict[str, Any]:
+            gains = {letter: known[letter] if letter in known else
+                     [gain for _, gain in placement.choose([reach(i) for i in items], left, len(items))]
+                     for letter, items in lists.items()}
+            return {"name": "Dobór dla wszystkich", "price": NEW_SIREN_PLN, "axis": axis, "start": start,
+                    "gains": gains["D"], "sizes": {k: len(v) for k, v in lists.items()},
+                    "others": [{"letter": k, "name": names[k], "gains": gains[k]} for k in names]}
+        uncovered = np.where(self.now.best >= engine.codes[THRESHOLDS[0]], 0, population)[inhabited]
+        outside = np.where(engine.v10_levels(self.now.key, self.now.active) >= THRESHOLDS[0], 0, coarse).ravel()
+        return (
+            curve(terrain, uncovered, self.now.summary["population"][0]["ge65"],
+                  "nowi mieszkańcy w zasięgu 65 dB(A) według modelu terenowego",
+                  {"D": [item["new_population"] for item in found]}),
+            curve(v10, outside, self.now.summary["v10_bdot"]["ge65"],
+                  "nowi mieszkańcy w zasięgu 65 dB(A) według V10 z BDOT10k", {}),
+        )
+
+    def _list_table(self, terrain: dict[str, Any], v10: dict[str, Any]) -> Table:
+        """Całe listy obok siebie i dobór ograniczony do tej samej liczby syren."""
+        def series(curve: dict[str, Any]) -> dict[str, tuple[str, list[float]]]:
+            return {"D": (curve["name"], curve["gains"]),
+                    **{o["letter"]: (o["name"], o["gains"]) for o in curve["others"]}}
+        ours, theirs, rows = series(terrain), series(v10), []
+        for letter in ("N", "V", "D"):
+            size = terrain["sizes"][letter]
+            if not size:
+                continue
+            gain, other = sum(ours[letter][1]), sum(theirs[letter][1])
+            rows.append([
+                ours[letter][0], _number(size), _money(size * NEW_SIREN_PLN), _number(gain), _number(other),
+                _money(size * NEW_SIREN_PLN / gain) if gain else "–",
+                _money(size * NEW_SIREN_PLN / other) if other else "–",
+                "–" if letter == "D" else _number(sum(ours["D"][1][:size])),
+            ])
+        return self._table(["Cała lista", "Miejsca", "Koszt", "Nowe osoby, model terenowy", "Nowe osoby, V10",
+                            "Koszt na osobę, terenowy", "Koszt na osobę, V10",
+                            "Dobór przy tej liczbie syren, terenowy"],
+                           rows, [2.6, 1.2, 1.9, 1.7, 1.5, 1.7, 1.6, 2])
 
     def _gsm_curve(self) -> dict[str, Any] | None:
         """Doposażanie działających syren w GSM, od obejmującej najwięcej osób bez takiej syreny."""
@@ -905,7 +1188,7 @@ class _Report:
                 left[cells(siren)] = 0
         chosen = placement.choose([cells(s) for s in cost["gsm"]], left, len(cost["gsm"]))
         return {
-            "name": "Integracja syren bez GSM", "price": GSM_PLN, "points": [],
+            "name": "Integracja syren bez GSM", "price": GSM_PLN, "others": [],
             "axis": "dodatkowi mieszkańcy w zasięgu syreny z GSM", "gains": [gain for _, gain in chosen],
             "start": float(population.sum() - left.sum()), "available": len(cost["gsm"]),
         }
@@ -926,7 +1209,8 @@ class _Report:
                             "Koszt na osobę w tym etapie"], rows, [2, 1.5, 2, 2, 2.2, 2.2])
 
     def pareto(self) -> list:
-        new, gsm = self._new_curve(), self._gsm_curve()
+        both, gsm = self._new_curves(), self._gsm_curve()
+        new = both[0] if both else None
         curves = [curve for curve in (new, gsm) if curve and sum(curve["gains"]) > 0]
         if not curves:
             return []
@@ -941,12 +1225,28 @@ class _Report:
                 Paragraph("Nowe syreny", self.h2),
                 Paragraph(f"80% możliwego efektu daje pierwsze <b>{n}</b> z {len(new['gains'])} miejsc, za "
                           f"<b>{_money(n * NEW_SIREN_PLN)}</b>.", self.text),
-                _Curve(self, new, 192), self._stage_table(new, "Nowe syreny", "Zasięg w obszarze"),
-                Paragraph(f"Model terenowy, próg 65 dB(A), każda nowa syrena {_number(self.power)} W za "
+                _Curve(self, new, 185), self._stage_table(new, "Nowe syreny", "Zasięg w obszarze"),
+                Paragraph(f"Efekt i etapy dotyczą doboru dla wszystkich: syreny {_number(self.power)} W po "
                           f"{_money(NEW_SIREN_PLN)}. Lista kończy się, gdy następne miejsce nie obejmie już ani jednej "
-                          "nowej osoby. Litery oznaczają gotowe listy V13, policzone tym samym modelem; V13 wybiera "
-                          "miejsca w strefach powodziowych, więc ma inny cel.", self.small),
+                          "nowej osoby. Litery stoją tam, gdzie lista V13 osiąga 99% swojego efektu w tym samym modelu "
+                          "terenowym, z mocami z tabeli krajowej.", self.small),
             ]
+            v10 = both[1]
+            if sum(v10["gains"]) > 0:
+                out.append(KeepTogether([
+                    Paragraph("Te same miejsca według modelu V10", self.h2), _Curve(self, v10, 170),
+                    Paragraph("Metoda V13 szuka luk właśnie według V10, dlatego jej wskazania trzeba ocenić także tym "
+                              "modelem. Miejsca są te same co wyżej, ale ułożone od najlepszego według V10. Dobór dla "
+                              "wszystkich wybiera miejsca modelem terenowym, więc tutaj nie jest najlepszy możliwy.",
+                              self.small),
+                ]))
+            out.append(KeepTogether([
+                Paragraph("Porównanie list", self.h2), self._list_table(*both),
+                Paragraph("V13 szuka miejsc tylko w strefach powodziowych, więc obejmuje mniej osób za tę samą kwotę. To "
+                          "inny cel, a nie błąd metody. „Dobór przy tej liczbie syren” to efekt tylu pierwszych miejsc "
+                          "z doboru, ile ma dana lista. Tu V13 na BDOT10k ma wszystkie wskazania, a w rozdziale "
+                          "„Propozycje lokalizacji” tyle, ile wybrano w panelu.", self.small),
+            ]))
         if gsm in curves:
             n, count = _stages(gsm["gains"], (0.8,))[0][1], len(gsm["gains"])
             rest = gsm["available"] - count
@@ -993,7 +1293,7 @@ class _Report:
             kind = now.get("rodzaj_syreny") or ""
             rows.append([
                 escape(now["gmina"] + ("" if now["gmina"] in gminy else " (do sprawdzenia)")), escape(ref),
-                escape(SIREN_KINDS.get(kind, kind)), *([escape(siren.get("wlasciciel") or "–")] if owners else []),
+                escape(self.kinds.get(kind, kind)), *([escape(siren.get("wlasciciel") or "–")] if owners else []),
                 names.get(operations.get(ref), "z ewidencji"), _number(now["moc_w"]),
                 _number(now["wysokosc_nad_terenem_m"], 1).removesuffix(",0"),
                 _number(only[ref]) if ref in only else "–",
@@ -1035,8 +1335,9 @@ class _Report:
         canvas.restoreState()
 
     def build(self) -> bytes:
-        story = [*self.summary(), KeepTogether(self.gminy()), *self.changes(), *self.maps(), *self.proposals(),
-                 *self.mounting(), *self.costs(), *self.pareto(), *self.sirens(), *self.method()]
+        story = [*self.summary(), KeepTogether(self.gminy()), *self.changes(), *self.maps(), *self.hearing(),
+                 *self.measured(),
+                 *self.proposals(), *self.mounting(), *self.costs(), *self.pareto(), *self.sirens(), *self.method()]
         buffer = io.BytesIO()
         SimpleDocTemplate(
             buffer, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=14 * mm, bottomMargin=16 * mm,
@@ -1046,5 +1347,8 @@ class _Report:
 
 
 def build_report(engine: Engine, operations: list[dict[str, Any]], *, name: str = "", threshold: int = 65,
-                 power: int = 900, count: int = 5, masts: bool = True) -> bytes:
-    return _Report(engine, operations, name, threshold, power, count, masts).build()
+                 power: int = 900, count: int = 5, masts: bool = True,
+                 background: list[float] | None = None,
+                 measurements: list[dict[str, Any]] | None = None, lodging: bool = False) -> bytes:
+    return _Report(engine, operations, name, threshold, power, count, masts, background,
+                   measurements, lodging).build()

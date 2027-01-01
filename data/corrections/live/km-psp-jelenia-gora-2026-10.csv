@@ -1,0 +1,33 @@
+operation,nr_ref,teryt_gmi,gmina,lat,lon,rodzaj_syreny,moc_w,wysokosc_nad_terenem_m,wlasciciel,gsm_flag,reason
+update,SOiA-20260415-99345,,,,,cyfrowa,300,,KW PSP,,modernizacja: syrena cyfrowa 300 W zamiast analogowej; właściciel: KW PSP
+disable,SOiA-20260415-53088,,,,,,,,,,w Dziwiszowie działa tylko syrena cyfrowa SOiA-20260415-34398 (odpowiedź KM PSP)
+update,SOiA-20260415-69418,,,,,,300,,,,"moc silnika 1500 W, w modelu równoważny profil 300 W"
+update,SOiA-20260415-65978,,,,,,,,KW PSP,,właściciel: KW PSP
+update,SOiA-20260415-61371,,,,,,300,,,,"moc silnika 280 W, w modelu równoważny profil 300 W"
+add,KMPSP-JG-2026-10-01,0206021,Kowary,50.800837,15.832587,cyfrowa,600,7,KW PSP,1,"nowa syrena: Kowary, Zamkowa 2a; zastąpiła analogową"
+disable,SOiA-20260415-39503,,,,,,,,,,"w Kowarach, Zamkowa 2a, działa tylko syrena cyfrowa (odpowiedź KM PSP)"
+update,SOiA-20260422-69510,,,,,,,,KW PSP,1,właściciel: KW PSP; uruchamianie przez GSM
+update,SOiA-20260422-96998,,,,,,300,,,,"moc silnika 250 W, w modelu równoważny profil 300 W"
+update,SOiA-20260422-17199,,,,,,300,,,,"moc silnika 250 W, w modelu równoważny profil 300 W"
+add,KMPSP-JG-2026-10-02,0206082,Podgórzyn,50.822716,15.718966,cyfrowa,600,12,KW PSP,1,"nowa syrena: Sosnówka, Strażacka 7"
+add,KMPSP-JG-2026-10-03,0206082,Podgórzyn,50.809002,15.762248,cyfrowa,600,14,OSP,0,"nowa syrena: Miłków, Nowowiejska 55"
+add,KMPSP-JG-2026-10-04,0206082,Podgórzyn,50.790993,15.781635,analogowa,300,12,OSP,0,"nowa syrena: Ścięgny, Sportowa 1C; moc silnika 600 W, w modelu równoważny profil 300 W"
+update,SOiA-20260422-66682,,,,,,300,,,,"moc silnika 300 W, w modelu równoważny profil 300 W"
+update,SOiA-20260422-89945,,,,,,300,,,,"moc silnika 300 W, w modelu równoważny profil 300 W"
+update,SOiA-20260422-98571,,,,,,300,,,,"moc silnika 300 W, w modelu równoważny profil 300 W"
+update,SOiA-20260422-92113,,,,,,300,,,,"moc silnika 300 W, w modelu równoważny profil 300 W"
+update,SOiA-20260415-42137,,,50.830262,15.518694,,,,,,poprawione współrzędne
+add,KMPSP-JG-2026-10-05,0206041,Szklarska Poręba,50.830862,15.527697,cyfrowa,600,12,Burmistrz,0,"nowa syrena: Szklarska Poręba, Obrońców Pokoju 17"
+update,SOiA-20260415-70992,,,50.873021,15.751941,,,,Prezydent Miasta,,poprawione współrzędne; właściciel: Prezydent Miasta
+update,SOiA-20260415-31859,,,,,,300,,,,"moc silnika 400 W, w modelu równoważny profil 300 W"
+update,SOiA-20260415-36224,,,,,,300,,,,"moc silnika 280 W, w modelu równoważny profil 300 W"
+update,SOiA-20260415-23465,,,,,,300,,,,"moc silnika 550 W, w modelu równoważny profil 300 W"
+update,SOiA-20260415-20838,,,,,,300,,,,"moc silnika 280 W, w modelu równoważny profil 300 W"
+update,SOiA-20260415-27668,,,,,,300,,,,"moc silnika 350 W, w modelu równoważny profil 300 W"
+update,SOiA-20260415-51366,,,,,,300,,,,"moc silnika 280 W, w modelu równoważny profil 300 W"
+update,SOiA-20260415-17333,,,,,,300,,,,"moc silnika 280 W, w modelu równoważny profil 300 W"
+update,SOiA-20260415-45226,,,,,,,,OSP,,właściciel: OSP
+update,SOiA-20260415-43746,,,,,,,,OSP,,właściciel: OSP
+update,SOiA-20260407-74708,,,,,,,,OSP,,właściciel: OSP
+add,KMPSP-JG-2026-10-06,0261011,Jelenia Góra,50.901158,15.736819,cyfrowa,600,14,KW PSP,1,"nowa syrena: Jelenia Góra, Sudecka 2"
+add,KMPSP-JG-2026-10-07,0261011,Jelenia Góra,50.870986,15.699855,cyfrowa,600,7,KW PSP,1,"nowa syrena: Jelenia Góra, Sokoliki 6"

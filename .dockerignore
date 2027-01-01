@@ -12,3 +12,4 @@ data/quickstart-2026.05
 publication/archive
 publication/source
 deploy/.env
+dist

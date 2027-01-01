@@ -192,27 +192,47 @@ def dataset(**extra):
 def test_placement_api_adds_what_it_promises(tmp_path):
     save_dataset(dataset(), tmp_path / "data")
     with TestClient(create_app(tmp_path / "data", tmp_path / "state")) as client:
-        assert client.get("/api/config").json()["placement"]
-        before = client.post("/api/scenario", json={}).json()
+        assert client.get("/api/areas/9999/config").json()["placement"]
+        before = client.post("/api/areas/9999/scenario", json={}).json()
         query = {"mode": "all", "moc_w": 600, "count": 3}
-        found = client.post("/api/placement", json=query).json()
+        found = client.post("/api/areas/9999/placement", json=query).json()
         [item] = found["proposals"]
         assert found["uncovered"] == 320 and item["new_population"] == 320
         assert item["nr_ref"] == "DOBOR-B1" and item["place"] == "przedszkole"
         fields = ("nr_ref", "lat", "lon", "moc_w", "wysokosc_nad_terenem_m")
         operation = {"operation": "add", **{name: item[name] for name in fields}}
-        after = client.post("/api/scenario", json={"operations": [operation]}).json()
+        after = client.post("/api/areas/9999/scenario", json={"operations": [operation]}).json()
         gain = after["population"][0]["ge65"] - before["population"][0]["ge65"]
         assert gain == 320 and after["v10_bdot"]["ge65"] == 320
         # Po włączeniu propozycji nie ma już czego poprawiać.
-        again = client.post("/api/placement", json={**query, "operations": [operation]}).json()
+        again = client.post("/api/areas/9999/placement", json={**query, "operations": [operation]}).json()
         assert again["proposals"] == []
 
-        [item] = client.post("/api/placement", json={"mode": "v13"}).json()["proposals"]
+        [item] = client.post("/api/areas/9999/placement", json={"mode": "v13"}).json()["proposals"]
         assert item["place"] == "school" and item["new_population"] == 320
-        image = client.get(f"/api/render/{after['key']}/v10bdot.png")
+        image = client.get(f"/api/areas/9999/render/{after['key']}/v10bdot.png")
         assert image.status_code == 200 and image.headers["content-type"] == "image/png"
-        assert client.post("/api/placement", json={"mode": "all", "count": 31}).status_code == 422
+        assert client.post("/api/areas/9999/placement", json={"mode": "all", "count": 31}).status_code == 422
+
+
+def test_cost_curves_match_whole_lists_in_both_models(tmp_path):
+    from soia.live import report
+
+    save_dataset(dataset(), tmp_path / "data")
+    with TestClient(create_app(tmp_path / "data", tmp_path / "state")) as client:
+        client.get("/api/areas/9999/config")
+        engine = client.app.state.areas.get("9999")
+        made = report._Report(engine, [], "", 65, 600, 5, True)
+        terrain, v10 = made._new_curves()
+        assert terrain["sizes"] == v10["sizes"] and terrain["sizes"]["D"] == terrain["sizes"]["V"] == 1
+        found = engine.place([], "v13", 600, 30, True)["proposals"]
+        whole = engine.evaluate(report._as_additions(engine, [], found)).summary
+        before = made.now.summary
+        for curve, now, after in ((terrain, before["population"][0], whole["population"][0]),
+                                  (v10, before["v10_bdot"], whole["v10_bdot"])):
+            [listed] = [o for o in curve["others"] if o["letter"] == "V"]
+            assert sum(listed["gains"]) == pytest.approx(after["ge65"] - now["ge65"], abs=1) and listed["gains"]
+        made._list_table(terrain, v10)
 
 
 def test_dataset_without_models_still_works(tmp_path):
@@ -221,12 +241,12 @@ def test_dataset_without_models_still_works(tmp_path):
     loaded = load_dataset(tmp_path / "data")
     assert loaded.v10_loss is None and loaded.risk is None and loaded.sites == []
     with TestClient(create_app(tmp_path / "data", tmp_path / "state")) as client:
-        assert not client.get("/api/config").json()["placement"]
-        summary = client.post("/api/scenario", json={}).json()
+        assert not client.get("/api/areas/9999/config").json()["placement"]
+        summary = client.post("/api/areas/9999/scenario", json={}).json()
         assert summary["v10_bdot"] is None
-        reply = client.post("/api/placement", json={"mode": "v13"})
+        reply = client.post("/api/areas/9999/placement", json={"mode": "v13"})
         assert reply.status_code == 422 and "soia live models" in reply.json()["detail"]
-        assert client.get(f"/api/render/{summary['key']}/v10bdot.png").status_code == 404
+        assert client.get(f"/api/areas/9999/render/{summary['key']}/v10bdot.png").status_code == 404
 
 
 def test_national_grid_requires_aligned_origin():

@@ -13,7 +13,7 @@
   }
  ],
  "terrain": "NMT GUGiK",
- "created": "2026-12-29",
+ "created": "2026-12-31",
  "gminy": [
   {
    "teryt": "0206052",
@@ -58,11 +58,13 @@
  ],
  "sources": [
   "Syreny: inwentaryzacja KG PSP, wydanie 2026.05 (V9)",
+  "Poprawki ewidencji: dane lokalnej PSP, syreny dodane lub zmienione: 30",
   "Teren: NMT GUGiK (PZGiK); poza Polską Copernicus DEM GLO-30",
   "Las: BDOT10k (GUGiK), las i zagajniki; poza obszarem ESA WorldCover 2021 v200, 10 m",
   "Zabudowa: BDOT10k (GUGiK); poza obszarem OpenStreetMap (ODbL), warstwa V11",
   "Ludność: GUS NSP 2021, rozdzielona na budynki w modelu V11",
   "Granice: PRG, GUGiK",
+  "Hałas tła: rodzaj terenu i klasy dróg z BDOT10k (GUGiK), poziomy przyjęte jako założenie",
   "V10 z BDOT10k: metoda krajowa V10, kary według pokrycia i budynków BDOT10k (GUGiK)",
   "Strefy powodziowe: ISOK MZP/MRP, raster V12 z wydania 2026.05"
  ],
@@ -80,5 +82,9 @@
   "cell": 10.0,
   "rows": 5086,
   "cols": 6243
+ },
+ "siren_kinds": {
+  "analogowa": "mechaniczna",
+  "cyfrowa": "elektroniczna"
  }
 }
